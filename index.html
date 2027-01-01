@@ -1,1005 +1,133 @@
-import asyncio
-import random
-import sqlite3
-import time
-from datetime import datetime
-
-from aiogram import Bot, Dispatcher, F, types
-from aiogram.exceptions import TelegramBadRequest
-from aiogram.filters import Command
-from aiogram.types import (
-    InlineKeyboardButton,
-    LabeledPrice,
-    MenuButtonWebApp,
-    PreCheckoutQuery,
-    WebAppInfo,
-)
-from aiogram.utils.keyboard import InlineKeyboardBuilder
-
-# ================= НАСТРОЙКИ =================
-TOKEN = "9064548738:AAGXaaCpThbABQ-iJxHXxOet-UefzOcHqNs"
-WEBAPP_URL = "https://moonslayerofficial.github.io/vamos-app/"
-ADMIN_ID = 0  # После запуска отправь боту /test_pro — он пришлёт твой ID
-SUPPORT_CONTACT = "@madk1d_1377"
-
-DB_PATH = "vamos_bot.db"
-FREE_DAILY_QUIZ_LIMIT = 5
-PRICE_WEEK_STARS = 50
-PRICE_MONTH_STARS = 135
-
-LEVEL_NAMES = {
-    "A1": "🟢 Новичок (A1–A2)",
-    "B1": "🟡 Средний (B1)",
-    "B2": "🔴 Продвинутый (B2+)",
-}
-
-# ================= БАЗА ДАННЫХ =================
-def init_db():
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS users (
-                user_id INTEGER PRIMARY KEY,
-                level TEXT DEFAULT NULL,
-                pro_until INTEGER DEFAULT 0,
-                words_learned INTEGER DEFAULT 0,
-                quiz_correct INTEGER DEFAULT 0,
-                quiz_total INTEGER DEFAULT 0,
-                daily_quiz_count INTEGER DEFAULT 0,
-                daily_quiz_date TEXT DEFAULT ''
-            )
-            """
-        )
-
-
-def ensure_user(user_id: int):
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.execute("INSERT OR IGNORE INTO users (user_id) VALUES (?)", (user_id,))
-
-
-def get_user(user_id: int) -> dict:
-    ensure_user(user_id)
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.row_factory = sqlite3.Row
-        row = conn.execute("SELECT * FROM users WHERE user_id = ?", (user_id,)).fetchone()
-        return dict(row)
-
-
-def set_user_level(user_id: int, level: str):
-    ensure_user(user_id)
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.execute("UPDATE users SET level = ? WHERE user_id = ?", (level, user_id))
-
-
-def is_pro(user: dict) -> bool:
-    return int(user.get("pro_until", 0)) > int(time.time())
-
-
-def add_pro_days(user_id: int, days: int) -> int:
-    user = get_user(user_id)
-    now = int(time.time())
-    base = max(now, int(user.get("pro_until", 0)))
-    new_until = base + days * 86400
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.execute("UPDATE users SET pro_until = ? WHERE user_id = ?", (new_until, user_id))
-    return new_until
-
-
-def set_pro_until(user_id: int, timestamp: int):
-    ensure_user(user_id)
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.execute("UPDATE users SET pro_until = ? WHERE user_id = ?", (timestamp, user_id))
-
-
-def inc_words_learned(user_id: int):
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.execute("UPDATE users SET words_learned = words_learned + 1 WHERE user_id = ?", (user_id,))
-
-
-def record_quiz_result(user_id: int, correct: bool):
-    today = datetime.now().strftime("%Y-%m-%d")
-    user = get_user(user_id)
-    count = user["daily_quiz_count"] + 1 if user["daily_quiz_date"] == today else 1
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.execute(
-            """
-            UPDATE users
-            SET quiz_total = quiz_total + 1,
-                quiz_correct = quiz_correct + ?,
-                daily_quiz_count = ?,
-                daily_quiz_date = ?
-            WHERE user_id = ?
-            """,
-            (1 if correct else 0, count, today, user_id),
-        )
-
-
-def get_daily_quiz_used(user: dict) -> int:
-    today = datetime.now().strftime("%Y-%m-%d")
-    return user["daily_quiz_count"] if user["daily_quiz_date"] == today else 0
-
-
-# ================= УЧЕБНЫЙ КОНТЕНТ =================
-PLACEMENT_TEST = [
-    {
-        "q": "1/5 · Как переводится фраза <b>«Buenos días»</b>?",
-        "options": ["Спокойной ночи", "Доброе утро", "До свидания", "Спасибо"],
-        "correct": 1,
-    },
-    {
-        "q": "2/5 · Выбери правильный артикль: <b>«___ casa es grande»</b> (дом большой).",
-        "options": ["el", "los", "la", "un"],
-        "correct": 2,
-    },
-    {
-        "q": "3/5 · Вставь нужный глагол: <b>«Madrid ___ en España»</b>.",
-        "options": ["es", "está", "son", "tiene"],
-        "correct": 1,
-    },
-    {
-        "q": "4/5 · Что означает фраза <b>«Ayer fui al cine»</b>?",
-        "options": [
-            "Завтра я пойду в кино",
-            "Я люблю ходить в кино",
-            "Вчера я ходил в кино",
-            "Сейчас я в кино",
-        ],
-        "correct": 2,
-    },
-    {
-        "q": "5/5 · Выбери правильную форму (Subjuntivo): <b>«Espero que ___ un buen día»</b>.",
-        "options": ["tienes", "tengas", "tendrás", "tenías"],
-        "correct": 1,
-    },
-]
-
-VOCAB = {
-    "A1": [
-        {
-            "title": "Приветствия и база",
-            "pro": False,
-            "words": [
-                ("Hola", "Привет", "Hola, ¿cómo estás? — Привет, как дела?"),
-                ("Gracias", "Спасибо", "Muchas gracias por tu ayuda. — Большое спасибо за помощь."),
-                ("Por favor", "Пожалуйста (просьба)", "Un café, por favor. — Один кофе, пожалуйста."),
-                ("Hasta luego", "До скорого", "¡Hasta luego, amigo! — До скорого, друг!"),
-                ("Lo siento", "Извини / Мне жаль", "Lo siento, llego tarde. — Извини, я опаздываю."),
-            ],
-        },
-        {
-            "title": "Еда и кафе",
-            "pro": True,
-            "words": [
-                ("La cuenta", "Счёт", "La cuenta, por favor. — Счёт, пожалуйста."),
-                ("El agua", "Вода", "Quiero un vaso de agua. — Я хочу стакан воды."),
-                ("El desayuno", "Завтрак", "El desayuno está listo. — Завтрак готов."),
-                ("Rico / Delicioso", "Вкусный", "Esta paella está muy rica. — Эта паэлья очень вкусная."),
-                ("Sin azúcar", "Без сахара", "Un té verde sin azúcar. — Зелёный чай без сахара."),
-            ],
-        },
-        {
-            "title": "Базовые глаголы",
-            "pro": True,
-            "words": [
-                ("Hablar", "Говорить", "Hablo un poco de español. — Я немного говорю по-испански."),
-                ("Querer", "Хотеть / Любить", "Quiero aprender idiomas. — Я хочу учить языки."),
-                ("Tener", "Иметь", "Tengo dos hermanos. — У меня два брата."),
-                ("Vivir", "Жить", "Vivo cerca del centro. — Я живу рядом с центром."),
-                ("Ir", "Идти / Ехать", "Vamos a la playa hoy. — Пойдём сегодня на пляж."),
-            ],
-        },
-    ],
-    "B1": [
-        {
-            "title": "Путешествия",
-            "pro": False,
-            "words": [
-                ("El equipaje", "Багаж", "¿Dónde recojo mi equipaje? — Где мне забрать багаж?"),
-                ("La reserva", "Бронирование", "Tengo una reserva a nombre de Ana. — У меня бронь на имя Ана."),
-                ("El retraso", "Задержка", "El vuelo tiene un retraso de una hora. — Рейс задерживается на час."),
-                ("Alojarse", "Останавливаться (в отеле)", "Nos alojamos en un hotel pequeño. — Мы остановились в небольшом отеле."),
-                ("Perderse", "Заблудиться", "Es fácil perderse en el casco antiguo. — В старом городе легко заблудиться."),
-            ],
-        },
-        {
-            "title": "Работа и планы",
-            "pro": True,
-            "words": [
-                ("El plazo", "Срок / Дедлайн", "Tenemos que cumplir con el plazo. — Мы должны уложиться в срок."),
-                ("La reunión", "Встреча / Совещание", "La reunión empieza a las diez. — Встреча начинается в десять."),
-                ("Aplazar", "Отложить / Перенести", "Vamos a aplazar la llamada. — Давай перенесём созвон."),
-                ("El objetivo", "Цель", "Nuestro objetivo es crecer este año. — Наша цель — вырасти в этом году."),
-                ("Encargarse de", "Взять на себя / Заняться", "Yo me encargo del diseño. — Я займусь дизайном."),
-            ],
-        },
-        {
-            "title": "Эмоции и общение",
-            "pro": True,
-            "words": [
-                ("Ilusionado", "Воодушевлённый", "Estoy muy ilusionado con el viaje. — Я в предвкушении поездки."),
-                ("Agobiado", "Перегруженный / В стрессе", "Hoy me siento un poco agobiado. — Сегодня я чувствую себя перегруженным."),
-                ("Aliviado", "Испытывающий облегчение", "Qué alivio que todo salió bien. — Какое облегчение, что всё прошло хорошо."),
-                ("Echar de menos", "Скучать по кому-то", "Te echo mucho de menos. — Я очень по тебе скучаю."),
-                ("Llevarse bien", "Хорошо ладить", "Me llevo genial con mis compañeros. — Я отлично лажу с коллегами."),
-            ],
-        },
-    ],
-    "B2": [
-        {
-            "title": "Живой сленг",
-            "pro": False,
-            "words": [
-                ("¡Qué guay!", "Как круто! (Испания)", "¡Qué guay tu chaqueta nueva! — Какая крутая у тебя новая куртка!"),
-                ("Currar", "Пахать / Работать", "Hoy me toca currar hasta tarde. — Сегодня придётся поработать допоздна."),
-                ("Molar", "Нравиться / Быть классным", "Me mola mucho esta canción. — Мне дико нравится эта песня."),
-                ("Estar sin blanca", "Быть на мели", "A fin de mes siempre estoy sin blanca. — В конце месяца я всегда на мели."),
-                ("Pasarlo bomba", "Круто провести время", "Lo pasamos bomba en el concierto. — Мы потрясающе провели время на концерте."),
-            ],
-        },
-        {
-            "title": "Идиомы и выражения",
-            "pro": True,
-            "words": [
-                ("Ser pan comido", "Проще простого", "Ese examen fue pan comido. — Этот экзамен был проще простого."),
-                ("Meter la pata", "Оплошать / Ляпнуть лишнее", "Creo que metí la pata ayer. — Кажется, вчера я здорово оплошал."),
-                ("Dar en el clavo", "Попасть в точку", "Con esa idea diste en el clavo. — С этой идеей ты попал прямо в точку."),
-                ("Tomar el pelo", "Подшучивать / Морочить голову", "¿Me estás tomando el pelo? — Ты надо мной прикалываешься?"),
-                ("Costar un ojo de la cara", "Стоить бешеных денег", "Ese coche cuesta un ojo de la cara. — Эта машина стоит целое состояние."),
-            ],
-        },
-        {
-            "title": "Аргументация и связки",
-            "pro": True,
-            "words": [
-                ("Sin embargo", "Однако / Тем не менее", "Es caro; sin embargo, vale la pena. — Это дорого, однако оно того стоит."),
-                ("A pesar de", "Несмотря на", "Salimos a caminar a pesar de la lluvia. — Мы пошли гулять несмотря на дождь."),
-                ("Por lo tanto", "Следовательно / Поэтому", "No estudió; por lo tanto, suspendió. — Он не учил, поэтому завалил."),
-                ("En cambio", "Зато / Напротив", "A mí me gusta el frío; en cambio, él prefiere el calor. — Мне нравится холод, а он, напротив, любит жару."),
-                ("Dicho esto", "Учитывая сказанное", "Dicho esto, pasemos al siguiente punto. — Учитывая это, перейдём к следующему пункту."),
-            ],
-        },
-    ],
-}
-
-GRAMMAR = {
-    "A1": [
-        {
-            "title": "Артикли el / la",
-            "pro": False,
-            "text": (
-                "<b>📖 Артикли мужского и женского рода</b>\n\n"
-                "В испанском у каждого существительного есть род:\n"
-                "• <b>el</b> — мужской род (обычно окончание <b>-o</b>): <i>el libro</i> (книга), <i>el gato</i> (кот).\n"
-                "• <b>la</b> — женский род (обычно окончание <b>-a</b>): <i>la casa</i> (дом), <i>la mesa</i> (стол).\n\n"
-                "<b>Множественное число:</b> <code>el → los</code>, <code>la → las</code>.\n"
-                "<i>Запомни исключения:</i> <b>el día</b> (день — мужской), <b>la mano</b> (рука — женский)."
-            ),
-        },
-        {
-            "title": "Глагол SER (быть)",
-            "pro": True,
-            "text": (
-                "<b>📖 Спряжение глагола SER в настоящем времени</b>\n\n"
-                "Используется для постоянных качеств, имени, профессии и происхождения:\n"
-                "• yo <b>soy</b> — я есть\n"
-                "• tú <b>eres</b> — ты есть\n"
-                "• él / ella <b>es</b> — он / она есть\n"
-                "• nosotros <b>somos</b> — мы есть\n"
-                "• ellos <b>son</b> — они есть\n\n"
-                "<i>Пример:</i> <b>Soy de Rusia y soy diseñador.</b> — Я из России и я дизайнер."
-            ),
-        },
-    ],
-    "B1": [
-        {
-            "title": "Разница SER и ESTAR",
-            "pro": False,
-            "text": (
-                "<b>📖 Когда SER, а когда ESTAR?</b>\n\n"
-                "Оба глагола переводятся как «быть», но смысл разный:\n"
-                "• <b>SER</b> — суть, характеристика, профессия, время.\n"
-                "  <i>La manzana es verde.</i> (Яблоко зелёного сорта.)\n"
-                "• <b>ESTAR</b> — состояние, настроение, местоположение.\n"
-                "  <i>La manzana está verde.</i> (Яблоко ещё не созрело.)\n"
-                "  <i>Madrid está en España.</i> (Даже для городов — всегда ESTAR!)"
-            ),
-        },
-        {
-            "title": "Предлоги POR и PARA",
-            "pro": True,
-            "text": (
-                "<b>📖 Главное отличие POR и PARA</b>\n\n"
-                "• <b>PARA</b> смотрит вперёд — цель, получатель, дедлайн:\n"
-                "  <i>Estudio para viajar.</i> (Учу, чтобы путешествовать.)\n"
-                "  <i>Es un regalo para ti.</i> (Подарок для тебя.)\n\n"
-                "• <b>POR</b> смотрит назад или вокруг — причина, обмен, маршрут:\n"
-                "  <i>Gracias por todo.</i> (Спасибо за всё — причина.)\n"
-                "  <i>Pagué diez euros por el libro.</i> (Заплатил 10 евро за книгу — обмен.)"
-            ),
-        },
-    ],
-    "B2": [
-        {
-            "title": "Когда нужен Subjuntivo",
-            "pro": False,
-            "text": (
-                "<b>📖 Формула сослагательного наклонения (Subjuntivo)</b>\n\n"
-                "Subjuntivo включается, когда мы говорим не о факте, а о желании, эмоции или сомнении:\n"
-                "• Желание: <i>Quiero que <b>vengas</b>.</i> (Хочу, чтобы ты пришёл.)\n"
-                "• Сомнение: <i>No creo que <b>llueva</b> hoy.</i> (Не думаю, что сегодня пойдёт дождь.)\n"
-                "• Эмоция: <i>Me alegro de que <b>estés</b> aquí.</i> (Рад, что ты здесь.)\n\n"
-                "<i>Подсказка:</i> глаголы на <b>-ar</b> берут окончание <b>-e</b>, а глаголы на <b>-er/-ir</b> — окончание <b>-a</b>."
-            ),
-        },
-        {
-            "title": "Нереальные условия (Si + Imperfecto de Subjuntivo)",
-            "pro": True,
-            "text": (
-                "<b>📖 Условные предложения 2-го типа</b>\n\n"
-                "Для воображаемых ситуаций («если бы я...»):\n"
-                "<code>Si + Imperfecto de Subjuntivo, Condicional Simple</code>\n\n"
-                "<i>Пример:</i>\n"
-                "<b>Si tuviera más tiempo, viajaría por toda España.</b>\n"
-                "(Если бы у меня было больше времени, я бы объездил всю Испанию.)"
-            ),
-        },
-    ],
-}
-
-PHRASES_OF_DAY = {
-    "A1": [
-        ("¡Poco a poco!", "Потихоньку / Шаг за шагом", "Отличная фраза про учёбу: «Poco a poco hablo mejor español»."),
-        ("¡Buen provecho!", "Приятного аппетита!", "Говорят всегда, когда видят, что кто-то ест."),
-        ("No pasa nada", "Ничего страшного / Всё в порядке", "Самый частый ответ на извинения в Испании."),
-    ],
-    "B1": [
-        ("Más vale tarde que nunca", "Лучше поздно, чем никогда", "Идеально, если давно откладывал разговорную практику."),
-        ("¡Qué casualidad!", "Какое совпадение!", "Живая реакция при неожиданной встрече."),
-        ("Me da igual", "Мне всё равно / Без разницы", "Например: «¿Café o té? — Me da igual»."),
-    ],
-    "B2": [
-        ("A quien madruga, Dios le ayuda", "Кто рано встаёт, тому Бог подаёт", "Популярная испанская пословица."),
-        ("No hay mal que por bien no venga", "Нет худа без добра", "Классическая фраза поддержки, которую часто используют носители."),
-        ("Estar en las nubes", "Витать в облаках", "Например: «Perdona, hoy estoy un poco en las nubes»."),
-    ],
-}
-
-# ================= СОСТОЯНИЯ В ПАМЯТИ =================
-placement_state: dict[int, dict] = {}
-quiz_state: dict[int, dict] = {}
-
-bot = Bot(token=TOKEN)
-dp = Dispatcher()
-
-
-# ================= ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =================
-async def safe_edit(message: types.Message, text: str, reply_markup=None):
-    try:
-        await message.edit_text(text, reply_markup=reply_markup, parse_mode="HTML")
-    except TelegramBadRequest:
-        await message.answer(text, reply_markup=reply_markup, parse_mode="HTML")
-
-
-def main_menu_kb(user: dict):
-    kb = InlineKeyboardBuilder()
-    kb.row(
-        InlineKeyboardButton(
-            text="📱 Открыть тренажёр (Mini App)",
-            web_app=WebAppInfo(url=WEBAPP_URL),
-        )
-    )
-    kb.row(
-        InlineKeyboardButton(text="📚 Учить слова", callback_data="menu_words"),
-        InlineKeyboardButton(text="🧠 Тренировка", callback_data="menu_quiz"),
-    )
-    kb.row(
-        InlineKeyboardButton(text="📖 Грамматика", callback_data="menu_grammar"),
-        InlineKeyboardButton(text="💬 Фраза дня", callback_data="menu_phrase"),
-    )
-    pro_label = "⭐ Мой PRO" if is_pro(user) else "⭐ Открыть PRO"
-    kb.row(
-        InlineKeyboardButton(text="📊 Прогресс", callback_data="menu_profile"),
-        InlineKeyboardButton(text=pro_label, callback_data="menu_pro"),
-    )
-    return kb.as_markup()
-
-
-def main_menu_text(user: dict) -> str:
-    lvl = LEVEL_NAMES.get(user["level"], "Не выбран")
-    status = "⭐ PRO активен" if is_pro(user) else "Бесплатный тариф"
-    return (
-        "<b>¡Vamos! 🇪🇸 Главное меню</b>\n\n"
-        f"Твой уровень: <b>{lvl}</b>\n"
-        f"Статус: <b>{status}</b>\n\n"
-        "Выбирай, с чего начнём сегодняшние 5 минут практики 👇"
-    )
-
-
-def onboarding_kb():
-    kb = InlineKeyboardBuilder()
-    kb.row(InlineKeyboardButton(text="🎯 Пройти тест за 1 минуту", callback_data="start_placement"))
-    kb.row(InlineKeyboardButton(text="✋ Выбрать уровень вручную", callback_data="choose_level_manual"))
-    return kb.as_markup()
-
-
-def manual_level_kb():
-    kb = InlineKeyboardBuilder()
-    for code, name in LEVEL_NAMES.items():
-        kb.row(InlineKeyboardButton(text=name, callback_data=f"set_level:{code}"))
-    return kb.as_markup()
-
-
-def pro_offer_kb():
-    kb = InlineKeyboardBuilder()
-    kb.row(InlineKeyboardButton(text=f"⚡ Неделя — {PRICE_WEEK_STARS} ⭐", callback_data="buy_pro:week"))
-    kb.row(InlineKeyboardButton(text=f"🔥 Месяц — {PRICE_MONTH_STARS} ⭐ (−32%)", callback_data="buy_pro:month"))
-    kb.row(InlineKeyboardButton(text="◀️ В главное меню", callback_data="menu_main"))
-    return kb.as_markup()
-
-
-def pro_offer_text(user: dict) -> str:
-    header = "<b>⭐ ¡Vamos! PRO</b>\n\n"
-    if is_pro(user):
-        until_str = datetime.fromtimestamp(user["pro_until"]).strftime("%d.%m.%Y %H:%M")
-        header += f"✅ Твоя подписка активна до <b>{until_str}</b>.\nПри продлении новые дни прибавятся к оставшимся.\n\n"
-    return (
-        header
-        + "<b>Что открывает PRO:</b>\n"
-        "• Все темы словаря на уровнях A1, B1 и B2+\n"
-        "• Безлимитные тесты без дневного ограничения\n"
-        "• Полный доступ ко всем шпаргалкам по грамматике\n\n"
-        "Выбери удобный тариф (оплата мгновенно в Telegram Stars):"
-    )
-
-
-# ================= КОМАНДЫ =================
-@dp.message(Command("start"))
-async def cmd_start(message: types.Message):
-    user = get_user(message.from_user.id)
-    if not user["level"]:
-        text = (
-            "<b>¡Hola! 🇪🇸 Добро пожаловать в ¡Vamos!</b>\n\n"
-            "Будем учить испанский короткими шагами по 5 минут в день.\n"
-            "Чтобы подобрать подходящие слова и правила, давай определим твой уровень:"
-        )
-        await message.answer(text, reply_markup=onboarding_kb(), parse_mode="HTML")
-    else:
-        await message.answer(main_menu_text(user), reply_markup=main_menu_kb(user), parse_mode="HTML")
-
-
-@dp.message(Command("level"))
-async def cmd_level(message: types.Message):
-    ensure_user(message.from_user.id)
-    await message.answer(
-        "<b>Выбор уровня 🇪🇸</b>\n\nХочешь пройти быстрый тест или указать уровень вручную?",
-        reply_markup=onboarding_kb(),
-        parse_mode="HTML",
-    )
-
-
-@dp.message(Command("words"))
-async def cmd_words(message: types.Message):
-    user = get_user(message.from_user.id)
-    if not user["level"]:
-        return await cmd_start(message)
-    text, kb = build_words_menu(user)
-    await message.answer(text, reply_markup=kb, parse_mode="HTML")
-
-
-@dp.message(Command("quiz"))
-async def cmd_quiz(message: types.Message):
-    user = get_user(message.from_user.id)
-    if not user["level"]:
-        return await cmd_start(message)
-    await send_quiz_question(message, user, edit=False)
-
-
-@dp.message(Command("pro"))
-async def cmd_pro(message: types.Message):
-    user = get_user(message.from_user.id)
-    await message.answer(pro_offer_text(user), reply_markup=pro_offer_kb(), parse_mode="HTML")
-
-
-@dp.message(Command("paysupport"))
-async def cmd_paysupport(message: types.Message):
-    await message.answer(
-        "<b>Поддержка по оплате Telegram Stars ⭐</b>\n\n"
-        "Если возник вопрос по подписке или оплате, напиши напрямую: "
-        f"{SUPPORT_CONTACT}\n"
-        f"Укажи свой ID: <code>{message.from_user.id}</code>",
-        parse_mode="HTML",
-    )
-
-
-@dp.message(Command("test_pro"))
-async def cmd_test_pro(message: types.Message):
-    uid = message.from_user.id
-    if ADMIN_ID == 0:
-        await message.answer(
-            f"Твой Telegram ID: <code>{uid}</code>\n\n"
-            "Вставь это число в строчку <code>ADMIN_ID = ...</code> в файле <b>main.py</b> "
-            "и перезапусти бота — тогда команда /test_pro будет бесплатно включать и выключать тебе PRO.",
-            parse_mode="HTML",
-        )
-        return
-
-    if uid != ADMIN_ID:
-        return
-
-    user = get_user(uid)
-    if is_pro(user):
-        set_pro_until(uid, 0)
-        await message.answer("🔧 Тестовый PRO <b>отключён</b>.", parse_mode="HTML")
-    else:
-        add_pro_days(uid, 30)
-        await message.answer("🔧 Тестовый PRO <b>включён на 30 дней</b>!", parse_mode="HTML")
-
-
-# ================= ОНБОРДИНГ И ВХОДНОЙ ТЕСТ =================
-@dp.callback_query(F.data == "choose_level_manual")
-async def cb_manual_level(callback: types.CallbackQuery):
-    await callback.answer()
-    await safe_edit(
-        callback.message,
-        "<b>Выбери свой текущий уровень испанского:</b>",
-        reply_markup=manual_level_kb(),
-    )
-
-
-@dp.callback_query(F.data.startswith("set_level:"))
-async def cb_set_level(callback: types.CallbackQuery):
-    level = callback.data.split(":")[1]
-    set_user_level(callback.from_user.id, level)
-    user = get_user(callback.from_user.id)
-    await callback.answer(f"Уровень сохранён: {level}")
-    await safe_edit(callback.message, main_menu_text(user), reply_markup=main_menu_kb(user))
-
-
-@dp.callback_query(F.data == "start_placement")
-async def cb_start_placement(callback: types.CallbackQuery):
-    uid = callback.from_user.id
-    placement_state[uid] = {"index": 0, "score": 0}
-    await callback.answer()
-    await render_placement_question(callback.message, uid)
-
-
-async def render_placement_question(message: types.Message, uid: int):
-    state = placement_state[uid]
-    idx = state["index"]
-    item = PLACEMENT_TEST[idx]
-
-    kb = InlineKeyboardBuilder()
-    for opt_idx, opt_text in enumerate(item["options"]):
-        kb.row(InlineKeyboardButton(text=opt_text, callback_data=f"pl_ans:{opt_idx}"))
-
-    await safe_edit(
-        message,
-        f"<b>🎯 Входной тест</b>\n\n{item['q']}",
-        reply_markup=kb.as_markup(),
-    )
-
-
-@dp.callback_query(F.data.startswith("pl_ans:"))
-async def cb_placement_answer(callback: types.CallbackQuery):
-    uid = callback.from_user.id
-    if uid not in placement_state:
-        await callback.answer("Тест устарел, начнём заново.")
-        placement_state[uid] = {"index": 0, "score": 0}
-        return await render_placement_question(callback.message, uid)
-
-    chosen = int(callback.data.split(":")[1])
-    state = placement_state[uid]
-    current_q = PLACEMENT_TEST[state["index"]]
-
-    if chosen == current_q["correct"]:
-        state["score"] += 1
-
-    state["index"] += 1
-    await callback.answer()
-
-    if state["index"] < len(PLACEMENT_TEST):
-        return await render_placement_question(callback.message, uid)
-
-    score = state["score"]
-    del placement_state[uid]
-
-    if score <= 2:
-        rec_level = "A1"
-    elif score <= 4:
-        rec_level = "B1"
-    else:
-        rec_level = "B2"
-
-    set_user_level(uid, rec_level)
-
-    kb = InlineKeyboardBuilder()
-    kb.row(InlineKeyboardButton(text="🚀 Отлично, погнали!", callback_data="menu_main"))
-    kb.row(InlineKeyboardButton(text="🔄 Выбрать другой уровень", callback_data="choose_level_manual"))
-
-    await safe_edit(
-        callback.message,
-        f"<b>🎯 Тест завершён!</b>\n\n"
-        f"Правильных ответов: <b>{score} из {len(PLACEMENT_TEST)}</b>\n"
-        f"Твой рекомендованный уровень: <b>{LEVEL_NAMES[rec_level]}</b>\n\n"
-        "Все слова, тесты и правила уже настроены под тебя. Изменить уровень можно в любой момент в профиле.",
-        reply_markup=kb.as_markup(),
-    )
-
-
-# ================= ГЛАВНОЕ МЕНЮ =================
-@dp.callback_query(F.data == "menu_main")
-async def cb_menu_main(callback: types.CallbackQuery):
-    user = get_user(callback.from_user.id)
-    await callback.answer()
-    await safe_edit(callback.message, main_menu_text(user), reply_markup=main_menu_kb(user))
-
-
-# ================= УЧИТЬ СЛОВА =================
-def build_words_menu(user: dict):
-    lvl = user["level"] or "A1"
-    topics = VOCAB[lvl]
-    has_pro = is_pro(user)
-
-    kb = InlineKeyboardBuilder()
-    for i, topic in enumerate(topics):
-        lock = "" if (not topic["pro"] or has_pro) else " 🔒 PRO"
-        kb.row(InlineKeyboardButton(text=f"{topic['title']}{lock}", callback_data=f"w_topic:{lvl}:{i}"))
-    kb.row(InlineKeyboardButton(text="◀️ В главное меню", callback_data="menu_main"))
-
-    text = f"<b>📚 Словарь · {LEVEL_NAMES[lvl]}</b>\n\nВыбери тему для изучения:"
-    return text, kb.as_markup()
-
-
-@dp.callback_query(F.data == "menu_words")
-async def cb_menu_words(callback: types.CallbackQuery):
-    user = get_user(callback.from_user.id)
-    text, kb = build_words_menu(user)
-    await callback.answer()
-    await safe_edit(callback.message, text, reply_markup=kb)
-
-
-@dp.callback_query(F.data.startswith("w_topic:"))
-async def cb_word_topic(callback: types.CallbackQuery):
-    _, lvl, topic_idx_s = callback.data.split(":")
-    topic_idx = int(topic_idx_s)
-    user = get_user(callback.from_user.id)
-    topic = VOCAB[lvl][topic_idx]
-
-    if topic["pro"] and not is_pro(user):
-        await callback.answer("Эта тема доступна в PRO ⭐", show_alert=True)
-        return await safe_edit(callback.message, pro_offer_text(user), reply_markup=pro_offer_kb())
-
-    await callback.answer()
-    await show_word_card(callback.message, lvl, topic_idx, 0)
-
-
-async def show_word_card(message: types.Message, lvl: str, topic_idx: int, word_idx: int):
-    topic = VOCAB[lvl][topic_idx]
-    words = topic["words"]
-    word_idx = word_idx % len(words)
-    es, ru, example = words[word_idx]
-
-    kb = InlineKeyboardBuilder()
-    kb.row(
-        InlineKeyboardButton(text="⬅️ Назад", callback_data=f"w_card:{lvl}:{topic_idx}:{word_idx - 1}"),
-        InlineKeyboardButton(text="✅ Выучил", callback_data=f"w_know:{lvl}:{topic_idx}:{word_idx}"),
-        InlineKeyboardButton(text="Дальше ➡️", callback_data=f"w_card:{lvl}:{topic_idx}:{word_idx + 1}"),
-    )
-    kb.row(InlineKeyboardButton(text="📚 К списку тем", callback_data="menu_words"))
-
-    text = (
-        f"<b>📚 {topic['title']}</b> ({word_idx + 1}/{len(words)})\n\n"
-        f"🇪🇸 <b>{es}</b>\n"
-        f"🇷🇺 {ru}\n\n"
-        f"💬 <i>{example}</i>"
-    )
-    await safe_edit(message, text, reply_markup=kb.as_markup())
-
-
-@dp.callback_query(F.data.startswith("w_card:"))
-async def cb_word_card(callback: types.CallbackQuery):
-    _, lvl, topic_idx_s, word_idx_s = callback.data.split(":")
-    await callback.answer()
-    await show_word_card(callback.message, lvl, int(topic_idx_s), int(word_idx_s))
-
-
-@dp.callback_query(F.data.startswith("w_know:"))
-async def cb_word_know(callback: types.CallbackQuery):
-    _, lvl, topic_idx_s, word_idx_s = callback.data.split(":")
-    inc_words_learned(callback.from_user.id)
-    await callback.answer("Отлично! +1 слово в прогресс ✅")
-    await show_word_card(callback.message, lvl, int(topic_idx_s), int(word_idx_s) + 1)
-
-
-# ================= ТРЕНИРОВКА (ТЕСТ) =================
-def get_quiz_pool(lvl: str):
-    level_words = []
-    all_translations = []
-    for l_code, topics in VOCAB.items():
-        for t in topics:
-            for es, ru, _ in t["words"]:
-                all_translations.append(ru)
-                if l_code == lvl:
-                    level_words.append((es, ru))
-    return level_words, list(set(all_translations))
-
-
-async def send_quiz_question(message: types.Message, user: dict, edit: bool = True):
-    if not is_pro(user) and get_daily_quiz_used(user) >= FREE_DAILY_QUIZ_LIMIT:
-        text = (
-            f"<b>🧠 Дневной лимит ({FREE_DAILY_QUIZ_LIMIT} вопросов) исчерпан</b>\n\n"
-            "Возвращайся завтра за новой бесплатной порцией или подключи <b>¡Vamos! PRO</b>, "
-            "чтобы тренироваться без ограничений."
-        )
-        if edit:
-            return await safe_edit(message, text, reply_markup=pro_offer_kb())
-        return await message.answer(text, reply_markup=pro_offer_kb(), parse_mode="HTML")
-
-    lvl = user["level"] or "A1"
-    level_words, all_translations = get_quiz_pool(lvl)
-    es, correct_ru = random.choice(level_words)
-
-    distractors = [t for t in all_translations if t != correct_ru]
-    options = random.sample(distractors, 3) + [correct_ru]
-    random.shuffle(options)
-    correct_idx = options.index(correct_ru)
-
-    quiz_state[user["user_id"]] = {
-        "es": es,
-        "ru": correct_ru,
-        "correct_idx": correct_idx,
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¡Vamos! — Испанский за 5 минут</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --terracotta: #C83E2B;
+      --crimson: #A8281C;
+      --gold: #E9A825;
+      --gold-bright: #FFD166;
+      --cobalt: #163052;
+      --cobalt-deep: #0E213A;
+      --stucco: #F7EFE4;
+      --ceramic: #FFFDF9;
+      --muted: #5E6A78;
+      --mx: 50%;
+      --my: 35%;
     }
 
-    kb = InlineKeyboardBuilder()
-    for i, opt in enumerate(options):
-        kb.row(InlineKeyboardButton(text=opt, callback_data=f"q_ans:{i}"))
-    kb.row(InlineKeyboardButton(text="◀️ В главное меню", callback_data="menu_main"))
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
-    limit_note = (
-        "∞ PRO"
-        if is_pro(user)
-        else f"Сегодня: {get_daily_quiz_used(user)}/{FREE_DAILY_QUIZ_LIMIT}"
-    )
-    text = (
-        f"<b>🧠 Тренировка · {LEVEL_NAMES[lvl]}</b> ({limit_note})\n\n"
-        f"Как переводится:\n🇪🇸 <b>{es}</b>?"
-    )
+    body {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--stucco);
+      color: var(--cobalt-deep);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-    if edit:
-        await safe_edit(message, text, reply_markup=kb.as_markup())
-    else:
-        await message.answer(text, reply_markup=kb.as_markup(), parse_mode="HTML")
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--stucco);
+      background-image:
+        radial-gradient(circle at 85% 8%, rgba(233, 168, 37, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(200, 62, 43, 0.16) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23163052' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M36 0L72 36L36 72L0 36Z'/%3E%3Ccircle cx='36' cy='36' r='14'/%3E%3Ccircle cx='36' cy='36' r='4' fill='%23E9A825' fill-opacity='0.14' stroke='none'/%3E%3Cpath d='M0 0h72v72H0z' stroke-opacity='0.03'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, auto, 72px 72px;
+    }
 
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='stuccoNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23fff8ee' surfaceScale='1.2'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23stuccoNoise)' opacity='0.32'/%3E%3C/svg%3E");
+    }
 
-@dp.callback_query(F.data == "menu_quiz")
-async def cb_menu_quiz(callback: types.CallbackQuery):
-    user = get_user(callback.from_user.id)
-    await callback.answer()
-    await send_quiz_question(callback.message, user, edit=True)
+    .app {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
 
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .screen.active {
+      display: flex;
+      animation: screenIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
 
-@dp.callback_query(F.data.startswith("q_ans:"))
-async def cb_quiz_answer(callback: types.CallbackQuery):
-    uid = callback.from_user.id
-    user = get_user(uid)
-    if uid not in quiz_state:
-        await callback.answer("Загружаю новый вопрос...")
-        return await send_quiz_question(callback.message, user, edit=True)
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-    chosen = int(callback.data.split(":")[1])
-    q = quiz_state.pop(uid)
-    is_right = chosen == q["correct_idx"]
-    record_quiz_result(uid, is_right)
+    .hero-arch {
+      margin: auto 0;
+      position: relative;
+      background: linear-gradient(165deg, #FFFDF9 0%, #F8EFE2 100%);
+      border-radius: 190px 190px 32px 32px;
+      padding: 46px 26px 28px;
+      text-align: center;
+      border: 1.5px solid rgba(233, 168, 37, 0.45);
+      box-shadow:
+        0 24px 48px -12px rgba(14, 33, 58, 0.18),
+        0 8px 18px -6px rgba(200, 62, 43, 0.14),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -10px 24px rgba(200, 62, 43, 0.05);
+      overflow: hidden;
+    }
 
-    if is_right:
-        res_text = f"✅ <b>Верно!</b>\n\n🇪🇸 <b>{q['es']}</b> — {q['ru']}"
-    else:
-        res_text = f"❌ <b>Не совсем.</b>\n\nПравильный перевод:\n🇪🇸 <b>{q['es']}</b> — {q['ru']}"
+    .hero-arch::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 180px 180px 24px 24px;
+      border: 1px solid rgba(233, 168, 37, 0.35);
+      pointer-events: none;
+    }
 
-    kb = InlineKeyboardBuilder()
-    kb.row(InlineKeyboardButton(text="➡️ Следующий вопрос", callback_data="menu_quiz"))
-    kb.row(InlineKeyboardButton(text="◀️ В главное меню", callback_data="menu_main"))
+    .emblem-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
+      animation: floatGentle 4.2s ease-in-out infinite;
+    }
 
-    await callback.answer("Верно! 🎉" if is_right else "Запоминаем!")
-    await safe_edit(callback.message, res_text, reply_markup=kb.as_markup())
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
 
-
-# ================= ГРАММАТИКА =================
-@dp.callback_query(F.data == "menu_grammar")
-async def cb_menu_grammar(callback: types.CallbackQuery):
-    user = get_user(callback.from_user.id)
-    lvl = user["level"] or "A1"
-    items = GRAMMAR[lvl]
-    has_pro = is_pro(user)
-
-    kb = InlineKeyboardBuilder()
-    for i, item in enumerate(items):
-        lock = "" if (not item["pro"] or has_pro) else " 🔒 PRO"
-        kb.row(InlineKeyboardButton(text=f"{item['title']}{lock}", callback_data=f"gr_item:{lvl}:{i}"))
-    kb.row(InlineKeyboardButton(text="◀️ В главное меню", callback_data="menu_main"))
-
-    await callback.answer()
-    await safe_edit(
-        callback.message,
-        f"<b>📖 Грамматика · {LEVEL_NAMES[lvl]}</b>\n\nВыбери короткую шпаргалку:",
-        reply_markup=kb.as_markup(),
-    )
-
-
-@dp.callback_query(F.data.startswith("gr_item:"))
-async def cb_grammar_item(callback: types.CallbackQuery):
-    _, lvl, idx_s = callback.data.split(":")
-    user = get_user(callback.from_user.id)
-    item = GRAMMAR[lvl][int(idx_s)]
-
-    if item["pro"] and not is_pro(user):
-        await callback.answer("Шпаргалка доступна в PRO ⭐", show_alert=True)
-        return await safe_edit(callback.message, pro_offer_text(user), reply_markup=pro_offer_kb())
-
-    kb = InlineKeyboardBuilder()
-    kb.row(InlineKeyboardButton(text="📖 К списку правил", callback_data="menu_grammar"))
-    kb.row(InlineKeyboardButton(text="◀️ В главное меню", callback_data="menu_main"))
-
-    await callback.answer()
-    await safe_edit(callback.message, item["text"], reply_markup=kb.as_markup())
-
-
-# ================= ФРАЗА ДНЯ =================
-@dp.callback_query(F.data == "menu_phrase")
-async def cb_menu_phrase(callback: types.CallbackQuery):
-    user = get_user(callback.from_user.id)
-    lvl = user["level"] or "A1"
-    phrases = PHRASES_OF_DAY[lvl]
-    day_idx = datetime.now().timetuple().tm_yday % len(phrases)
-    es, ru, note = phrases[day_idx]
-
-    kb = InlineKeyboardBuilder()
-    kb.row(InlineKeyboardButton(text="◀️ В главное меню", callback_data="menu_main"))
-
-    text = (
-        f"<b>💬 Фраза дня · {LEVEL_NAMES[lvl]}</b>\n\n"
-        f"🇪🇸 <b>{es}</b>\n"
-        f"🇷🇺 {ru}\n\n"
-        f"💡 <i>{note}</i>"
-    )
-    await callback.answer()
-    await safe_edit(callback.message, text, reply_markup=kb.as_markup())
-
-
-# ================= ПРОФИЛЬ И ПРОГРЕСС =================
-@dp.callback_query(F.data == "menu_profile")
-async def cb_menu_profile(callback: types.CallbackQuery):
-    user = get_user(callback.from_user.id)
-    lvl = LEVEL_NAMES.get(user["level"], "Не выбран")
-    total = user["quiz_total"]
-    correct = user["quiz_correct"]
-    acc = int((correct / total) * 100) if total > 0 else 0
-
-    if is_pro(user):
-        until_str = datetime.fromtimestamp(user["pro_until"]).strftime("%d.%m.%Y")
-        sub_text = f"⭐ PRO до {until_str}"
-    else:
-        sub_text = "Бесплатный"
-
-    kb = InlineKeyboardBuilder()
-    kb.row(InlineKeyboardButton(text="🔄 Сменить уровень / пересдать тест", callback_data="retest_menu"))
-    kb.row(InlineKeyboardButton(text="⭐ Подписка PRO", callback_data="menu_pro"))
-    kb.row(InlineKeyboardButton(text="◀️ В главное меню", callback_data="menu_main"))
-
-    text = (
-        "<b>📊 Твой прогресс в ¡Vamos!</b>\n\n"
-        f"Уровень: <b>{lvl}</b>\n"
-        f"Тариф: <b>{sub_text}</b>\n"
-        f"Выучено слов: <b>{user['words_learned']}</b>\n"
-        f"Тесты: <b>{correct}/{total}</b> верных ({acc}%)"
-    )
-    await callback.answer()
-    await safe_edit(callback.message, text, reply_markup=kb.as_markup())
-
-
-@dp.callback_query(F.data == "retest_menu")
-async def cb_retest_menu(callback: types.CallbackQuery):
-    await callback.answer()
-    await safe_edit(
-        callback.message,
-        "<b>Смена уровня 🇪🇸</b>\n\nПройти тест заново или выбрать вручную?",
-        reply_markup=onboarding_kb(),
-    )
-
-
-# ================= ПОДПИСКА TELEGRAM STARS (XTR) =================
-@dp.callback_query(F.data == "menu_pro")
-async def cb_menu_pro(callback: types.CallbackQuery):
-    user = get_user(callback.from_user.id)
-    await callback.answer()
-    await safe_edit(callback.message, pro_offer_text(user), reply_markup=pro_offer_kb())
-
-
-@dp.callback_query(F.data.startswith("buy_pro:"))
-async def cb_buy_pro(callback: types.CallbackQuery):
-    plan = callback.data.split(":")[1]
-    await callback.answer()
-
-    if plan == "week":
-        title = "¡Vamos! PRO — 1 неделя"
-        desc = "Полный доступ ко всем темам словаря, грамматике и безлимитным тестам на 7 дней."
-        amount = PRICE_WEEK_STARS
-        payload = "pro_week"
-    else:
-        title = "¡Vamos! PRO — 1 месяц"
-        desc = "Полный доступ ко всем темам словаря, грамматике и безлимитным тестам на 30 дней (−32%)."
-        amount = PRICE_MONTH_STARS
-        payload = "pro_month"
-
-    await bot.send_invoice(
-        chat_id=callback.from_user.id,
-        title=title,
-        description=desc,
-        payload=payload,
-        currency="XTR",
-        prices=[LabeledPrice(label=title, amount=amount)],
-        provider_token="",
-    )
-
-
-@dp.pre_checkout_query()
-async def on_pre_checkout(pre_checkout_query: PreCheckoutQuery):
-    await pre_checkout_query.answer(ok=True)
-
-
-@dp.message(F.successful_payment)
-async def on_successful_payment(message: types.Message):
-    payload = message.successful_payment.invoice_payload
-    days = 7 if payload == "pro_week" else 30
-    until_ts = add_pro_days(message.from_user.id, days)
-    until_str = datetime.fromtimestamp(until_ts).strftime("%d.%m.%Y %H:%M")
-
-    user = get_user(message.from_user.id)
-    await message.answer(
-        f"🎉 <b>Спасибо за оплату! ¡Vamos! PRO активирован!</b>\n\n"
-        f"Подписка действует до <b>{until_str}</b>. Все темы и безлимитные тесты уже открыты!",
-        reply_markup=main_menu_kb(user),
-        parse_mode="HTML",
-    )
-
-
-# ================= ЗАПУСК =================
-async def setup_bot_profile():
-    try:
-        await bot.set_my_description(
-            description=(
-                "¡HOLA! 🇪🇸 ¡VAMOS! — ТВОЙ ИСПАНСКИЙ ЗА 5 МИНУТ В ДЕНЬ.\n\n"
-                "ЧТО ВНУТРИ:\n"
-                "🎯 ВХОДНОЙ ТЕСТ ЗА 1 МИНУТУ — УРОВНИ A1, B1 И B2+\n"
-                "📱 3D-ТРЕНАЖЁР MINI APP С ОЗВУЧКОЙ И КАРТОЧКАМИ\n"
-                "🧠 БЫСТРЫЕ ТЕСТЫ И ПОНЯТНАЯ ГРАММАТИКА\n"
-                "💬 ЖИВАЯ «ФРАЗА ДНЯ» ОТ НОСИТЕЛЕЙ\n\n"
-                "ПЕРВЫЕ УРОКИ И ТЕСТ БЕСПЛАТНЫ. ЖМИ «ЗАПУСТИТЬ» ПРЯМО СЕЙЧАС 👇"
-            )
-        )
-        await bot.set_my_short_description(
-            short_description=(
-                "ИСПАНСКИЙ ЗА 5 МИНУТ 🇪🇸 A1–B2, ОЗВУЧКА И 3D-КАРТОЧКИ: "
-                f"{WEBAPP_URL}"
-            )
-        )
-        await bot.set_chat_menu_button(
-            menu_button=MenuButtonWebApp(
-                text="¡Vamos!",
-                web_app=WebAppInfo(url=WEBAPP_URL),
-            )
-        )
-        print("Описание, профиль и кнопка Mini App успешно обновлены.")
-    except Exception as e:
-        print(f"Не удалось обновить профиль автоматически: {e}")
-
-
-async def main():
-    init_db()
-    await setup_bot_profile()
-    print("¡Vamos! запущен и готов к работе.")
-    await dp.start_polling(bot)
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    .emblem {
