@@ -3,707 +3,423 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>¡Vamos! — Испанский за 5 минут</title>
+  <title>Español — ¡Vamos!</title>
+  <script src="https://telegram.org/js/telegram-web-app.js" async></script>
   <style>
     :root {
-      --terracotta: #C83E2B;
-      --gold: #E9A825;
-      --gold-bright: #FFD166;
-      --cobalt: #163052;
-      --cobalt-deep: #0E213A;
-      --stucco: #F6EDE0;
-      --muted: #5E6A78;
+      --bg-dark: #140D0C;
+      --glass-border: rgba(255, 214, 153, 0.22);
+      --glass-border-hover: rgba(255, 214, 153, 0.48);
+      --crimson-1: #C2332E;
+      --crimson-2: #6E1517;
+      --crimson-glow: rgba(194, 51, 46, 0.52);
+      --gold-1: #FBE0A2;
+      --gold-2: #C9913B;
+      --text: #FAF4EC;
+      --muted: rgba(250, 244, 236, 0.68);
+      --success: #3CC29E;
+      --nav-bg: rgba(16, 10, 9, 0.90);
       --mx: 50%;
-      --my: 30%;
+      --my: 25%;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body { min-height: 100vh; width: 100%; background-color: var(--bg-dark); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { display: flex; justify-content: center; overflow-x: hidden; }
 
-    html, body {
-      min-height: 100vh;
-      width: 100%;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--cobalt-deep);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      overflow-x: hidden;
-      /* Испанский плиточный узор Azulejo + тёплое солнце + матовая штукатурка на чистом CSS */
-      background-color: var(--stucco);
-      background-image:
-        radial-gradient(circle at 86% 10%, rgba(233, 168, 37, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 12% 88%, rgba(200, 62, 43, 0.16) 0%, transparent 46%),
-        repeating-linear-gradient(45deg, rgba(22, 48, 82, 0.03) 0 1px, transparent 1px 28px),
-        repeating-linear-gradient(-45deg, rgba(22, 48, 82, 0.03) 0 1px, transparent 1px 28px),
-        radial-gradient(rgba(200, 62, 43, 0.06) 1.5px, transparent 1.5px);
-      background-size: auto, auto, 40px 40px, 40px 40px, 40px 40px;
-    }
-
-    #fxCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 50;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: relative;
-      z-index: 5;
-    }
-
-    .screen { display: flex; flex-direction: column; gap: 14px; width: 100%; }
-    .hidden { display: none !important; }
-
-    /* ===== ЭКРАН 1: АНДАЛУЗСКАЯ АРКА ===== */
-    .hero-arch {
-      position: relative;
+    .bg-layer {
+      position: fixed; inset: 0; z-index: 0;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(250, 241, 228, 0.96) 100%);
-      border-radius: 165px 165px 30px 30px;
-      padding: 44px 24px 28px;
-      text-align: center;
-      border: 2px solid rgba(233, 168, 37, 0.55);
-      box-shadow:
-        0 26px 50px -14px rgba(14, 33, 58, 0.2),
-        0 8px 18px -6px rgba(200, 62, 43, 0.14),
-        inset 0 2px 3px #FFFFFF,
-        inset 0 -10px 24px rgba(200, 62, 43, 0.05);
-      overflow: hidden;
+        radial-gradient(circle at 82% 14%, rgba(247, 185, 85, 0.40) 0%, transparent 44%),
+        radial-gradient(circle at 18% 82%, rgba(182, 46, 42, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 50% 42%, rgba(92, 52, 42, 0.30) 0%, transparent 58%),
+        repeating-linear-gradient(45deg, rgba(255, 214, 153, 0.018) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(-45deg, rgba(255, 214, 153, 0.018) 0 1px, transparent 1px 28px),
+        linear-gradient(175deg, #273248 0%, #2C1D1A 38%, #120A09 100%);
     }
-    .hero-arch::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border-radius: 155px 155px 22px 22px;
-      border: 1px solid rgba(233, 168, 37, 0.38);
-      pointer-events: none;
+    .bg-arch {
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px; height: 310px; z-index: 1; pointer-events: none; opacity: 0.34;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 214, 140, 0.62) 0%, transparent 65%), linear-gradient(180deg, transparent 55%, var(--bg-dark) 100%);
     }
+    .app { position: relative; z-index: 2; width: 100%; max-width: 440px; min-height: 100vh; padding: 18px 16px 96px; display: flex; flex-direction: column; }
 
-    .emblem {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 18px;
-      border-radius: 26px;
-      background:
-        radial-gradient(circle at 28% 22%, rgba(255, 240, 195, 0.68) 0%, transparent 45%),
-        linear-gradient(140deg, #E85A3F 0%, #C83E2B 52%, #8F1E14 100%);
-      border: 2.5px solid var(--gold-bright);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 50px;
-      font-weight: 700;
-      color: #FFF9EE;
-      text-shadow: 0 3px 10px rgba(80, 12, 6, 0.45);
-      box-shadow:
-        0 14px 28px rgba(200, 62, 43, 0.34),
-        inset 0 2px 4px rgba(255, 224, 150, 0.72);
-      position: relative;
-      overflow: hidden;
-      animation: floatGentle 4s ease-in-out infinite;
+    .glass {
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 232, 195, 0.09) 0%, rgba(38, 25, 22, 0.56) 45%, rgba(18, 11, 10, 0.72) 100%);
+      backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-border); border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 240, 210, 0.22), inset 0 -1px 2px rgba(0, 0, 0, 0.45);
     }
-    .emblem::after {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: linear-gradient(115deg, transparent 40%, rgba(255, 248, 220, 0.55) 50%, transparent 60%);
-      transform: translateX(-120%);
-      animation: shineSweep 4.2s ease-in-out infinite;
-    }
-    @keyframes floatGentle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @keyframes shineSweep { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+    .glass::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle 220px at var(--mx) var(--my), rgba(255, 235, 195, 0.14) 0%, transparent 70%); opacity: 0.9; }
 
-    .kicker {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      margin-bottom: 6px;
-    }
-    .hero-arch h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 44px;
-      line-height: 1.05;
-      color: var(--cobalt-deep);
-      margin-bottom: 12px;
-    }
-    .hero-arch h1 span { color: var(--terracotta); }
-    .hero-arch p { color: var(--muted); font-size: 14px; line-height: 1.55; margin-bottom: 20px; }
+    .screen { display: none; flex-direction: column; gap: 16px; animation: fadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .screen.active { display: flex; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    .pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--cobalt);
-      background: rgba(22, 48, 82, 0.07);
-      border: 1px solid rgba(22, 48, 82, 0.12);
-      padding: 6px 11px;
-      border-radius: 999px;
-    }
+    .home-top { display: flex; align-items: flex-start; justify-content: space-between; margin-top: 4px; }
+    .flag-circle { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(255, 214, 153, 0.5); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); background: linear-gradient(180deg, #AA151B 0% 25%, #F1BF00 25% 75%, #AA151B 75% 100%); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .icon-circle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.07); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
+    .hero-title { font-family: Georgia, serif; font-size: 46px; font-weight: 700; line-height: 1; margin-top: 6px; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); }
+    .hero-sub { font-size: 15px; color: var(--muted); line-height: 1.4; max-width: 240px; margin-top: 6px; }
 
-    .btn-primary {
-      width: 100%;
-      border: none;
-      border-radius: 18px;
-      padding: 17px 20px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #FFFDF8;
-      background: linear-gradient(180deg, #DC4A34 0%, #B52E1E 100%);
-      border-bottom: 3px solid #7E1B10;
-      box-shadow: 0 12px 24px rgba(181, 46, 30, 0.34), inset 0 1px 1px rgba(255, 224, 180, 0.55);
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-    .btn-primary:active { transform: translateY(2px) scale(0.985); }
+    .progress-card { padding: 18px 20px; display: flex; align-items: center; gap: 20px; }
+    .ring-wrap { position: relative; width: 92px; height: 92px; flex-shrink: 0; }
+    .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 8; }
+    .ring-fill { fill: none; stroke: url(#goldGrad); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 251.2; stroke-dashoffset: 80.4; }
+    .ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 800; }
+    .level-meta { display: flex; flex-direction: column; gap: 4px; }
+    .level-label { font-size: 13px; color: var(--muted); }
+    .level-val { font-size: 26px; font-weight: 800; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .xp-line { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--gold-1); }
 
-    /* ===== ЭКРАН 2: 3D PBR КАРТОЧКИ ===== */
-    .topbar { display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700; }
-    .brand span { color: var(--terracotta); }
-    .stats { display: flex; gap: 8px; }
-    .badge {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FBF3E6 100%);
-      border: 1.5px solid rgba(233, 168, 37, 0.7);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      box-shadow: 0 4px 10px rgba(14, 33, 58, 0.08);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .badge.pop { transform: scale(1.2); }
+    .btn-crimson { width: 100%; border: 1px solid rgba(255, 190, 170, 0.25); border-radius: 999px; padding: 15px 22px; font-size: 16px; font-weight: 700; color: #FFF9F2; background: linear-gradient(180deg, var(--crimson-1) 0%, var(--crimson-2) 100%); box-shadow: 0 12px 26px var(--crimson-glow), inset 0 1px 0 rgba(255, 220, 200, 0.3); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .btn-gold { width: 100%; border: none; border-radius: 999px; padding: 15px 22px; font-size: 16px; font-weight: 800; color: #241508; background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 100%); box-shadow: 0 12px 26px rgba(201, 145, 59, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65); cursor: pointer; }
+    .section-title { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .sections-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .section-tile { padding: 18px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; cursor: pointer; }
+    .tile-icon { font-size: 26px; }
+    .tile-name { font-size: 13px; font-weight: 600; color: var(--text); }
 
-    .levels {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: rgba(22, 48, 82, 0.08);
-      padding: 5px;
-      border-radius: 16px;
-    }
-    .lvl-btn {
-      border: none;
-      background: transparent;
-      padding: 10px 4px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 12px;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .lvl-btn.active {
-      background: #FFFFFF;
-      color: var(--cobalt-deep);
-      box-shadow: 0 3px 10px rgba(14, 33, 58, 0.12);
-    }
+    .lesson-header { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; }
+    .lesson-bar { height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; }
+    .lesson-bar-fill { height: 100%; width: 30%; background: linear-gradient(90deg, var(--crimson-1), var(--gold-1)); border-radius: 999px; transition: width 0.35s ease; }
+    .lesson-photo { height: 165px; border-radius: 20px; border: 1px solid var(--glass-border); background: radial-gradient(circle at 75% 25%, rgba(241, 191, 0, 0.38) 0%, transparent 50%), linear-gradient(160deg, rgba(170, 21, 27, 0.65) 0%, rgba(28, 18, 16, 0.85) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 16px; }
+    .lesson-es { font-family: Georgia, serif; font-size: 32px; font-weight: 700; }
+    .lesson-panel { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .lesson-q-row { display: flex; align-items: center; gap: 12px; }
+    .audio-btn { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; border: 1px solid var(--glass-border); background: rgba(255, 214, 153, 0.14); color: var(--gold-1); font-size: 20px; cursor: pointer; }
+    .option-btn { width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05); color: var(--text); font-size: 15px; font-weight: 500; cursor: pointer; }
+    .option-btn.selected { border-color: var(--gold-1); background: rgba(247, 209, 134, 0.16); }
+    .option-btn.correct { border-color: var(--success); background: rgba(60, 194, 158, 0.22); }
+    .option-btn.wrong { border-color: #E05A47; background: rgba(224, 90, 71, 0.22); }
 
-    .progress-wrap { display: flex; align-items: center; gap: 10px; }
-    .progress-bar { flex: 1; height: 9px; background: rgba(22, 48, 82, 0.12); border-radius: 999px; overflow: hidden; }
-    .progress-fill {
-      height: 100%;
-      width: 17%;
-      background: linear-gradient(90deg, var(--gold) 0%, var(--terracotta) 100%);
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .progress-label { font-size: 12px; font-weight: 800; color: var(--cobalt); min-width: 34px; text-align: right; }
+    .profile-head { padding: 16px; display: flex; align-items: center; gap: 14px; }
+    .avatar { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--gold-1); background: linear-gradient(135deg, #6E1517, #C9913B); display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+    .badge-lvl { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-border); }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-card { padding: 14px; display: flex; align-items: center; gap: 12px; }
+    .stat-ico { font-size: 26px; }
+    .stat-num { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+    .chart-card { padding: 18px 16px 14px; }
+    .bars { height: 115px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: end; margin-top: 14px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bar { width: 100%; border-radius: 8px 8px 4px 4px; background: rgba(255, 255, 255, 0.14); position: relative; }
+    .bar.active { background: linear-gradient(180deg, #E25144 0%, #8E1B1A 100%); box-shadow: 0 6px 18px rgba(226, 81, 68, 0.45); }
+    .bar-tip { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); background: rgba(255, 240, 220, 0.16); padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .bar-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
 
-    .card-stage { perspective: 1200px; height: 325px; }
-    .card-tilt { width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.16s ease-out; }
-    .card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
-    }
-    .card-inner.flipped { transform: rotateY(180deg); }
-    .card-slide { animation: cardSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes cardSlide { from { opacity: 0.4; transform: translateX(16px) scale(0.97); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    .perk-list { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 14px; }
+    .perk { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+    .perk span { color: var(--gold-1); font-weight: 800; }
+    .plan-card { padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--glass-border); background: rgba(255, 255, 255, 0.04); display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .plan-card.selected { border-color: var(--crimson-1); background: rgba(182, 46, 42, 0.18); }
+    .plan-price { font-weight: 800; color: var(--gold-1); font-size: 15px; }
 
-    .card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 28px;
-      padding: 24px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-      box-shadow:
-        0 24px 42px -14px rgba(14, 33, 58, 0.24),
-        0 8px 16px -6px rgba(14, 33, 58, 0.1),
-        inset 0 2px 3px rgba(255, 255, 255, 0.92),
-        inset 0 -3px 8px rgba(22, 48, 82, 0.06);
-    }
-    .card-front {
-      background:
-        repeating-linear-gradient(135deg, rgba(233, 168, 37, 0.03) 0 2px, transparent 2px 10px),
-        linear-gradient(155deg, #FFFFFF 0%, #FDF8EF 55%, #F5E8D5 100%);
-      border: 1.5px solid rgba(233, 168, 37, 0.5);
-    }
-    .card-back {
-      transform: rotateY(180deg);
-      background:
-        radial-gradient(circle at 20% 15%, rgba(45, 92, 150, 0.45) 0%, transparent 55%),
-        linear-gradient(155deg, #1A3A63 0%, #102542 100%);
-      color: #FFF9F0;
-      border: 1.5px solid rgba(255, 209, 102, 0.55);
-    }
+    .profile-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-top: 8px; }
+    .avatar-edit-wrap { position: relative; cursor: pointer; }
+    .avatar-edit-badge { position: absolute; right: 0; bottom: 2px; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); color: #241508; border: 2px solid var(--bg-dark); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    .profile-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 8px; text-align: center; }
+    .profile-stats-row div:not(:last-child) { border-right: 1px solid var(--glass-border); }
+    .p-val { font-size: 19px; font-weight: 800; }
+    .p-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .tile-trim {
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 10px;
-      background: repeating-linear-gradient(90deg, var(--terracotta) 0 18px, var(--gold) 18px 24px, var(--cobalt) 24px 42px, var(--gold) 42px 48px);
-    }
-    .pbr-glare {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle 220px at var(--mx) var(--my), rgba(255, 252, 240, 0.55) 0%, rgba(255, 215, 130, 0.14) 38%, transparent 72%);
-    }
+    .modal-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(10, 6, 5, 0.78); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal-card { width: 100%; max-width: 380px; padding: 22px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .av-opt { height: 50px; border-radius: 14px; border: 1.5px solid var(--glass-border); background: rgba(255, 255, 255, 0.06); font-size: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .av-opt.selected { border-color: var(--gold-1); background: rgba(247, 209, 134, 0.2); transform: scale(1.06); }
+    .input-field { width: 100%; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.35); color: var(--text); font-size: 15px; font-family: inherit; outline: none; user-select: text; }
 
-    .card-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      background: rgba(200, 62, 43, 0.1);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      position: relative;
-      z-index: 2;
-    }
-    .card-back .card-tag { color: var(--gold-bright); background: rgba(255, 209, 102, 0.16); }
+    .menu-list { padding: 6px 14px; display: flex; flex-direction: column; }
+    .menu-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 2px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 14px; font-weight: 500; cursor: pointer; }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-left { display: flex; align-items: center; gap: 12px; }
+    .switch { width: 46px; height: 26px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); position: relative; cursor: pointer; }
+    .switch.on { background: var(--crimson-1); }
+    .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.2s ease; }
+    .switch.on::after { transform: translateX(20px); }
 
-    .word {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 38px;
-      font-weight: 700;
-      line-height: 1.12;
-      margin-bottom: 6px;
-      position: relative;
-      z-index: 2;
-    }
-    .phonetic { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 18px; position: relative; z-index: 2; }
-    .translation { font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; color: var(--gold-bright); margin-bottom: 10px; position: relative; z-index: 2; }
-    .example-es { font-size: 15px; font-weight: 700; color: #FFFFFF; line-height: 1.4; margin-bottom: 6px; position: relative; z-index: 2; }
-    .example-ru { font-size: 13px; color: rgba(255, 245, 232, 0.82); line-height: 1.45; margin-bottom: 16px; position: relative; z-index: 2; }
-
-    .audio-row { display: flex; gap: 8px; align-items: center; position: relative; z-index: 3; }
-    .speak-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1.5px solid rgba(233, 168, 37, 0.7);
-      background: linear-gradient(180deg, #FFF5DB 0%, #FFE4A3 100%);
-      color: var(--cobalt-deep);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(233, 168, 37, 0.25);
-    }
-    .speak-btn:active { transform: scale(0.95); }
-    .speed-btn {
-      border: 1.5px solid rgba(22, 48, 82, 0.16);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--cobalt);
-      padding: 10px 12px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .speed-btn.slow { background: var(--cobalt); color: var(--gold-bright); border-color: var(--cobalt); }
-
-    .wave { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 14px; }
-    .wave i { display: block; width: 3px; height: 5px; border-radius: 3px; background: var(--terracotta); }
-    .speak-btn.speaking .wave i { animation: eq 0.6s ease-in-out infinite alternate; }
-    .speak-btn.speaking .wave i:nth-child(2) { animation-delay: 0.15s; }
-    .speak-btn.speaking .wave i:nth-child(3) { animation-delay: 0.3s; }
-    .speak-btn.speaking .wave i:nth-child(4) { animation-delay: 0.1s; }
-    @keyframes eq { from { height: 4px; } to { height: 14px; } }
-
-    .hint { position: absolute; bottom: 14px; font-size: 11px; font-weight: 600; opacity: 0.58; z-index: 2; }
-
-    .controls { display: grid; grid-template-columns: 1fr 1.9fr 1fr; gap: 10px; }
-    .ctrl-btn {
-      border: 1.5px solid rgba(22, 48, 82, 0.12);
-      border-radius: 18px;
-      padding: 15px 10px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F7EFE3 100%);
-      color: var(--cobalt-deep);
-      box-shadow: 0 6px 14px rgba(14, 33, 58, 0.08);
-    }
-    .ctrl-btn.know {
-      border: none;
-      border-bottom: 3px solid #091526;
-      background: linear-gradient(180deg, #1E4270 0%, #112746 100%);
-      color: var(--gold-bright);
-      box-shadow: 0 10px 22px rgba(16, 37, 66, 0.28);
-    }
-    .ctrl-btn:active { transform: translateY(2px) scale(0.96); }
-
-    .voice-status { text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px; background: var(--nav-bg); backdrop-filter: blur(20px); border-top: 1px solid var(--glass-border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 8px 14px; z-index: 30; }
+    .nav-btn { border: none; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .nav-btn .ico { font-size: 19px; }
+    .nav-btn.active { color: #E25A4E; }
+    .nav-btn.active[data-nav="premium"] { color: var(--gold-1); }
+    .toast { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: rgba(24, 16, 14, 0.94); border: 1px solid var(--gold-1); color: var(--text); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 50; white-space: nowrap; }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <canvas id="fxCanvas"></canvas>
+  <div class="bg-layer"></div>
+  <div class="bg-arch"></div>
 
-  <div class="app">
-    <section id="startScreen" class="screen">
-      <div class="hero-arch">
-        <div class="emblem">Ñ</div>
-        <div class="kicker">España · Тренажёр</div>
-        <h1><span>¡</span>Vamos<span>!</span></h1>
-        <p>Испанский за 5 минут в день. Живая озвучка, тактильные 3D-карточки и настоящие разговорные фразы.</p>
-        <div class="pills">
-          <span class="pill">🔊 HD-озвучка</span>
-          <span class="pill">🎯 A1 · B1 · B2+</span>
-          <span class="pill">🇪🇸 Живой сленг</span>
+  <main class="app">
+    <section id="screen-home" class="screen active">
+      <div class="home-top">
+        <div class="flag-circle">🇪🇸</div>
+        <button class="icon-circle" id="bellBtn">🔔</button>
+      </div>
+      <div>
+        <h1 class="hero-title">Español</h1>
+        <p class="hero-sub">Изучай испанский легко и с удовольствием</p>
+      </div>
+      <div class="glass progress-card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 100 100">
+            <defs><linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F7D186" /><stop offset="100%" stop-color="#D99B3D" /></linearGradient></defs>
+            <circle class="ring-track" cx="50" cy="50" r="40" />
+            <circle class="ring-fill" cx="50" cy="50" r="40" />
+          </svg>
+          <div class="ring-text">68%</div>
         </div>
-        <button class="btn-primary" id="startBtn">Начать тренировку</button>
+        <div class="level-meta">
+          <div class="level-label">Твой уровень</div>
+          <div class="level-val" id="levelSwitch">A2 <span style="font-size:18px;opacity:.6">›</span></div>
+          <div class="xp-line">⭐ <span id="xpHome">1250</span> XP</div>
+        </div>
+      </div>
+      <button class="btn-crimson" id="continueBtn">▶ Продолжить урок</button>
+      <div class="section-title">Разделы</div>
+      <div class="sections-grid">
+        <div class="glass section-tile" data-open="lesson"><div class="tile-icon">📖</div><div class="tile-name">Грамматика</div></div>
+        <div class="glass section-tile" data-open="lesson"><div class="tile-icon">🎧</div><div class="tile-name">Аудирование</div></div>
+        <div class="glass section-tile" data-open="lesson"><div class="tile-icon">💬</div><div class="tile-name">Разговорная практика</div></div>
+        <div class="glass section-tile" data-open="lesson"><div class="tile-icon">🏆</div><div class="tile-name">Тесты</div></div>
       </div>
     </section>
 
-    <section id="cardsScreen" class="screen hidden">
-      <div class="topbar">
-        <div class="brand"><span>¡</span>Vamos<span>!</span></div>
-        <div class="stats">
-          <div class="badge">🔥 <span id="streakCount">1</span></div>
-          <div class="badge" id="learnedBadge">✅ <span id="learnedCount">0</span></div>
-        </div>
+    <section id="screen-lesson" class="screen">
+      <div class="lesson-header"><button class="icon-circle" data-go="home">‹</button><span id="lessonCounter">Урок 1 из 5</span><button class="icon-circle" data-go="home">✕</button></div>
+      <div class="lesson-bar"><div class="lesson-bar-fill" id="lessonBarFill"></div></div>
+      <div class="lesson-photo"><div style="font-size:12px;color:var(--gold-1);letter-spacing:.12em;text-transform:uppercase;">🇪🇸 Испания • <span id="lessonCity">Севилья</span></div><div class="lesson-es" id="lessonEs">Buenos días</div></div>
+      <div class="glass lesson-panel">
+        <div class="lesson-q-row"><button class="audio-btn" id="lessonAudioBtn">🔊</button><div style="font-size:15px;font-weight:600;">Выберите правильный вариант перевода:</div></div>
+        <div id="lessonOptions" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <button class="btn-crimson" id="checkBtn" style="margin-top:6px;">Проверить</button>
       </div>
-
-      <div class="levels">
-        <button class="lvl-btn active" data-lvl="A1">A1 База</button>
-        <button class="lvl-btn" data-lvl="B1">B1 Средний</button>
-        <button class="lvl-btn" data-lvl="B2">B2+ Профи</button>
-      </div>
-
-      <div class="progress-wrap">
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        <div class="progress-label" id="progressLabel">1/6</div>
-      </div>
-
-      <div class="card-stage" id="cardStage">
-        <div class="card-tilt" id="cardTilt">
-          <div class="card-inner" id="cardInner">
-            <div class="card-face card-front">
-              <div class="tile-trim"></div>
-              <div class="pbr-glare"></div>
-              <div class="card-tag" id="cardTag">База</div>
-              <div class="word" id="esWord">¡Hola!</div>
-              <div class="phonetic" id="phonetic">[ó-ла]</div>
-              <div class="audio-row">
-                <button class="speak-btn" id="speakWordBtn">
-                  <span class="wave"><i></i><i></i><i></i><i></i></span>
-                  <span>Слушать</span>
-                </button>
-                <button class="speed-btn" id="speedBtn">1.0x</button>
-              </div>
-              <div class="hint">Нажми на карточку, чтобы перевернуть</div>
-            </div>
-
-            <div class="card-face card-back">
-              <div class="tile-trim"></div>
-              <div class="pbr-glare"></div>
-              <div class="card-tag">Перевод и живой пример</div>
-              <div class="translation" id="ruWord">Привет!</div>
-              <div class="example-es" id="exampleEs">Hola, ¿qué tal estás hoy?</div>
-              <div class="example-ru" id="exampleRu">Привет, как ты сегодня?</div>
-              <div class="audio-row">
-                <button class="speak-btn" id="speakExBtn">
-                  <span class="wave"><i></i><i></i><i></i><i></i></span>
-                  <span>Озвучить пример</span>
-                </button>
-              </div>
-              <div class="hint">Нажми ещё раз, чтобы вернуть</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <button class="ctrl-btn" id="prevBtn">⬅️</button>
-        <button class="ctrl-btn know" id="knowBtn">✨ Выучил</button>
-        <button class="ctrl-btn" id="nextBtn">➡️</button>
-      </div>
-
-      <div class="voice-status" id="voiceStatus">🎙 Испанский голос (ES) готов</div>
     </section>
+
+    <section id="screen-progress" class="screen">
+      <div class="lesson-header"><button class="icon-circle" data-go="home">‹</button><span>Прогресс</span><button class="icon-circle" id="shareBtn">📊</button></div>
+      <div class="glass profile-head">
+        <div class="avatar">🐂</div>
+        <div>
+          <div style="font-size:20px;font-weight:800;"><span class="user-name">Путешественник</span> 👑</div>
+          <div class="badge-lvl">Уровень <span class="user-lvl">A2</span></div>
+          <div class="xp-line" style="margin-top:6px;">⭐ <span class="user-xp">1250</span> XP</div>
+        </div>
+      </div>
+      <div class="section-title">Статистика</div>
+      <div class="stats-grid">
+        <div class="glass stat-card"><div class="stat-ico">🔥</div><div><div class="stat-num">12</div><div class="stat-lbl">дней подряд</div></div></div>
+        <div class="glass stat-card"><div class="stat-ico">✅</div><div><div class="stat-num">78%</div><div class="stat-lbl">правильных ответов</div></div></div>
+        <div class="glass stat-card"><div class="stat-ico">🕒</div><div><div class="stat-num">18 ч</div><div class="stat-lbl">занятий</div></div></div>
+        <div class="glass stat-card"><div class="stat-ico">🏆</div><div><div class="stat-num">5</div><div class="stat-lbl">достижений</div></div></div>
+      </div>
+      <div class="glass chart-card">
+        <div class="section-title" style="margin:0;">Твой прогресс по уровням</div>
+        <div class="bars">
+          <div class="bar-col"><div class="bar" style="height:34%;"></div><span class="bar-lbl">A1</span></div>
+          <div class="bar-col"><div class="bar active" style="height:68%;"><span class="bar-tip">68%</span></div><span class="bar-lbl" style="color:var(--text);">A2</span></div>
+          <div class="bar-col"><div class="bar" style="height:52%;"></div><span class="bar-lbl">B1</span></div>
+          <div class="bar-col"><div class="bar" style="height:76%;"></div><span class="bar-lbl">B2</span></div>
+          <div class="bar-col"><div class="bar" style="height:92%;"></div><span class="bar-lbl">C1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-premium" class="screen">
+      <div class="lesson-header"><span style="font-weight:800;font-size:18px;color:var(--gold-1);">👑 Premium</span><button class="icon-circle" data-go="home">✕</button></div>
+      <div class="glass" style="padding:22px 18px;">
+        <h2 style="font-size:24px;line-height:1.2;margin-bottom:10px;">Открой больше<br>возможностей</h2>
+        <div class="perk-list">
+          <div class="perk"><span>✓</span> Все уроки и уровни A1–C1</div>
+          <div class="perk"><span>✓</span> Безлимитные диалоги с ИИ</div>
+          <div class="perk"><span>✓</span> Проверка произношения</div>
+          <div class="perk"><span>✓</span> Заморозка серии и без рекламы</div>
+        </div>
+        <button class="btn-gold" id="subscribeBtn">Оформить Premium</button>
+      </div>
+      <div class="section-title">Выбери тариф (Telegram Stars)</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="plan-card selected" data-stars="135" data-plan="month"><div><b>1 месяц</b><div style="font-size:11px;color:var(--muted);">Выгоднее недели на 32%</div></div><div class="plan-price">135 ⭐</div></div>
+        <div class="plan-card" data-stars="50" data-plan="week"><div><b>1 неделя</b><div style="font-size:11px;color:var(--muted);">Попробовать все функции</div></div><div class="plan-price">50 ⭐</div></div>
+        <div class="plan-card" data-stars="990" data-plan="year"><div><b>1 год</b><div style="font-size:11px;color:var(--muted);">Максимальная скидка −39%</div></div><div class="plan-price">990 ⭐</div></div>
+      </div>
+    </section>
+
+    <section id="screen-profile" class="screen">
+      <div class="lesson-header"><span style="width:40px;"></span><span>Профиль</span><button class="icon-circle" data-go="settings">⚙️</button></div>
+      <div class="profile-center">
+        <div class="avatar-edit-wrap" id="openEditProfileBtn">
+          <div class="avatar user-avatar" style="width:88px;height:88px;font-size:42px;">🐂</div>
+          <div class="avatar-edit-badge">✏️</div>
+        </div>
+        <div style="font-size:22px;font-weight:800;margin-top:4px;" class="user-name">Путешественник</div>
+        <div style="font-size:13px;color:var(--muted);" id="userHandle">@vamos_es</div>
+      </div>
+      <div class="glass profile-stats-row">
+        <div><div class="p-val user-xp">1250</div><div class="p-lbl">XP</div></div>
+        <div><div class="p-val">68%</div><div class="p-lbl">Прогресс</div></div>
+        <div><div class="p-val">12</div><div class="p-lbl">Дней</div></div>
+      </div>
+      <div class="glass menu-list">
+        <div class="menu-item" id="editProfileMenuBtn"><div class="menu-left"><span>✏️</span>Изменить аватар и ник</div><span style="color:var(--muted);">›</span></div>
+        <div class="menu-item" id="profileLevelBtn"><div class="menu-left"><span>🎯</span>Мой уровень</div><span style="color:var(--muted);"><span class="user-lvl">A2</span> ›</span></div>
+        <div class="menu-item" onclick="showToast('🏆 Открыто 5 из 18 достижений!')"><div class="menu-left"><span>🏆</span>Мои достижения</div><span style="color:var(--muted);">›</span></div>
+        <div class="menu-item" data-go="progress"><div class="menu-left"><span>🕒</span>История уроков</div><span style="color:var(--muted);">›</span></div>
+        <div class="menu-item" onclick="showToast('Напиши /paysupport в боте')"><div class="menu-left"><span>❓</span>Поддержка</div><span style="color:var(--muted);">›</span></div>
+      </div>
+    </section>
+
+    <section id="screen-settings" class="screen">
+      <div class="lesson-header"><button class="icon-circle" data-go="profile">‹</button><span>Настройки</span><span style="width:40px;"></span></div>
+      <div class="glass menu-list">
+        <div class="menu-item"><div class="menu-left"><span>🌐</span>Язык приложения</div><span style="color:var(--muted);">Русский ›</span></div>
+        <div class="menu-item"><div class="menu-left"><span>🔔</span>Уведомления</div><div class="switch on" id="swNotify"></div></div>
+        <div class="menu-item"><div class="menu-left"><span>🔊</span>Звук</div><div class="switch on" id="swSound"></div></div>
+        <div class="menu-item"><div class="menu-left"><span>🕒</span>Напоминания</div><span style="color:var(--muted);">19:00 ›</span></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-nav="home"><span class="ico">🏠</span>Главная</button>
+    <button class="nav-btn" data-nav="progress"><span class="ico">📊</span>Прогресс</button>
+    <button class="nav-btn" data-nav="premium"><span class="ico">👑</span>Premium</button>
+    <button class="nav-btn" data-nav="profile"><span class="ico">👤</span>Профиль</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="glass modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;"><b style="font-size:18px;">Редактировать профиль</b><button class="icon-circle" id="closeEditModalBtn">✕</button></div>
+      <div style="font-size:12px;color:var(--muted);">Выбери аватарку:</div>
+      <div class="avatar-grid">
+        <button class="av-opt selected" data-av="🐂">🐂</button><button class="av-opt" data-av="💃">💃</button><button class="av-opt" data-av="🎸">🎸</button><button class="av-opt" data-av="🌞">🌞</button><button class="av-opt" data-av="👑">👑</button>
+        <button class="av-opt" data-av="🦁">🦁</button><button class="av-opt" data-av="🔥">🔥</button><button class="av-opt" data-av="⚽">⚽</button><button class="av-opt" data-av="🌹">🌹</button><button class="av-opt" data-av="✈️">✈️</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">Твой никнейм:</div>
+      <input type="text" class="input-field" id="nickInput" maxlength="20" placeholder="Например, Матадор" />
+      <button class="btn-gold" id="saveProfileBtn">Сохранить изменения</button>
+    </div>
   </div>
 
-  <script src="https://telegram.org/js/telegram-web-app.js" async></script>
   <script>
-    window.addEventListener("load", function () {
-      var tg = window.Telegram && window.Telegram.WebApp;
-      if (tg) {
-        tg.ready();
-        tg.expand();
-        try { tg.setHeaderColor("#F6EDE0"); } catch (e) {}
-      }
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor("#1D1413"); tg.setBackgroundColor("#140D0C"); } catch (e) {} }
+    const user = tg?.initDataUnsafe?.user;
+    if (user) {
+      document.querySelectorAll(".user-name").forEach(el => el.textContent = user.first_name || "Путешественник");
+      if (user.username) document.getElementById("userHandle").textContent = "@" + user.username;
+    }
+    function applySavedProfile() {
+      const savedName = localStorage.getItem("vamos_nick"), savedAv = localStorage.getItem("vamos_avatar");
+      if (savedName) document.querySelectorAll(".user-name").forEach(el => el.textContent = savedName);
+      if (savedAv) document.querySelectorAll(".avatar, .user-avatar").forEach(el => el.textContent = savedAv);
+    }
+    applySavedProfile();
+    document.addEventListener("pointermove", (e) => {
+      document.documentElement.style.setProperty("--mx", (e.clientX / window.innerWidth * 100) + "%");
+      document.documentElement.style.setProperty("--my", (e.clientY / window.innerHeight * 100) + "%");
     });
 
-    function haptic(type) {
-      try { window.Telegram.WebApp.HapticFeedback.impactOccurred(type || "light"); } catch (e) {}
-    }
-    function safeGet(k, d) { try { return Number(localStorage.getItem(k) || d); } catch (e) { return d; } }
-    function safeSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
-
-    var DECKS = {
-      A1: [
-        { tag: "База", es: "¡Hola!", ph: "[ó-ла]", ru: "Привет!", exEs: "Hola, ¿qué tal estás hoy?", exRu: "Привет, как ты сегодня?" },
-        { tag: "Вежливость", es: "Muchas gracias", ph: "[мý-час грá-сьяс]", ru: "Большое спасибо", exEs: "Muchas gracias por tu ayuda.", exRu: "Большое спасибо за твою помощь." },
-        { tag: "Кафе", es: "La cuenta, por favor", ph: "[ла куэ́н-та пор фа-вóр]", ru: "Счёт, пожалуйста", exEs: "Perdone, la cuenta, por favor.", exRu: "Извините, счёт, пожалуйста." },
-        { tag: "Общение", es: "¡Hasta luego!", ph: "[áс-та луэ́-го]", ru: "До скорого!", exEs: "Nos vemos mañana, ¡hasta luego!", exRu: "Увидимся завтра, до скорого!" },
-        { tag: "Фраза дня", es: "¡Poco a poco!", ph: "[пó-ко а пó-ко]", ru: "Шаг за шагом", exEs: "Poco a poco hablo mejor español.", exRu: "Потихоньку я говорю по-испански лучше." },
-        { tag: "Еда", es: "¡Qué rico!", ph: "[ке ррú-ко]", ru: "Как вкусно!", exEs: "Esta paella está muy rica.", exRu: "Эта паэлья очень вкусная." }
-      ],
-      B1: [
-        { tag: "Путешествия", es: "El equipaje", ph: "[эль э-ки-пá-хе]", ru: "Багаж", exEs: "¿Dónde puedo recoger mi equipaje?", exRu: "Где я могу забрать свой багаж?" },
-        { tag: "Работа", es: "Aplazar", ph: "[а-пла-сáр]", ru: "Отложить / перенести", exEs: "Vamos a aplazar la reunión al lunes.", exRu: "Давай перенесём встречу на понедельник." },
-        { tag: "Эмоции", es: "Estar ilusionado", ph: "[эс-тáр и-лу-сьо-нá-до]", ru: "Быть в предвкушении", exEs: "Estoy muy ilusionado con el viaje a Madrid.", exRu: "Я в большом предвкушении поездки в Мадрид." },
-        { tag: "Чувства", es: "Echar de menos", ph: "[э-чáр дэ мэ́-нос]", ru: "Скучать по кому-то", exEs: "Te echo mucho de menos, amigo.", exRu: "Я очень по тебе скучаю, друг." },
-        { tag: "Общение", es: "Me da igual", ph: "[мэ да и-гуáль]", ru: "Мне без разницы", exEs: "¿Tapas o paella? A mí me da igual.", exRu: "Тапас или паэлья? Мне всё равно." },
-        { tag: "Совпадение", es: "¡Qué casualidad!", ph: "[ке ка-суа-ли-дáд]", ru: "Какое совпадение!", exEs: "¡Qué casualidad encontrarte aquí!", exRu: "Какое совпадение встретить тебя здесь!" }
-      ],
-      B2: [
-        { tag: "Сленг Испании", es: "¡Qué guay!", ph: "[ке гуáй]", ru: "Как круто!", exEs: "¡Qué guay el ambiente en Sevilla!", exRu: "Какая крутая атмосфера в Севилье!" },
-        { tag: "Идиома", es: "Ser pan comido", ph: "[сэр пан ко-мú-до]", ru: "Проще простого", exEs: "Para ti ese examen fue pan comido.", exRu: "Для тебя этот экзамен был проще простого." },
-        { tag: "Идиома", es: "Dar en el clavo", ph: "[дар эн эль клá-во]", ru: "Попасть в точку", exEs: "Con esta idea diste en el clavo.", exRu: "С этой идеей ты попал прямо в точку." },
-        { tag: "Сленг", es: "Molar mucho", ph: "[мо-лáр мý-чо]", ru: "Дико нравиться", exEs: "Me mola muchísimo esta canción.", exRu: "Мне безумно нравится эта песня." },
-        { tag: "Идиома", es: "Tomar el pelo", ph: "[то-мáр эль пэ́-ло]", ru: "Подшучивать", exEs: "¿En serio o me estás tomando el pelo?", exRu: "Серьёзно или ты надо мной прикалываешься?" },
-        { tag: "Связка", es: "Sin embargo", ph: "[син эм-бáр-го]", ru: "Тем не менее", exEs: "Es un reto; sin embargo, vale la pena.", exRu: "Это вызов, но оно того стоит." }
-      ]
-    };
-
-    var currentLevel = "A1", index = 0, learned = safeGet("vamos_learned", 0), slowMode = false, bestVoice = null, activeAudio = null;
-
-    var startScreen = document.getElementById("startScreen");
-    var cardsScreen = document.getElementById("cardsScreen");
-    var cardStage = document.getElementById("cardStage");
-    var cardTilt = document.getElementById("cardTilt");
-    var cardInner = document.getElementById("cardInner");
-    var cardTag = document.getElementById("cardTag");
-    var esWord = document.getElementById("esWord");
-    var phonetic = document.getElementById("phonetic");
-    var ruWord = document.getElementById("ruWord");
-    var exampleEs = document.getElementById("exampleEs");
-    var exampleRu = document.getElementById("exampleRu");
-    var learnedCount = document.getElementById("learnedCount");
-    var learnedBadge = document.getElementById("learnedBadge");
-    var progressFill = document.getElementById("progressFill");
-    var progressLabel = document.getElementById("progressLabel");
-    var speakWordBtn = document.getElementById("speakWordBtn");
-    var speakExBtn = document.getElementById("speakExBtn");
-    var speedBtn = document.getElementById("speedBtn");
-    var voiceStatus = document.getElementById("voiceStatus");
-
-    learnedCount.textContent = learned;
-
-    function pickBestVoice() {
-      if (!("speechSynthesis" in window)) return;
-      var voices = window.speechSynthesis.getVoices(), best = null, top = -1;
-      for (var i = 0; i < voices.length; i++) {
-        var v = voices[i], lang = (v.lang || "").toLowerCase();
-        if (lang.indexOf("es") !== 0) continue;
-        var n = (v.name || "").toLowerCase(), s = lang === "es-es" ? 50 : 30;
-        if (/natural|neural|premium|enhanced|siri/.test(n)) s += 60;
-        if (n.indexOf("google") !== -1) s += 45;
-        if (/elvira|alvaro|monica|lucia|jorge|helena|paulina/.test(n)) s += 35;
-        if (s > top) { top = s; best = v; }
-      }
-      bestVoice = best;
-      if (best) voiceStatus.textContent = "🎙 Голос: " + best.name.split(" ").slice(0, 3).join(" ") + " (" + best.lang + ")";
-    }
-    if ("speechSynthesis" in window) {
-      pickBestVoice();
-      window.speechSynthesis.onvoiceschanged = pickBestVoice;
-    }
-
-    function stopSpeech() {
-      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      speakWordBtn.classList.remove("speaking");
-      speakExBtn.classList.remove("speaking");
-    }
-
-    function speakFallback(text, btn) {
-      if (!("speechSynthesis" in window)) { btn.classList.remove("speaking"); return; }
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = bestVoice ? bestVoice.lang : "es-ES";
-      if (bestVoice) u.voice = bestVoice;
-      u.rate = slowMode ? 0.72 : 0.94;
-      u.onend = u.onerror = function () { btn.classList.remove("speaking"); };
-      window.speechSynthesis.speak(u);
-    }
-
-    function speakSpanish(text, btn) {
-      stopSpeech();
+    const editModal = document.getElementById("editProfileModal"), nickInput = document.getElementById("nickInput");
+    let chosenAvatar = localStorage.getItem("vamos_avatar") || "🐂";
+    function openEditModal() {
       haptic("light");
-      btn.classList.add("speaking");
-      var audio = new Audio();
-      audio.referrerPolicy = "no-referrer";
-      audio.src = "https://translate.google.com/translate_tts?ie=UTF-8&q=" + encodeURIComponent(text.replace(/[¡¿]/g, "")) + "&tl=es&client=tw-ob";
-      audio.playbackRate = slowMode ? 0.76 : 1.0;
-      activeAudio = audio;
-
-      var switched = false;
-      function fb() { if (!switched) { switched = true; activeAudio = null; speakFallback(text, btn); } }
-      audio.onended = function () { btn.classList.remove("speaking"); activeAudio = null; };
-      audio.onerror = fb;
-      var p = audio.play();
-      if (p && p.catch) p.catch(fb);
+      nickInput.value = localStorage.getItem("vamos_nick") || (user?.first_name || "Путешественник");
+      document.querySelectorAll(".av-opt").forEach(b => b.classList.toggle("selected", b.dataset.av === chosenAvatar));
+      editModal.classList.add("open");
     }
-
-    function renderCard(animate) {
-      stopSpeech();
-      var deck = DECKS[currentLevel], item = deck[index];
-      cardInner.classList.remove("flipped");
-      if (animate) {
-        cardInner.classList.remove("card-slide");
-        void cardInner.offsetWidth;
-        cardInner.classList.add("card-slide");
-      }
-      cardTag.textContent = item.tag;
-      esWord.textContent = item.es;
-      phonetic.textContent = item.ph;
-      ruWord.textContent = item.ru;
-      exampleEs.textContent = item.exEs;
-      exampleRu.textContent = item.exRu;
-      progressFill.style.width = ((index + 1) / deck.length * 100) + "%";
-      progressLabel.textContent = (index + 1) + "/" + deck.length;
-    }
-
-    function tilt(cx, cy) {
-      var r = cardStage.getBoundingClientRect();
-      var x = Math.max(0, Math.min(1, (cx - r.left) / r.width));
-      var y = Math.max(0, Math.min(1, (cy - r.top) / r.height));
-      cardTilt.style.transform = "rotateX(" + ((0.5 - y) * 11) + "deg) rotateY(" + ((x - 0.5) * 13) + "deg)";
-      document.documentElement.style.setProperty("--mx", (x * 100) + "%");
-      document.documentElement.style.setProperty("--my", (y * 100) + "%");
-    }
-    function resetTilt() {
-      cardTilt.style.transform = "rotateX(0deg) rotateY(0deg)";
-      document.documentElement.style.setProperty("--mx", "50%");
-      document.documentElement.style.setProperty("--my", "30%");
-    }
-    cardStage.addEventListener("pointermove", function (e) { tilt(e.clientX, e.clientY); });
-    cardStage.addEventListener("pointerleave", resetTilt);
-    cardStage.addEventListener("touchmove", function (e) { if (e.touches[0]) tilt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    cardStage.addEventListener("touchend", resetTilt);
-
-    var canvas = document.getElementById("fxCanvas"), ctx = canvas.getContext("2d"), sparks = [];
-    function fit() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    fit();
-    window.addEventListener("resize", fit);
-
-    function burst(x, y) {
-      var colors = ["#FFD166", "#E9A825", "#C83E2B", "#FFF5DB", "#1E4270"];
-      for (var i = 0; i < 26; i++) {
-        var a = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.4, v = 2.5 + Math.random() * 5;
-        sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, s: 3 + Math.random() * 4, c: colors[i % 5], life: 1 });
-      }
-      requestAnimationFrame(drawSparks);
-    }
-    function drawSparks() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      sparks = sparks.filter(function (p) { return p.life > 0; });
-      for (var i = 0; i < sparks.length; i++) {
-        var p = sparks[i];
-        p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life -= 0.025;
-        ctx.globalAlpha = Math.max(0, p.life);
-        ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      if (sparks.length) requestAnimationFrame(drawSparks);
-    }
-
-    document.getElementById("startBtn").addEventListener("click", function () {
-      haptic("medium");
-      startScreen.classList.add("hidden");
-      cardsScreen.classList.remove("hidden");
-      renderCard(false);
+    document.getElementById("openEditProfileBtn").addEventListener("click", openEditModal);
+    document.getElementById("editProfileMenuBtn").addEventListener("click", openEditModal);
+    document.getElementById("closeEditModalBtn").addEventListener("click", () => editModal.classList.remove("open"));
+    document.querySelectorAll(".av-opt").forEach(btn => btn.addEventListener("click", () => {
+      haptic("light"); chosenAvatar = btn.dataset.av;
+      document.querySelectorAll(".av-opt").forEach(b => b.classList.remove("selected")); btn.classList.add("selected");
+    }));
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      const cleanName = nickInput.value.trim() || "Путешественник";
+      localStorage.setItem("vamos_nick", cleanName); localStorage.setItem("vamos_avatar", chosenAvatar);
+      applySavedProfile(); editModal.classList.remove("open"); haptic("medium"); showToast("✅ Профиль обновлён!");
+      if (tg && tg.sendData) { try { tg.sendData(JSON.stringify({ action: "update_profile", nickname: cleanName, avatar: chosenAvatar })); } catch (e) {} }
     });
-    cardInner.addEventListener("click", function (e) {
-      if (e.target.closest("button")) return;
+
+    const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+    let state = { levelIdx: 1, xp: 1250, sound: true, selectedPlan: "month", selectedStars: 135, lessonIdx: 0, selectedOpt: null, checked: false };
+    const LESSONS = [
+      { city: "Севилья", es: "Buenos días", options: ["Доброе утро", "Добрый вечер", "До завтра", "Пожалуйста"], correct: 0 },
+      { city: "Барселона", es: "La cuenta, por favor", options: ["Меню, пожалуйста", "Счёт, пожалуйста", "Где метро?", "Очень вкусно"], correct: 1 },
+      { city: "Валенсия", es: "Muchas gracias", options: ["Извините", "Доброй ночи", "Большое спасибо", "До скорого"], correct: 2 },
+      { city: "Гранада", es: "¿Dónde está el hotel?", options: ["Сколько стоит?", "Где находится отель?", "Я не понимаю", "Один кофе"], correct: 1 },
+      { city: "Мадрид", es: "¡Qué casualidad!", options: ["Какая жалость!", "Удачи!", "Какое совпадение!", "Ничего страшного"], correct: 2 },
+    ];
+    function haptic(type = "light") { try { tg?.HapticFeedback?.impactOccurred(type); } catch (e) {} }
+    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("show"), 2000); }
+    function speak(text) { if (!state.sound) return; haptic("light"); if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "es-ES"; u.rate = 0.92; window.speechSynthesis.speak(u); } }
+    function go(id) {
       haptic("light");
-      cardInner.classList.toggle("flipped");
-    });
-    speakWordBtn.addEventListener("click", function (e) { e.stopPropagation(); speakSpanish(DECKS[currentLevel][index].es, speakWordBtn); });
-    speakExBtn.addEventListener("click", function (e) { e.stopPropagation(); speakSpanish(DECKS[currentLevel][index].exEs, speakExBtn); });
-    speedBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      haptic("light");
-      slowMode = !slowMode;
-      speedBtn.classList.toggle("slow", slowMode);
-      speedBtn.textContent = slowMode ? "0.7x" : "1.0x";
-    });
-    document.getElementById("prevBtn").addEventListener("click", function () {
-      haptic("light");
-      var l = DECKS[currentLevel].length;
-      index = (index - 1 + l) % l;
-      renderCard(true);
-    });
-    document.getElementById("nextBtn").addEventListener("click", function () {
-      haptic("light");
-      index = (index + 1) % DECKS[currentLevel].length;
-      renderCard(true);
-    });
-    document.getElementById("knowBtn").addEventListener("click", function (e) {
-      haptic("medium");
-      var r = e.currentTarget.getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top);
-      learned += 1;
-      safeSet("vamos_learned", learned);
-      learnedCount.textContent = learned;
-      learnedBadge.classList.add("pop");
-      setTimeout(function () { learnedBadge.classList.remove("pop"); }, 220);
-      index = (index + 1) % DECKS[currentLevel].length;
-      renderCard(true);
-    });
-    document.querySelectorAll(".lvl-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        haptic("light");
-        document.querySelectorAll(".lvl-btn").forEach(function (b) { b.classList.remove("active"); });
-        btn.classList.add("active");
-        currentLevel = btn.dataset.lvl;
-        index = 0;
-        renderCard(true);
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen-" + id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === id));
+      if (id === "lesson") renderLesson();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => go(b.dataset.nav)));
+    document.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => go(el.dataset.go)));
+    document.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => go(el.dataset.open)));
+    document.getElementById("continueBtn").addEventListener("click", () => go("lesson"));
+    document.getElementById("bellBtn").addEventListener("click", () => showToast("🔔 Напоминания установлены на 19:00"));
+    document.getElementById("shareBtn").addEventListener("click", () => showToast("📊 Статистика обновлена"));
+    function cycleLevel() {
+      haptic("light"); state.levelIdx = (state.levelIdx + 1) % LEVELS.length;
+      const lvl = LEVELS[state.levelIdx];
+      document.querySelectorAll(".user-lvl").forEach(el => el.textContent = lvl);
+      document.getElementById("levelSwitch").innerHTML = `${lvl} <span style="font-size:18px;opacity:.6">›</span>`;
+      showToast(`Уровень изменён: ${lvl}`);
+    }
+    document.getElementById("levelSwitch").addEventListener("click", cycleLevel);
+    document.getElementById("profileLevelBtn").addEventListener("click", cycleLevel);
+
+    function renderLesson() {
+      const q = LESSONS[state.lessonIdx]; state.selectedOpt = null; state.checked = false;
+      document.getElementById("lessonCounter").textContent = `Урок ${state.lessonIdx + 1} из ${LESSONS.length}`;
+      document.getElementById("lessonBarFill").style.width = `${((state.lessonIdx + 1) / LESSONS.length) * 100}%`;
+      document.getElementById("lessonCity").textContent = q.city; document.getElementById("lessonEs").textContent = q.es;
+      document.getElementById("checkBtn").textContent = "Проверить";
+      const wrap = document.getElementById("lessonOptions"); wrap.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
+        b.onclick = () => { if (state.checked) return; haptic("light"); state.selectedOpt = i; wrap.querySelectorAll(".option-btn").forEach(x => x.classList.remove("selected")); b.classList.add("selected"); };
+        wrap.appendChild(b);
       });
+    }
+    document.getElementById("lessonAudioBtn").addEventListener("click", () => speak(LESSONS[state.lessonIdx].es));
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      const q = LESSONS[state.lessonIdx];
+      if (!state.checked) {
+        if (state.selectedOpt === null) return showToast("Выбери вариант ответа");
+        state.checked = true; const btns = document.querySelectorAll("#lessonOptions .option-btn"); btns[q.correct].classList.add("correct");
+        if (state.selectedOpt === q.correct) { haptic("medium"); state.xp += 25; document.getElementById("xpHome").textContent = state.xp; document.querySelectorAll(".user-xp").forEach(el => el.textContent = state.xp); showToast("¡Olé! Верно • +25 XP"); }
+        else { haptic("heavy"); btns[state.selectedOpt].classList.add("wrong"); showToast("Запомним этот перевод!"); }
+        document.getElementById("checkBtn").textContent = state.lessonIdx < LESSONS.length - 1 ? "Далее →" : "Завершить урок";
+      } else { if (state.lessonIdx < LESSONS.length - 1) { state.lessonIdx++; renderLesson(); } else { state.lessonIdx = 0; showToast("🎉 Урок пройден!"); go("home"); } }
     });
+    document.querySelectorAll(".plan-card").forEach(card => card.addEventListener("click", () => {
+      haptic("light"); document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected")); card.classList.add("selected");
+      state.selectedPlan = card.dataset.plan; state.selectedStars = Number(card.dataset.stars);
+    }));
+    document.getElementById("subscribeBtn").addEventListener("click", () => {
+      haptic("medium");
+      if (tg && tg.sendData) { tg.sendData(JSON.stringify({ action: "buy_premium", plan: state.selectedPlan, stars: state.selectedStars })); }
+      showToast(`Оплата ${state.selectedStars} ⭐ в Telegram Stars`);
+    });
+    document.getElementById("swNotify").addEventListener("click", e => { e.currentTarget.classList.toggle("on"); haptic("light"); });
+    document.getElementById("swSound").addEventListener("click", e => { e.currentTarget.classList.toggle("on"); state.sound = e.currentTarget.classList.contains("on"); haptic("light"); });
   </script>
 </body>
 </html>
