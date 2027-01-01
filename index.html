@@ -1,1 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¡Vamos! — Испанский за 5 минут</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --red: #E63946;
+      --gold: #FFB703;
+      --navy: #1D3557;
+      --cream: #FFF8F0;
+      --card: #FFFFFF;
+      --muted: #5C6B7F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .screen { display: none; flex-direction: column; gap: 16px; flex: 1; }
+    .screen.active { display: flex; }
+
+    .hero {
+      margin: auto 0;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(29, 53, 87, 0.08);
+    }
+
+    .logo-badge {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--gold), var(--red));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 40px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(230, 57, 70, 0.28);
+    }
+
+    .hero h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+    .hero h1 span { color: var(--red); }
+    .hero p { color: var(--muted); font-size: 15px; line-height: 1.5; margin-bottom: 28px; }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--red);
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(230, 57, 70, 0.28);
+      transition: transform 0.12s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-size: 22px; font-weight: 800; }
+    .brand span { color: var(--red); }
+    .counter {
+      background: #fff;
+      border: 2px solid var(--gold);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(29, 53, 87, 0.06);
+      padding: 5px;
+      border-radius: 14px;
+    }
+    .lvl-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lvl-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(29, 53, 87, 0.1);
+    }
+
+    .card-scene {
+      perspective: 1000px;
+      height: 290px;
+      cursor: pointer;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--card);
+      border-radius: 26px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(29, 53, 87, 0.09);
+      border-top: 6px solid var(--red);
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      border-top-color: var(--gold);
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+    .card-back .tag { color: #C98A00; }
+
+    .word { font-size: 32px; font-weight: 800; margin-bottom: 16px; }
+    .translation { font-size: 26px; font-weight: 800; margin-bottom: 14px; }
+    .example { font-size: 15px; color: var(--muted); line-height: 1.45; }
+    .hint { position: absolute; bottom: 16px; font-size: 12px; color: #9AA5B4; }
+
+    .speak-btn {
+      border: none;
+      background: rgba(255, 183, 3, 0.2);
+      color: var(--navy);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .speak-btn:active { transform: scale(0.95); }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 10px;
+    }
+    .ctrl-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 15px 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 4px 12px rgba(29, 53, 87, 0.07);
+    }
+    .ctrl-btn.know {
+      background: var(--navy);
+      color: #fff;
+    }
+    .ctrl-btn:active { transform: scale(0.96); }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(29, 53, 87, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--red));
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section id="startScreen" class="screen active">
+      <div class="hero">
+        <div class="logo-badge">Ñ</div>
+        <h1><span>¡</span>Vamos<span>!</span></h1>
+        <p>Испанский за 5 минут в день. Переворачивай карточки, слушай произношение и запоминай живые фразы.</p>
+        <button class="btn-primary" id="startBtn">Начать тренировку</button>
+      </div>
+    </section>
+
+    <section id="cardsScreen" class="screen">
+      <div class="header">
+        <div class="brand"><span>¡</span>Vamos<span>!</span></div>
+        <div class="counter">✅ Выучено: <span id="learnedCount">0</span></div>
+      </div>
+
+      <div class="levels">
+        <button class="lvl-btn active" data-lvl="A1">A1 Новичок</button>
+        <button class="lvl-btn" data-lvl="B1">B1 Средний</button>
+        <button class="lvl-btn" data-lvl="B2">B2+ Профи</button>
+      </div>
+
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="card-scene" id="cardScene">
+        <div class="card-inner" id="cardInner">
+          <div class="card-face card-front">
+            <div class="tag" id="cardIndex">Слово 1 из 5</div>
+            <div class="word" id="esWord">Hola</div>
+            <button class="speak-btn" id="speakBtn">🔊 Прослушать</button>
+            <div class="hint">Нажми на карточку, чтобы перевернуть</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="tag">Перевод и пример</div>
+            <div class="translation" id="ruWord">Привет</div>
+            <div class="example" id="exampleText">Hola, ¿cómo estás? — Привет, как дела?</div>
+            <div class="hint">Нажми ещё раз, чтобы вернуть</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" id="prevBtn">⬅️</button>
+        <button class="ctrl-btn know" id="knowBtn">✅ Выучил</button>
+        <button class="ctrl-btn" id="nextBtn">➡️</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const DECKS = {
+      A1: [
+        { es: "Hola", ru: "Привет", ex: "Hola, ¿cómo estás? — Привет, как дела?" },
+        { es: "Gracias", ru: "Спасибо", ex: "Muchas gracias por tu ayuda. — Большое спасибо за помощь." },
+        { es: "Por favor", ru: "Пожалуйста", ex: "Un café, por favor. — Один кофе, пожалуйста." },
+        { es: "La cuenta", ru: "Счёт", ex: "La cuenta, por favor. — Счёт, пожалуйста." },
+        { es: "¡Hasta luego!", ru: "До скорого!", ex: "¡Hasta luego, amigo! — До скорого, друг!" }
+      ],
+      B1: [
+        { es: "El equipaje", ru: "Багаж", ex: "¿Dónde recojo mi equipaje? — Где забрать багаж?" },
+        { es: "El plazo", ru: "Срок / Дедлайн", ex: "Tenemos que cumplir con el plazo. — Нужно уложиться в срок." },
+        { es: "Aplazar", ru: "Отложить", ex: "Vamos a aplazar la reunión. — Давай перенесём встречу." },
+        { es: "Ilusionado", ru: "Воодушевлённый", ex: "Estoy muy ilusionado con el viaje. — Я в предвкушении поездки." },
+        { es: "Echar de menos", ru: "Скучать", ex: "Te echo mucho de menos. — Я очень по тебе скучаю." }
+      ],
+      B2: [
+        { es: "¡Qué guay!", ru: "Как круто!", ex: "¡Qué guay tu chaqueta nueva! — Крутая у тебя новая куртка!" },
+        { es: "Ser pan comido", ru: "Проще простого", ex: "Ese examen fue pan comido. — Этот экзамен был проще простого." },
+        { es: "Dar en el clavo", ru: "Попасть в точку", ex: "Con esa idea diste en el clavo. — С этой идеей ты попал в точку." },
+        { es: "Tomar el pelo", ru: "Подшучивать", ex: "¿Me estás tomando el pelo? — Ты надо мной прикалываешься?" },
+        { es: "Sin embargo", ru: "Тем не менее", ex: "Es caro; sin embargo, vale la pena. — Дорого, но оно того стоит." }
+      ]
+    };
+
+    let currentLevel = "A1";
+    let index = 0;
+    let learned = 0;
+
+    const startScreen = document.getElementById("startScreen");
+    const cardsScreen = document.getElementById("cardsScreen");
+    const cardInner = document.getElementById("cardInner");
+    const esWord = document.getElementById("esWord");
+    const ruWord = document.getElementById("ruWord");
+    const exampleText = document.getElementById("exampleText");
+    const cardIndex = document.getElementById("cardIndex");
+    const learnedCount = document.getElementById("learnedCount");
+    const progressFill = document.getElementById("progressFill");
+
+    function haptic(type = "light") {
+      try { tg?.HapticFeedback?.impactOccurred(type); } catch (e) {}
+    }
+
+    function renderCard() {
+      const deck = DECKS[currentLevel];
+      const item = deck[index];
+      cardInner.classList.remove("flipped");
+      esWord.textContent = item.es;
+      ruWord.textContent = item.ru;
+      exampleText.textContent = item.ex;
+      cardIndex.textContent = `Слово ${index + 1} из ${deck.length}`;
+      progressFill.style.width = `${((index + 1) / deck.length) * 100}%`;
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      haptic("medium");
+      startScreen.classList.remove("active");
+      cardsScreen.classList.add("active");
+      renderCard();
+    });
+
+    document.getElementById("cardScene").addEventListener("click", (e) => {
+      if (e.target.closest("#speakBtn")) return;
+      haptic("light");
+      cardInner.classList.toggle("flipped");
+    });
+
+    document.getElementById("speakBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      haptic("light");
+      if ("speechSynthesis" in window) {
+        const u = new SpeechSynthesisUtterance(DECKS[currentLevel][index].es);
+        u.lang = "es-ES";
+        u.rate = 0.9;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      }
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      haptic("light");
+      const len = DECKS[currentLevel].length;
+      index = (index - 1 + len) % len;
+      renderCard();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      haptic("light");
+      index = (index + 1) % DECKS[currentLevel].length;
+      renderCard();
+    });
+
+    document.getElementById("knowBtn").addEventListener("click", () => {
+      haptic("medium");
+      learned += 1;
+      learnedCount.textContent = learned;
+      index = (index + 1) % DECKS[currentLevel].length;
+      renderCard();
+    });
+
+    document.querySelectorAll(".lvl-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        document.querySelectorAll(".lvl-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLevel = btn.dataset.lvl;
+        index = 0;
+        renderCard();
+      });
+    });
+  </script>
+</body>
+</html>
 
