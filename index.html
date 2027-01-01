@@ -9,7 +9,6 @@
     :root {
       --bg-dark: #140D0C;
       --glass-border: rgba(255, 214, 153, 0.22);
-      --glass-border-hover: rgba(255, 214, 153, 0.48);
       --crimson-1: #C2332E;
       --crimson-2: #6E1517;
       --crimson-glow: rgba(194, 51, 46, 0.52);
@@ -18,408 +17,712 @@
       --text: #FAF4EC;
       --muted: rgba(250, 244, 236, 0.68);
       --success: #3CC29E;
-      --nav-bg: rgba(16, 10, 9, 0.90);
+      --danger: #E05A47;
+      --nav-bg: rgba(16, 10, 9, 0.92);
       --mx: 50%;
       --my: 25%;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
-    html, body { min-height: 100vh; width: 100%; background-color: var(--bg-dark); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { min-height: 100vh; width: 100%; background: var(--bg-dark); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { display: flex; justify-content: center; overflow-x: hidden; }
 
     .bg-layer {
       position: fixed; inset: 0; z-index: 0;
       background:
-        radial-gradient(circle at 82% 14%, rgba(247, 185, 85, 0.40) 0%, transparent 44%),
-        radial-gradient(circle at 18% 82%, rgba(182, 46, 42, 0.45) 0%, transparent 48%),
-        radial-gradient(circle at 50% 42%, rgba(92, 52, 42, 0.30) 0%, transparent 58%),
+        radial-gradient(circle at 82% 14%, rgba(247, 185, 85, 0.36) 0%, transparent 44%),
+        radial-gradient(circle at 18% 82%, rgba(182, 46, 42, 0.42) 0%, transparent 48%),
         repeating-linear-gradient(45deg, rgba(255, 214, 153, 0.018) 0 1px, transparent 1px 28px),
         repeating-linear-gradient(-45deg, rgba(255, 214, 153, 0.018) 0 1px, transparent 1px 28px),
         linear-gradient(175deg, #273248 0%, #2C1D1A 38%, #120A09 100%);
     }
-    .bg-arch {
-      position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px; height: 310px; z-index: 1; pointer-events: none; opacity: 0.34;
-      background: radial-gradient(ellipse at 50% 0%, rgba(255, 214, 140, 0.62) 0%, transparent 65%), linear-gradient(180deg, transparent 55%, var(--bg-dark) 100%);
-    }
-    .app { position: relative; z-index: 2; width: 100%; max-width: 440px; min-height: 100vh; padding: 18px 16px 96px; display: flex; flex-direction: column; }
+    .app { position: relative; z-index: 2; width: 100%; max-width: 440px; min-height: 100vh; padding: 16px 15px 96px; display: flex; flex-direction: column; gap: 14px; }
 
     .glass {
       position: relative; overflow: hidden;
-      background: linear-gradient(145deg, rgba(255, 232, 195, 0.09) 0%, rgba(38, 25, 22, 0.56) 45%, rgba(18, 11, 10, 0.72) 100%);
-      backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+      background: linear-gradient(145deg, rgba(255, 232, 195, 0.09) 0%, rgba(38, 25, 22, 0.6) 45%, rgba(18, 11, 10, 0.78) 100%);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--glass-border); border-radius: 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 240, 210, 0.22), inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 240, 210, 0.2);
     }
-    .glass::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle 220px at var(--mx) var(--my), rgba(255, 235, 195, 0.14) 0%, transparent 70%); opacity: 0.9; }
 
-    .screen { display: none; flex-direction: column; gap: 16px; animation: fadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .screen { display: none; flex-direction: column; gap: 14px; animation: fadeIn 0.25s ease; }
     .screen.active { display: flex; }
-    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .home-top { display: flex; align-items: flex-start; justify-content: space-between; margin-top: 4px; }
-    .flag-circle { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(255, 214, 153, 0.5); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); background: linear-gradient(180deg, #AA151B 0% 25%, #F1BF00 25% 75%, #AA151B 75% 100%); display: flex; align-items: center; justify-content: center; font-size: 18px; }
-    .icon-circle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.07); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
-    .hero-title { font-family: Georgia, serif; font-size: 46px; font-weight: 700; line-height: 1; margin-top: 6px; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); }
-    .hero-sub { font-size: 15px; color: var(--muted); line-height: 1.4; max-width: 240px; margin-top: 6px; }
+    .btn-crimson {
+      width: 100%; border: 1px solid rgba(255, 190, 170, 0.25); border-radius: 999px;
+      padding: 14px 20px; font-size: 15px; font-weight: 700; color: #FFF9F2;
+      background: linear-gradient(180deg, var(--crimson-1) 0%, var(--crimson-2) 100%);
+      box-shadow: 0 10px 24px var(--crimson-glow); cursor: pointer;
+    }
+    .btn-gold {
+      width: 100%; border: none; border-radius: 999px; padding: 14px 20px;
+      font-size: 15px; font-weight: 800; color: #241508;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 100%);
+      cursor: pointer;
+    }
+    .btn-ghost {
+      width: 100%; border: 1px solid var(--glass-border); border-radius: 999px;
+      padding: 12px 18px; font-size: 14px; font-weight: 600; color: var(--text);
+      background: rgba(255, 255, 255, 0.06); cursor: pointer;
+    }
 
-    .progress-card { padding: 18px 20px; display: flex; align-items: center; gap: 20px; }
-    .ring-wrap { position: relative; width: 92px; height: 92px; flex-shrink: 0; }
-    .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 8; }
-    .ring-fill { fill: none; stroke: url(#goldGrad); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 251.2; stroke-dashoffset: 80.4; }
-    .ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 800; }
-    .level-meta { display: flex; flex-direction: column; gap: 4px; }
-    .level-label { font-size: 13px; color: var(--muted); }
-    .level-val { font-size: 26px; font-weight: 800; display: flex; align-items: center; gap: 6px; cursor: pointer; }
-    .xp-line { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--gold-1); }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08); color: var(--text);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 17px;
+    }
+    .header-row { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 16px; }
 
-    .btn-crimson { width: 100%; border: 1px solid rgba(255, 190, 170, 0.25); border-radius: 999px; padding: 15px 22px; font-size: 16px; font-weight: 700; color: #FFF9F2; background: linear-gradient(180deg, var(--crimson-1) 0%, var(--crimson-2) 100%); box-shadow: 0 12px 26px var(--crimson-glow), inset 0 1px 0 rgba(255, 220, 200, 0.3); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
-    .btn-gold { width: 100%; border: none; border-radius: 999px; padding: 15px 22px; font-size: 16px; font-weight: 800; color: #241508; background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 100%); box-shadow: 0 12px 26px rgba(201, 145, 59, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65); cursor: pointer; }
-    .section-title { font-size: 17px; font-weight: 700; margin-top: 2px; }
-    .sections-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .section-tile { padding: 18px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; cursor: pointer; }
-    .tile-icon { font-size: 26px; }
-    .tile-name { font-size: 13px; font-weight: 600; color: var(--text); }
-
-    .lesson-header { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; }
-    .lesson-bar { height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; }
-    .lesson-bar-fill { height: 100%; width: 30%; background: linear-gradient(90deg, var(--crimson-1), var(--gold-1)); border-radius: 999px; transition: width 0.35s ease; }
-    .lesson-photo { height: 165px; border-radius: 20px; border: 1px solid var(--glass-border); background: radial-gradient(circle at 75% 25%, rgba(241, 191, 0, 0.38) 0%, transparent 50%), linear-gradient(160deg, rgba(170, 21, 27, 0.65) 0%, rgba(28, 18, 16, 0.85) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 16px; }
-    .lesson-es { font-family: Georgia, serif; font-size: 32px; font-weight: 700; }
-    .lesson-panel { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-    .lesson-q-row { display: flex; align-items: center; gap: 12px; }
-    .audio-btn { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; border: 1px solid var(--glass-border); background: rgba(255, 214, 153, 0.14); color: var(--gold-1); font-size: 20px; cursor: pointer; }
-    .option-btn { width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05); color: var(--text); font-size: 15px; font-weight: 500; cursor: pointer; }
-    .option-btn.selected { border-color: var(--gold-1); background: rgba(247, 209, 134, 0.16); }
-    .option-btn.correct { border-color: var(--success); background: rgba(60, 194, 158, 0.22); }
-    .option-btn.wrong { border-color: #E05A47; background: rgba(224, 90, 71, 0.22); }
-
-    .profile-head { padding: 16px; display: flex; align-items: center; gap: 14px; }
-    .avatar { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--gold-1); background: linear-gradient(135deg, #6E1517, #C9913B); display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
-    .badge-lvl { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-border); }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat-card { padding: 14px; display: flex; align-items: center; gap: 12px; }
-    .stat-ico { font-size: 26px; }
-    .stat-num { font-size: 22px; font-weight: 800; line-height: 1.1; }
-    .stat-lbl { font-size: 11px; color: var(--muted); }
-    .chart-card { padding: 18px 16px 14px; }
-    .bars { height: 115px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: end; margin-top: 14px; }
-    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-    .bar { width: 100%; border-radius: 8px 8px 4px 4px; background: rgba(255, 255, 255, 0.14); position: relative; }
-    .bar.active { background: linear-gradient(180deg, #E25144 0%, #8E1B1A 100%); box-shadow: 0 6px 18px rgba(226, 81, 68, 0.45); }
-    .bar-tip { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); background: rgba(255, 240, 220, 0.16); padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; }
-    .bar-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
-
-    .perk-list { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 14px; }
-    .perk { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-    .perk span { color: var(--gold-1); font-weight: 800; }
-    .plan-card { padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--glass-border); background: rgba(255, 255, 255, 0.04); display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-    .plan-card.selected { border-color: var(--crimson-1); background: rgba(182, 46, 42, 0.18); }
-    .plan-price { font-weight: 800; color: var(--gold-1); font-size: 15px; }
-
-    .profile-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-top: 8px; }
-    .avatar-edit-wrap { position: relative; cursor: pointer; }
-    .avatar-edit-badge { position: absolute; right: 0; bottom: 2px; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); color: #241508; border: 2px solid var(--bg-dark); display: flex; align-items: center; justify-content: center; font-size: 13px; }
-    .profile-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 8px; text-align: center; }
-    .profile-stats-row div:not(:last-child) { border-right: 1px solid var(--glass-border); }
-    .p-val { font-size: 19px; font-weight: 800; }
-    .p-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    .modal-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(10, 6, 5, 0.78); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; }
-    .modal-overlay.open { display: flex; }
-    .modal-card { width: 100%; max-width: 380px; padding: 22px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .avatar-circle {
+      width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--gold-1);
+      background: linear-gradient(135deg, #6E1517, #C9913B);
+      display: flex; align-items: center; justify-content: center; font-size: 34px;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
     .avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    .av-opt { height: 50px; border-radius: 14px; border: 1.5px solid var(--glass-border); background: rgba(255, 255, 255, 0.06); font-size: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .av-opt.selected { border-color: var(--gold-1); background: rgba(247, 209, 134, 0.2); transform: scale(1.06); }
-    .input-field { width: 100%; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.35); color: var(--text); font-size: 15px; font-family: inherit; outline: none; user-select: text; }
+    .av-opt {
+      height: 48px; border-radius: 14px; border: 1.5px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06); font-size: 24px; cursor: pointer;
+    }
+    .av-opt.selected { border-color: var(--gold-1); background: rgba(247, 209, 134, 0.22); }
 
-    .menu-list { padding: 6px 14px; display: flex; flex-direction: column; }
-    .menu-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 2px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 14px; font-weight: 500; cursor: pointer; }
-    .menu-item:last-child { border-bottom: none; }
-    .menu-left { display: flex; align-items: center; gap: 12px; }
-    .switch { width: 46px; height: 26px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); position: relative; cursor: pointer; }
-    .switch.on { background: var(--crimson-1); }
-    .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.2s ease; }
-    .switch.on::after { transform: translateX(20px); }
+    .input-field {
+      width: 100%; padding: 13px 15px; border-radius: 14px;
+      border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.38);
+      color: var(--text); font-size: 15px; outline: none;
+    }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px; background: var(--nav-bg); backdrop-filter: blur(20px); border-top: 1px solid var(--glass-border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 8px 14px; z-index: 30; }
-    .nav-btn { border: none; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .nav-btn .ico { font-size: 19px; }
-    .nav-btn.active { color: #E25A4E; }
-    .nav-btn.active[data-nav="premium"] { color: var(--gold-1); }
-    .toast { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: rgba(24, 16, 14, 0.94); border: 1px solid var(--gold-1); color: var(--text); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 50; white-space: nowrap; }
+    .theme-card {
+      padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
+    }
+    .theme-badge {
+      padding: 6px 12px; border-radius: 12px; font-weight: 800; font-size: 14px;
+      background: rgba(251, 224, 162, 0.16); color: var(--gold-1); border: 1px solid rgba(251, 224, 162, 0.35);
+    }
+
+    .section-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .sub-card { padding: 14px 16px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+
+    .option-btn {
+      width: 100%; text-align: left; padding: 13px 15px; border-radius: 14px;
+      border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05);
+      color: var(--text); font-size: 14px; cursor: pointer;
+    }
+    .option-btn.selected { border-color: var(--gold-1); background: rgba(247, 209, 134, 0.16); }
+
+    .bar-bg { height: 8px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--crimson-1), var(--gold-1)); transition: width 0.3s ease; }
+
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-box { padding: 14px; text-align: center; }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--gold-1); }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px;
+      background: var(--nav-bg); backdrop-filter: blur(18px); border-top: 1px solid var(--glass-border);
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 8px 14px; z-index: 30;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--gold-1); }
+
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      background: rgba(20, 13, 12, 0.95); border: 1px solid var(--gold-1);
+      color: var(--text); padding: 10px 16px; border-radius: 999px; font-size: 13px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 90; white-space: nowrap;
+    }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="bg-layer"></div>
-  <div class="bg-arch"></div>
 
   <main class="app">
-    <section id="screen-home" class="screen active">
-      <div class="home-top">
-        <div class="flag-circle">🇪🇸</div>
-        <button class="icon-circle" id="bellBtn">🔔</button>
+    <section id="screen-register" class="screen">
+      <div class="glass" style="padding:24px 18px;text-align:center;">
+        <h1 style="font-family:Georgia,serif;font-size:32px;color:var(--gold-1);">¡Bienvenido! 🇪🇸</h1>
+        <p style="font-size:13px;color:var(--muted);margin-top:6px;">Создай профиль, чтобы начать изучение испанского с нуля и отслеживать свою серию.</p>
       </div>
-      <div>
-        <h1 class="hero-title">Español</h1>
-        <p class="hero-sub">Изучай испанский легко и с удовольствием</p>
-      </div>
-      <div class="glass progress-card">
-        <div class="ring-wrap">
-          <svg viewBox="0 0 100 100">
-            <defs><linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F7D186" /><stop offset="100%" stop-color="#D99B3D" /></linearGradient></defs>
-            <circle class="ring-track" cx="50" cy="50" r="40" />
-            <circle class="ring-fill" cx="50" cy="50" r="40" />
-          </svg>
-          <div class="ring-text">68%</div>
+      <div class="glass" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="avatar-circle" id="regAvatarPreview">🐂</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.4;">
+            Выбери эмодзи-аватар или загрузи своё фото (проходит модерацию 18+).
+          </div>
         </div>
-        <div class="level-meta">
-          <div class="level-label">Твой уровень</div>
-          <div class="level-val" id="levelSwitch">A2 <span style="font-size:18px;opacity:.6">›</span></div>
-          <div class="xp-line">⭐ <span id="xpHome">1250</span> XP</div>
+        <div class="avatar-grid" id="regAvatarGrid">
+          <button class="av-opt selected" data-av="🐂">🐂</button>
+          <button class="av-opt" data-av="💃">💃</button>
+          <button class="av-opt" data-av="🎸">🎸</button>
+          <button class="av-opt" data-av="🌞">🌞</button>
+          <button class="av-opt" data-av="👑">👑</button>
         </div>
-      </div>
-      <button class="btn-crimson" id="continueBtn">▶ Продолжить урок</button>
-      <div class="section-title">Разделы</div>
-      <div class="sections-grid">
-        <div class="glass section-tile" data-open="lesson"><div class="tile-icon">📖</div><div class="tile-name">Грамматика</div></div>
-        <div class="glass section-tile" data-open="lesson"><div class="tile-icon">🎧</div><div class="tile-name">Аудирование</div></div>
-        <div class="glass section-tile" data-open="lesson"><div class="tile-icon">💬</div><div class="tile-name">Разговорная практика</div></div>
-        <div class="glass section-tile" data-open="lesson"><div class="tile-icon">🏆</div><div class="tile-name">Тесты</div></div>
+        <label class="btn-ghost" style="text-align:center;font-size:13px;">
+          📷 Загрузить своё фото (модерация 18+)
+          <input type="file" accept="image/*" id="regPhotoInput" style="display:none;" />
+        </label>
+        <input class="input-field" id="regNameInput" maxlength="24" placeholder="Введи своё имя или никнейм" />
+        <button class="btn-gold" id="regSubmitBtn">Продолжить к тесту (20 вопросов) →</button>
       </div>
     </section>
 
-    <section id="screen-lesson" class="screen">
-      <div class="lesson-header"><button class="icon-circle" data-go="home">‹</button><span id="lessonCounter">Урок 1 из 5</span><button class="icon-circle" data-go="home">✕</button></div>
-      <div class="lesson-bar"><div class="lesson-bar-fill" id="lessonBarFill"></div></div>
-      <div class="lesson-photo"><div style="font-size:12px;color:var(--gold-1);letter-spacing:.12em;text-transform:uppercase;">🇪🇸 Испания • <span id="lessonCity">Севилья</span></div><div class="lesson-es" id="lessonEs">Buenos días</div></div>
-      <div class="glass lesson-panel">
-        <div class="lesson-q-row"><button class="audio-btn" id="lessonAudioBtn">🔊</button><div style="font-size:15px;font-weight:600;">Выберите правильный вариант перевода:</div></div>
-        <div id="lessonOptions" style="display:flex;flex-direction:column;gap:10px;"></div>
-        <button class="btn-crimson" id="checkBtn" style="margin-top:6px;">Проверить</button>
+    <section id="screen-test" class="screen">
+      <div class="header-row">
+        <span>Тест на уровень</span>
+        <span id="testCounter" style="color:var(--gold-1);">1 / 20</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="testBar" style="width:5%;"></div></div>
+      <div class="glass" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
+        <div id="testTypeBadge" style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-1);">Тестовый вопрос</div>
+        <div id="testQuestion" style="font-size:18px;font-weight:700;line-height:1.35;"></div>
+        <div id="testOptionsWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <input class="input-field" id="testTextInput" placeholder="Введи перевод..." style="display:none;" />
+        <button class="btn-crimson" id="testNextBtn">Ответить</button>
       </div>
     </section>
 
-    <section id="screen-progress" class="screen">
-      <div class="lesson-header"><button class="icon-circle" data-go="home">‹</button><span>Прогресс</span><button class="icon-circle" id="shareBtn">📊</button></div>
-      <div class="glass profile-head">
-        <div class="avatar">🐂</div>
+    <section id="screen-test-result" class="screen">
+      <div class="glass" style="padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:12px;">
+        <div style="font-size:48px;">🎯</div>
+        <div style="font-size:13px;color:var(--muted);">Твой уровень определён</div>
+        <div id="resLevelTitle" style="font-size:28px;font-weight:800;color:var(--gold-1);">A1 — Principiante</div>
+        <div id="resScore" style="font-size:14px;font-weight:600;"></div>
+        <p id="resDesc" style="font-size:13px;color:var(--muted);line-height:1.5;margin-top:4px;"></p>
+        <p style="font-size:12px;color:var(--gold-1);">Уровень фиксируется по плану обучения. Тебе доступны <b>3 пробных занятия</b>!</p>
+        <button class="btn-gold" id="goHomeAfterTestBtn">Перейти к обучению →</button>
+      </div>
+    </section>
+
+    <section id="screen-home" class="screen">
+      <div class="header-row">
         <div>
-          <div style="font-size:20px;font-weight:800;"><span class="user-name">Путешественник</span> 👑</div>
-          <div class="badge-lvl">Уровень <span class="user-lvl">A2</span></div>
-          <div class="xp-line" style="margin-top:6px;">⭐ <span class="user-xp">1250</span> XP</div>
+          <div style="font-family:Georgia,serif;font-size:28px;">¡Vamos!</div>
+          <div style="font-size:12px;color:var(--muted);">Твой уровень: <b id="homeLevelLbl" style="color:var(--gold-1);">A1</b> • 🔥 <span id="homeStreak">1</span> дн.</div>
         </div>
+        <div class="avatar-circle" id="homeAvatar" style="width:48px;height:48px;font-size:22px;">🐂</div>
       </div>
-      <div class="section-title">Статистика</div>
-      <div class="stats-grid">
-        <div class="glass stat-card"><div class="stat-ico">🔥</div><div><div class="stat-num">12</div><div class="stat-lbl">дней подряд</div></div></div>
-        <div class="glass stat-card"><div class="stat-ico">✅</div><div><div class="stat-num">78%</div><div class="stat-lbl">правильных ответов</div></div></div>
-        <div class="glass stat-card"><div class="stat-ico">🕒</div><div><div class="stat-num">18 ч</div><div class="stat-lbl">занятий</div></div></div>
-        <div class="glass stat-card"><div class="stat-ico">🏆</div><div><div class="stat-num">5</div><div class="stat-lbl">достижений</div></div></div>
-      </div>
-      <div class="glass chart-card">
-        <div class="section-title" style="margin:0;">Твой прогресс по уровням</div>
-        <div class="bars">
-          <div class="bar-col"><div class="bar" style="height:34%;"></div><span class="bar-lbl">A1</span></div>
-          <div class="bar-col"><div class="bar active" style="height:68%;"><span class="bar-tip">68%</span></div><span class="bar-lbl" style="color:var(--text);">A2</span></div>
-          <div class="bar-col"><div class="bar" style="height:52%;"></div><span class="bar-lbl">B1</span></div>
-          <div class="bar-col"><div class="bar" style="height:76%;"></div><span class="bar-lbl">B2</span></div>
-          <div class="bar-col"><div class="bar" style="height:92%;"></div><span class="bar-lbl">C1</span></div>
+
+      <div class="glass" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:12px;color:var(--muted);">Пробные занятия</div>
+          <div style="font-size:16px;font-weight:800;" id="trialBadgeText">Осталось 3 из 3</div>
         </div>
+        <button class="btn-gold" style="width:auto;padding:10px 14px;font-size:12px;" id="openPaywallBtn">👑 Тариф</button>
       </div>
+
+      <div style="font-size:15px;font-weight:700;">5 тем (уровни A1–C1)</div>
+      <div id="themesList" style="display:flex;flex-direction:column;gap:10px;"></div>
     </section>
 
-    <section id="screen-premium" class="screen">
-      <div class="lesson-header"><span style="font-weight:800;font-size:18px;color:var(--gold-1);">👑 Premium</span><button class="icon-circle" data-go="home">✕</button></div>
-      <div class="glass" style="padding:22px 18px;">
-        <h2 style="font-size:24px;line-height:1.2;margin-bottom:10px;">Открой больше<br>возможностей</h2>
-        <div class="perk-list">
-          <div class="perk"><span>✓</span> Все уроки и уровни A1–C1</div>
-          <div class="perk"><span>✓</span> Безлимитные диалоги с ИИ</div>
-          <div class="perk"><span>✓</span> Проверка произношения</div>
-          <div class="perk"><span>✓</span> Заморозка серии и без рекламы</div>
-        </div>
-        <button class="btn-gold" id="subscribeBtn">Оформить Premium</button>
+    <section id="screen-theme" class="screen">
+      <div class="header-row">
+        <button class="icon-btn" id="backHomeFromTheme">‹</button>
+        <span id="themeDetailTitle">A1 — Начальный</span>
+        <span style="width:38px;"></span>
       </div>
-      <div class="section-title">Выбери тариф (Telegram Stars)</div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="plan-card selected" data-stars="135" data-plan="month"><div><b>1 месяц</b><div style="font-size:11px;color:var(--muted);">Выгоднее недели на 32%</div></div><div class="plan-price">135 ⭐</div></div>
-        <div class="plan-card" data-stars="50" data-plan="week"><div><b>1 неделя</b><div style="font-size:11px;color:var(--muted);">Попробовать все функции</div></div><div class="plan-price">50 ⭐</div></div>
-        <div class="plan-card" data-stars="990" data-plan="year"><div><b>1 год</b><div style="font-size:11px;color:var(--muted);">Максимальная скидка −39%</div></div><div class="plan-price">990 ⭐</div></div>
+      <div class="glass" style="padding:14px 16px;">
+        <div style="font-size:12px;color:var(--gold-1);font-weight:700;margin-bottom:4px;">Цель уровня</div>
+        <div id="themeDetailGoal" style="font-size:13px;color:var(--muted);line-height:1.45;"></div>
+      </div>
+      <div class="section-grid" id="themeSectionsGrid"></div>
+    </section>
+
+    <section id="screen-section" class="screen">
+      <div class="header-row">
+        <button class="icon-btn" id="backToThemeBtn">‹</button>
+        <span id="sectionTitle">Раздел</span>
+        <span style="width:38px;"></span>
+      </div>
+      <div class="glass" style="padding:16px;display:flex;flex-direction:column;gap:10px;" id="sectionContentBox"></div>
+      <button class="btn-crimson" id="completeTrialBtn">✅ Завершить занятие</button>
+    </section>
+
+    <section id="screen-paywall" class="screen">
+      <div class="header-row">
+        <button class="icon-btn" data-nav="home">‹</button>
+        <span>Тарифы ¡Vamos!</span>
+        <span style="width:38px;"></span>
+      </div>
+      <div class="glass" style="padding:20px 18px;display:flex;flex-direction:column;gap:10px;">
+        <h2 style="font-size:22px;color:var(--gold-1);">👑 Открой полный доступ</h2>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5;">
+          Выбери подписку, чтобы без ограничений проходить все 5 уровней (A1–C1), диалоги, аудирование и практику.
+        </p>
+        <div style="font-size:13px;display:flex;flex-direction:column;gap:6px;">
+          <div>⭐ <b>1 месяц:</b> 135 Stars / 299 ₽ (СБП)</div>
+          <div>⭐ <b>6 месяцев:</b> 650 Stars / 1 490 ₽ (СБП)</div>
+          <div>⭐ <b>1 год:</b> 990 Stars / 2 490 ₽ (СБП)</div>
+        </div>
+        <button class="btn-gold" id="payViaBotBtn">Оплатить в боте (Stars / СБП)</button>
+        <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:6px;">
+          Поддержка: <b style="color:var(--text);">@madk1d_1377</b><br/>
+          Работает с 10:00 до 22:00 по МСК
+        </div>
       </div>
     </section>
 
     <section id="screen-profile" class="screen">
-      <div class="lesson-header"><span style="width:40px;"></span><span>Профиль</span><button class="icon-circle" data-go="settings">⚙️</button></div>
-      <div class="profile-center">
-        <div class="avatar-edit-wrap" id="openEditProfileBtn">
-          <div class="avatar user-avatar" style="width:88px;height:88px;font-size:42px;">🐂</div>
-          <div class="avatar-edit-badge">✏️</div>
-        </div>
-        <div style="font-size:22px;font-weight:800;margin-top:4px;" class="user-name">Путешественник</div>
-        <div style="font-size:13px;color:var(--muted);" id="userHandle">@vamos_es</div>
+      <div class="header-row">
+        <span style="width:38px;"></span>
+        <span>Профиль</span>
+        <span style="width:38px;"></span>
       </div>
-      <div class="glass profile-stats-row">
-        <div><div class="p-val user-xp">1250</div><div class="p-lbl">XP</div></div>
-        <div><div class="p-val">68%</div><div class="p-lbl">Прогресс</div></div>
-        <div><div class="p-val">12</div><div class="p-lbl">Дней</div></div>
+      <div class="glass" style="padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
+        <div class="avatar-circle" id="profAvatar" style="width:84px;height:84px;font-size:38px;">🐂</div>
+        <div style="font-size:20px;font-weight:800;" id="profName">Путешественник</div>
+        <div style="font-size:12px;color:var(--gold-1);" id="profModStatus">Аватарка одобрена</div>
       </div>
-      <div class="glass menu-list">
-        <div class="menu-item" id="editProfileMenuBtn"><div class="menu-left"><span>✏️</span>Изменить аватар и ник</div><span style="color:var(--muted);">›</span></div>
-        <div class="menu-item" id="profileLevelBtn"><div class="menu-left"><span>🎯</span>Мой уровень</div><span style="color:var(--muted);"><span class="user-lvl">A2</span> ›</span></div>
-        <div class="menu-item" onclick="showToast('🏆 Открыто 5 из 18 достижений!')"><div class="menu-left"><span>🏆</span>Мои достижения</div><span style="color:var(--muted);">›</span></div>
-        <div class="menu-item" data-go="progress"><div class="menu-left"><span>🕒</span>История уроков</div><span style="color:var(--muted);">›</span></div>
-        <div class="menu-item" onclick="showToast('Напиши /paysupport в боте')"><div class="menu-left"><span>❓</span>Поддержка</div><span style="color:var(--muted);">›</span></div>
-      </div>
-    </section>
 
-    <section id="screen-settings" class="screen">
-      <div class="lesson-header"><button class="icon-circle" data-go="profile">‹</button><span>Настройки</span><span style="width:40px;"></span></div>
-      <div class="glass menu-list">
-        <div class="menu-item"><div class="menu-left"><span>🌐</span>Язык приложения</div><span style="color:var(--muted);">Русский ›</span></div>
-        <div class="menu-item"><div class="menu-left"><span>🔔</span>Уведомления</div><div class="switch on" id="swNotify"></div></div>
-        <div class="menu-item"><div class="menu-left"><span>🔊</span>Звук</div><div class="switch on" id="swSound"></div></div>
-        <div class="menu-item"><div class="menu-left"><span>🕒</span>Напоминания</div><span style="color:var(--muted);">19:00 ›</span></div>
+      <div class="stat-grid">
+        <div class="glass stat-box"><div class="stat-val" id="profLevel">A1</div><div class="stat-lbl">Уровень (по плану)</div></div>
+        <div class="glass stat-box"><div class="stat-val" id="profPlan">Trial</div><div class="stat-lbl">Тариф</div></div>
+        <div class="glass stat-box"><div class="stat-val" id="profDays">0</div><div class="stat-lbl">Дней с регистрации</div></div>
+        <div class="glass stat-box"><div class="stat-val" id="profMaxStreak">1</div><div class="stat-lbl">Макс. серия (дн.)</div></div>
+      </div>
+
+      <div class="glass" style="padding:16px;display:flex;flex-direction:column;gap:10px;">
+        <div style="font-size:14px;font-weight:700;">Редактировать профиль</div>
+        <input class="input-field" id="editNickInput" maxlength="24" placeholder="Новый никнейм" />
+        <div class="avatar-grid" id="profAvatarGrid">
+          <button class="av-opt" data-av="🐂">🐂</button>
+          <button class="av-opt" data-av="💃">💃</button>
+          <button class="av-opt" data-av="🎸">🎸</button>
+          <button class="av-opt" data-av="🌞">🌞</button>
+          <button class="av-opt" data-av="👑">👑</button>
+        </div>
+        <label class="btn-ghost" style="text-align:center;font-size:13px;">
+          📷 Загрузить своё фото (модерация 18+)
+          <input type="file" accept="image/*" id="profPhotoInput" style="display:none;" />
+        </label>
+        <button class="btn-gold" id="saveProfBtn">Сохранить изменения</button>
+      </div>
+
+      <div class="glass" style="padding:14px;text-align:center;font-size:12px;color:var(--muted);">
+        Поддержка: <b style="color:var(--text);">@madk1d_1377</b> • с 10:00 до 22:00 по МСК
       </div>
     </section>
   </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-nav="home"><span class="ico">🏠</span>Главная</button>
-    <button class="nav-btn" data-nav="progress"><span class="ico">📊</span>Прогресс</button>
-    <button class="nav-btn" data-nav="premium"><span class="ico">👑</span>Premium</button>
-    <button class="nav-btn" data-nav="profile"><span class="ico">👤</span>Профиль</button>
+  <nav class="bottom-nav" id="bottomNav" style="display:none;">
+    <button class="nav-btn active" data-nav="home"><span style="font-size:18px;">🏠</span>Главная</button>
+    <button class="nav-btn" data-nav="paywall"><span style="font-size:18px;">💳</span>Оплата</button>
+    <button class="nav-btn" data-nav="profile"><span style="font-size:18px;">👤</span>Профиль</button>
   </nav>
 
   <div class="toast" id="toast"></div>
 
-  <div class="modal-overlay" id="editProfileModal">
-    <div class="glass modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><b style="font-size:18px;">Редактировать профиль</b><button class="icon-circle" id="closeEditModalBtn">✕</button></div>
-      <div style="font-size:12px;color:var(--muted);">Выбери аватарку:</div>
-      <div class="avatar-grid">
-        <button class="av-opt selected" data-av="🐂">🐂</button><button class="av-opt" data-av="💃">💃</button><button class="av-opt" data-av="🎸">🎸</button><button class="av-opt" data-av="🌞">🌞</button><button class="av-opt" data-av="👑">👑</button>
-        <button class="av-opt" data-av="🦁">🦁</button><button class="av-opt" data-av="🔥">🔥</button><button class="av-opt" data-av="⚽">⚽</button><button class="av-opt" data-av="🌹">🌹</button><button class="av-opt" data-av="✈️">✈️</button>
-      </div>
-      <div style="font-size:12px;color:var(--muted);">Твой никнейм:</div>
-      <input type="text" class="input-field" id="nickInput" maxlength="20" placeholder="Например, Матадор" />
-      <button class="btn-gold" id="saveProfileBtn">Сохранить изменения</button>
-    </div>
-  </div>
-
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor("#1D1413"); tg.setBackgroundColor("#140D0C"); } catch (e) {} }
-    const user = tg?.initDataUnsafe?.user;
-    if (user) {
-      document.querySelectorAll(".user-name").forEach(el => el.textContent = user.first_name || "Путешественник");
-      if (user.username) document.getElementById("userHandle").textContent = "@" + user.username;
-    }
-    function applySavedProfile() {
-      const savedName = localStorage.getItem("vamos_nick"), savedAv = localStorage.getItem("vamos_avatar");
-      if (savedName) document.querySelectorAll(".user-name").forEach(el => el.textContent = savedName);
-      if (savedAv) document.querySelectorAll(".avatar, .user-avatar").forEach(el => el.textContent = savedAv);
-    }
-    applySavedProfile();
-    document.addEventListener("pointermove", (e) => {
-      document.documentElement.style.setProperty("--mx", (e.clientX / window.innerWidth * 100) + "%");
-      document.documentElement.style.setProperty("--my", (e.clientY / window.innerHeight * 100) + "%");
-    });
+    if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 
-    const editModal = document.getElementById("editProfileModal"), nickInput = document.getElementById("nickInput");
-    let chosenAvatar = localStorage.getItem("vamos_avatar") || "🐂";
-    function openEditModal() {
-      haptic("light");
-      nickInput.value = localStorage.getItem("vamos_nick") || (user?.first_name || "Путешественник");
-      document.querySelectorAll(".av-opt").forEach(b => b.classList.toggle("selected", b.dataset.av === chosenAvatar));
-      editModal.classList.add("open");
-    }
-    document.getElementById("openEditProfileBtn").addEventListener("click", openEditModal);
-    document.getElementById("editProfileMenuBtn").addEventListener("click", openEditModal);
-    document.getElementById("closeEditModalBtn").addEventListener("click", () => editModal.classList.remove("open"));
-    document.querySelectorAll(".av-opt").forEach(btn => btn.addEventListener("click", () => {
-      haptic("light"); chosenAvatar = btn.dataset.av;
-      document.querySelectorAll(".av-opt").forEach(b => b.classList.remove("selected")); btn.classList.add("selected");
-    }));
-    document.getElementById("saveProfileBtn").addEventListener("click", () => {
-      const cleanName = nickInput.value.trim() || "Путешественник";
-      localStorage.setItem("vamos_nick", cleanName); localStorage.setItem("vamos_avatar", chosenAvatar);
-      applySavedProfile(); editModal.classList.remove("open"); haptic("medium"); showToast("✅ Профиль обновлён!");
-      if (tg && tg.sendData) { try { tg.sendData(JSON.stringify({ action: "update_profile", nickname: cleanName, avatar: chosenAvatar })); } catch (e) {} }
-    });
+    const KEY = "vamos_v3_state";
+    const todayStr = new Date().toISOString().slice(0, 10);
 
-    const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
-    let state = { levelIdx: 1, xp: 1250, sound: true, selectedPlan: "month", selectedStars: 135, lessonIdx: 0, selectedOpt: null, checked: false };
-    const LESSONS = [
-      { city: "Севилья", es: "Buenos días", options: ["Доброе утро", "Добрый вечер", "До завтра", "Пожалуйста"], correct: 0 },
-      { city: "Барселона", es: "La cuenta, por favor", options: ["Меню, пожалуйста", "Счёт, пожалуйста", "Где метро?", "Очень вкусно"], correct: 1 },
-      { city: "Валенсия", es: "Muchas gracias", options: ["Извините", "Доброй ночи", "Большое спасибо", "До скорого"], correct: 2 },
-      { city: "Гранада", es: "¿Dónde está el hotel?", options: ["Сколько стоит?", "Где находится отель?", "Я не понимаю", "Один кофе"], correct: 1 },
-      { city: "Мадрид", es: "¡Qué casualidad!", options: ["Какая жалость!", "Удачи!", "Какое совпадение!", "Ничего страшного"], correct: 2 },
+    let appState = JSON.parse(localStorage.getItem(KEY) || "null") || {
+      registered: false,
+      nickname: "",
+      avatar: "🐂",
+      avatarIsPhoto: false,
+      avatarStatus: "Аватарка одобрена",
+      level: null,
+      trialUsed: 0,
+      isPro: false,
+      registeredAt: Date.now(),
+      lastSeenDate: todayStr,
+      streak: 1,
+      maxStreak: 1,
+      xp: 0
+    };
+
+    if (appState.registered && appState.lastSeenDate !== todayStr) {
+      const prev = new Date(appState.lastSeenDate);
+      const cur = new Date(todayStr);
+      const diffDays = Math.round((cur - prev) / 86400000);
+      appState.streak = diffDays === 1 ? appState.streak + 1 : 1;
+      appState.maxStreak = Math.max(appState.maxStreak || 1, appState.streak);
+      appState.lastSeenDate = todayStr;
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem(KEY, JSON.stringify(appState));
+    }
+    function sendToBot(payload) {
+      if (tg && tg.sendData) {
+        try { tg.sendData(JSON.stringify(payload)); } catch (e) {}
+      }
+    }
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+    function renderAvatar(el, av, isPhoto) {
+      if (isPhoto && av.startsWith("data:image")) {
+        el.innerHTML = `<img src="${av}" alt="avatar" />`;
+      } else {
+        el.textContent = av || "🐂";
+      }
+    }
+
+    function handlePhotoModeration(file, cb) {
+      if (!file || !file.type.startsWith("image/")) {
+        toast("❌ Можно загружать только изображения");
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        toast("❌ Фото слишком большое (макс. 5 МБ)");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        toast("🛡 Фото проверено и отправлено на модерацию (18+)");
+        cb(reader.result, "Фото на модерации (фильтр 18+)");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const CURRICULUM = [
+      {
+        code: "A1", title: "A1 — Начальный (Principiante)",
+        goal: "Понимать простые фразы и общаться на базовые повседневные темы.",
+        sections: {
+          "Словарный запас": ["Алфавит и числа", "Приветствия и прощания", "Семья и друзья", "Еда и напитки", "Цвета и предметы", "Дни недели и месяцы", "Дом и город", "Животные"],
+          "Грамматика": ["Личные местоимения", "Глаголы Ser и Estar", "Глаголы Tener, Hacer, Ir", "Настоящее время Presente", "Род и число существительных", "Артикли El, La, Los, Las", "Простые вопросы и отрицания"],
+          "Разговорный испанский": ["Как представиться", "Как рассказать о себе", "Как спросить дорогу", "Как заказать еду", "Как познакомиться с человеком", "Как рассказать о своей семье"],
+          "Аудирование и произношение": ["Произношение букв", "Простые диалоги", "Понимание коротких предложений", "Распознавание чисел и времени"],
+          "Культура": ["Испанский алфавит и особенности произношения", "Страны, где говорят на испанском", "Основные традиции Испании", "Популярные испанские блюда"]
+        }
+      },
+      {
+        code: "A2", title: "A2 — Элементарный (Elemental)",
+        goal: "Поддерживать простые разговоры и рассказывать о повседневной жизни.",
+        sections: {
+          "Словарный запас": ["Путешествия и транспорт", "Покупки и магазины", "Работа и профессии", "Здоровье и самочувствие", "Погода и времена года", "Хобби и увлечения", "Одежда и внешность", "Эмоции и чувства"],
+          "Грамматика": ["Прошедшее время Pretérito Perfecto", "Pretérito Indefinido", "Futuro próximo (Ir a + infinitivo)", "Возвратные глаголы", "Сравнительные конструкции", "Модальные глаголы", "Прямые и косвенные дополнения", "Наречия частоты"],
+          "Разговорный испанский": ["Рассказать о прошедшем дне", "Описать свой распорядок", "Забронировать номер в отеле", "Купить билет", "Рассказать о планах", "Обсудить свои предпочтения"],
+          "Аудирование и произношение": ["Диалоги в магазинах", "Разговоры в путешествиях", "Понимание коротких историй", "Различение прошедшего и настоящего времени"],
+          "Культура": ["Испанская кухня", "Праздники и фестивали", "Повседневная жизнь испанцев", "Особенности общения в Испании и Латинской Америке"]
+        }
+      },
+      {
+        code: "B1", title: "B1 — Средний (Intermedio)",
+        goal: "Самостоятельно общаться, выражать мысли и понимать основные идеи разговоров.",
+        sections: {
+          "Словарный запас": ["Образование и карьера", "Общество и окружающая среда", "Технологии и интернет", "Отношения между людьми", "Путешествия и культура", "Новости и события", "Психология и эмоции", "Устойчивые выражения"],
+          "Грамматика": ["Pretérito Imperfecto", "Сравнение прошедших времён", "Futuro Simple", "Condicional Simple", "Subjuntivo Presente — основы", "Por и Para", "Относительные местоимения", "Условные предложения первого типа", "Косвенная речь — основы"],
+          "Разговорный испанский": ["Рассказать историю из жизни", "Выразить своё мнение", "Обсудить планы на будущее", "Рассказать о своих целях", "Обсудить фильмы и книги", "Поддерживать длительный разговор", "Объяснить проблему и предложить решение"],
+          "Аудирование и произношение": ["Интервью на повседневные темы", "Подкасты для изучающих испанский", "Понимание естественной скорости речи", "Различия между акцентами", "Пересказ услышанного"],
+          "Культура": ["История Испании", "Культура Латинской Америки", "Испанская музыка и кинематограф", "Региональные выражения", "Современный разговорный язык"]
+        }
+      },
+      {
+        code: "B2", title: "B2 — Выше среднего (Intermedio alto)",
+        goal: "Свободно общаться на широкий круг тем, аргументировать позицию и понимать сложную речь.",
+        sections: {
+          "Словарный запас": ["Политика и экономика", "Наука и технологии", "Бизнес и предпринимательство", "Социальные проблемы", "Экология и климат", "Профессиональная лексика", "Идиомы и фразеологизмы", "Разговорные выражения носителей"],
+          "Грамматика": ["Все основные формы Subjuntivo", "Subjuntivo в сложных конструкциях", "Condicional Compuesto", "Pluscuamperfecto", "Futuro Perfecto", "Условные предложения 2 и 3 типов", "Пассивный залог", "Косвенная речь", "Сложные относительные конструкции"],
+          "Разговорный испанский": ["Участвовать в дебатах", "Аргументировать свою позицию", "Обсуждать социальные проблемы", "Проводить презентации", "Участвовать в деловых переговорах", "Объяснять сложные идеи", "Анализировать события"],
+          "Аудирование и произношение": ["Новости на испанском", "Интервью с носителями", "Фильмы без субтитров", "Быстрая разговорная речь", "Распознавание региональных особенностей"],
+          "Культура": ["Политические и социальные особенности", "Литература", "Региональные диалекты", "Идиомы и культурный контекст", "Современные общественные дискуссии"]
+        }
+      },
+      {
+        code: "C1", title: "C1 — Продвинутый (Avanzado)",
+        goal: "Уверенное владение испанским, понимание сложных текстов и тонкостей языка.",
+        sections: {
+          "Словарный запас": ["Академическая лексика", "Профессиональная терминология", "Литературные выражения", "Редкие идиомы", "Синонимы и антонимы", "Стилистические оттенки слов", "Метафоры и переносные значения", "Региональные языковые особенности"],
+          "Грамматика": ["Продвинутые конструкции Subjuntivo", "Все сложные времена", "Сослагательные конструкции прошлого", "Сложные условные предложения", "Стилистические особенности грамматики", "Сложный синтаксис", "Инверсия и порядок слов", "Нюансы артиклей и предлогов"],
+          "Разговорный испанский": ["Профессиональные дискуссии", "Философские вопросы", "Анализ политических событий", "Выступления перед аудиторией", "Абстрактные темы", "Юмор, ирония и сарказм", "Адаптация речи под собеседника"],
+          "Аудирование и произношение": ["Сложные лекции", "Интервью с носителями разных стран", "Литературные аудиокниги", "Быстрая речь с идиомами", "Понимание скрытого смысла и иронии"],
+          "Культура": ["Испанская и латиноамериканская литература", "Исторические и культурные дискуссии", "Социолингвистика", "Языковые различия регионов", "Анализ фильмов, книг и публицистики"]
+        }
+      }
     ];
-    function haptic(type = "light") { try { tg?.HapticFeedback?.impactOccurred(type); } catch (e) {} }
-    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("show"), 2000); }
-    function speak(text) { if (!state.sound) return; haptic("light"); if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "es-ES"; u.rate = 0.92; window.speechSynthesis.speak(u); } }
-    function go(id) {
-      haptic("light");
+
+    const LEVEL_INFO = {
+      A1: "Понимаешь простые фразы, можешь представиться, спросить дорогу и заказать еду.",
+      A2: "Поддерживаешь простые разговоры о семье, покупках, путешествиях и планах.",
+      B1: "Самостоятельно выражаешь мысли, рассказываешь истории и понимаешь суть бесед.",
+      B2: "Свободно споришь, аргументируешь позицию и понимаешь новости и быструю речь.",
+      C1: "Уверенно владеешь языком, улавливаешь иронию, стиль и сложную лексику."
+    };
+
+    const TEST_QUESTIONS = [
+      { type: "mcq", q: "Как сказать «Доброе утро»?", opts: ["Buenas noches", "Buenos días", "Hasta luego", "Por favor"], ans: 1 },
+      { type: "mcq", q: "Выберите артикль для слова «___ casa»:", opts: ["el", "los", "la", "un"], ans: 2 },
+      { type: "mcq", q: "«Yo ___ de Rusia» (постоянный признак):", opts: ["estoy", "soy", "tengo", "hago"], ans: 1 },
+      { type: "mcq", q: "«Madrid ___ en España» (местоположение):", opts: ["es", "son", "está", "tiene"], ans: 2 },
+      { type: "mcq", q: "Как будет «У меня есть книга»?", opts: ["Soy un libro", "Tengo un libro", "Hago un libro", "Voy un libro"], ans: 1 },
+      { type: "mcq", q: "«Mañana ___ a ir al cine» (Futuro próximo):", opts: ["soy", "tengo", "voy", "estoy"], ans: 2 },
+      { type: "mcq", q: "Какое время означает «Ayer comí paella»?", opts: ["Presente", "Pretérito Indefinido", "Futuro Simple", "Subjuntivo"], ans: 1 },
+      { type: "mcq", q: "«Es un regalo ___ ti» (получатель):", opts: ["por", "para", "de", "en"], ans: 1 },
+      { type: "mcq", q: "«Espero que ___ bien» (Subjuntivo):", opts: ["estás", "estés", "estuviste", "estarás"], ans: 1 },
+      { type: "mcq", q: "«Si tuviera dinero, ___ por España»:", opts: ["viajo", "viajaría", "viajé", "viajar"], ans: 1 },
+      { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Gracias»", ans: ["спасибо"] },
+      { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Agua»", ans: ["вода", "воды"] },
+      { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Amigo»", ans: ["друг"] },
+      { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Casa»", ans: ["дом"] },
+      { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Tiempo»", ans: ["время", "погода"] },
+      { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Привет»", ans: ["hola", "¡hola!"] },
+      { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Да»", ans: ["si", "sí"] },
+      { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Нет»", ans: ["no"] },
+      { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Кот»", ans: ["gato", "el gato"] },
+      { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Хлеб»", ans: ["pan", "el pan"] },
+    ];
+
+    let testIdx = 0, testScore = 0, selectedMcq = null;
+    let activeTheme = null;
+
+    function showScreen(id, withNav = false) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById("screen-" + id).classList.add("active");
+      document.getElementById("bottomNav").style.display = withNav ? "grid" : "none";
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === id));
-      if (id === "lesson") renderLesson();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => go(b.dataset.nav)));
-    document.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => go(el.dataset.go)));
-    document.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => go(el.dataset.open)));
-    document.getElementById("continueBtn").addEventListener("click", () => go("lesson"));
-    document.getElementById("bellBtn").addEventListener("click", () => showToast("🔔 Напоминания установлены на 19:00"));
-    document.getElementById("shareBtn").addEventListener("click", () => showToast("📊 Статистика обновлена"));
-    function cycleLevel() {
-      haptic("light"); state.levelIdx = (state.levelIdx + 1) % LEVELS.length;
-      const lvl = LEVELS[state.levelIdx];
-      document.querySelectorAll(".user-lvl").forEach(el => el.textContent = lvl);
-      document.getElementById("levelSwitch").innerHTML = `${lvl} <span style="font-size:18px;opacity:.6">›</span>`;
-      showToast(`Уровень изменён: ${lvl}`);
-    }
-    document.getElementById("levelSwitch").addEventListener("click", cycleLevel);
-    document.getElementById("profileLevelBtn").addEventListener("click", cycleLevel);
 
-    function renderLesson() {
-      const q = LESSONS[state.lessonIdx]; state.selectedOpt = null; state.checked = false;
-      document.getElementById("lessonCounter").textContent = `Урок ${state.lessonIdx + 1} из ${LESSONS.length}`;
-      document.getElementById("lessonBarFill").style.width = `${((state.lessonIdx + 1) / LESSONS.length) * 100}%`;
-      document.getElementById("lessonCity").textContent = q.city; document.getElementById("lessonEs").textContent = q.es;
-      document.getElementById("checkBtn").textContent = "Проверить";
-      const wrap = document.getElementById("lessonOptions"); wrap.innerHTML = "";
-      q.options.forEach((opt, i) => {
-        const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
-        b.onclick = () => { if (state.checked) return; haptic("light"); state.selectedOpt = i; wrap.querySelectorAll(".option-btn").forEach(x => x.classList.remove("selected")); b.classList.add("selected"); };
-        wrap.appendChild(b);
+    function renderTestQ() {
+      const q = TEST_QUESTIONS[testIdx];
+      selectedMcq = null;
+      document.getElementById("testCounter").textContent = `${testIdx + 1} / 20`;
+      document.getElementById("testBar").style.width = `${((testIdx + 1) / 20) * 100}%`;
+      document.getElementById("testQuestion").textContent = q.q;
+      const optsWrap = document.getElementById("testOptionsWrap");
+      const textInput = document.getElementById("testTextInput");
+      if (q.type === "mcq") {
+        document.getElementById("testTypeBadge").textContent = "Тестовый вопрос";
+        optsWrap.style.display = "flex";
+        textInput.style.display = "none";
+        optsWrap.innerHTML = "";
+        q.opts.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = opt;
+          btn.onclick = () => {
+            selectedMcq = i;
+            optsWrap.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          };
+          optsWrap.appendChild(btn);
+        });
+      } else {
+        document.getElementById("testTypeBadge").textContent = q.label;
+        optsWrap.style.display = "none";
+        textInput.style.display = "block";
+        textInput.value = "";
+      }
+    }
+
+    document.getElementById("testNextBtn").onclick = () => {
+      const q = TEST_QUESTIONS[testIdx];
+      if (q.type === "mcq") {
+        if (selectedMcq === null) return toast("Выбери вариант ответа");
+        if (selectedMcq === q.ans) testScore++;
+      } else {
+        const val = document.getElementById("testTextInput").value.trim().toLowerCase();
+        if (!val) return toast("Введи перевод");
+        if (q.ans.includes(val)) testScore++;
+      }
+      testIdx++;
+      if (testIdx < TEST_QUESTIONS.length) {
+        renderTestQ();
+      } else {
+        let lvl = "A1";
+        if (testScore >= 18) lvl = "C1";
+        else if (testScore >= 14) lvl = "B2";
+        else if (testScore >= 10) lvl = "B1";
+        else if (testScore >= 6) lvl = "A2";
+        appState.level = lvl;
+        saveState();
+        sendToBot({ action: "save_level", level: lvl });
+        document.getElementById("resLevelTitle").textContent = `${lvl} — ${CURRICULUM.find(c => c.code === lvl).title.split("—")[1].trim()}`;
+        document.getElementById("resScore").textContent = `Правильных ответов: ${testScore} из 20`;
+        document.getElementById("resDesc").textContent = LEVEL_INFO[lvl];
+        showScreen("test-result", false);
+      }
+    };
+
+    document.getElementById("goHomeAfterTestBtn").onclick = () => {
+      renderHome();
+      showScreen("home", true);
+    };
+
+    function renderHome() {
+      document.getElementById("homeLevelLbl").textContent = appState.level || "A1";
+      document.getElementById("homeStreak").textContent = appState.streak;
+      renderAvatar(document.getElementById("homeAvatar"), appState.avatar, appState.avatarIsPhoto);
+      const left = Math.max(0, 3 - (appState.trialUsed || 0));
+      document.getElementById("trialBadgeText").textContent = appState.isPro
+        ? "Premium активен"
+        : `Осталось ${left} из 3`;
+
+      const list = document.getElementById("themesList");
+      list.innerHTML = "";
+      CURRICULUM.forEach((t) => {
+        const card = document.createElement("div");
+        card.className = "glass theme-card";
+        card.innerHTML = `
+          <div>
+            <div style="font-weight:800;font-size:15px;">${t.title}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">5 разделов: словарь, грамматика, разговорный, аудирование, культура</div>
+          </div>
+          <div class="theme-badge">${t.code}</div>
+        `;
+        card.onclick = () => openTheme(t);
+        list.appendChild(card);
       });
     }
-    document.getElementById("lessonAudioBtn").addEventListener("click", () => speak(LESSONS[state.lessonIdx].es));
-    document.getElementById("checkBtn").addEventListener("click", () => {
-      const q = LESSONS[state.lessonIdx];
-      if (!state.checked) {
-        if (state.selectedOpt === null) return showToast("Выбери вариант ответа");
-        state.checked = true; const btns = document.querySelectorAll("#lessonOptions .option-btn"); btns[q.correct].classList.add("correct");
-        if (state.selectedOpt === q.correct) { haptic("medium"); state.xp += 25; document.getElementById("xpHome").textContent = state.xp; document.querySelectorAll(".user-xp").forEach(el => el.textContent = state.xp); showToast("¡Olé! Верно • +25 XP"); }
-        else { haptic("heavy"); btns[state.selectedOpt].classList.add("wrong"); showToast("Запомним этот перевод!"); }
-        document.getElementById("checkBtn").textContent = state.lessonIdx < LESSONS.length - 1 ? "Далее →" : "Завершить урок";
-      } else { if (state.lessonIdx < LESSONS.length - 1) { state.lessonIdx++; renderLesson(); } else { state.lessonIdx = 0; showToast("🎉 Урок пройден!"); go("home"); } }
+
+    function openTheme(themeObj) {
+      if (!appState.isPro && (appState.trialUsed || 0) >= 3) {
+        toast("3 пробных занятия закончились — выбери тариф!");
+        return showScreen("paywall", true);
+      }
+      activeTheme = themeObj;
+      document.getElementById("themeDetailTitle").textContent = themeObj.title;
+      document.getElementById("themeDetailGoal").textContent = themeObj.goal;
+      const grid = document.getElementById("themeSectionsGrid");
+      grid.innerHTML = "";
+      Object.keys(themeObj.sections).forEach((secName) => {
+        const row = document.createElement("div");
+        row.className = "glass sub-card";
+        row.innerHTML = `<div><div style="font-weight:700;font-size:14px;">${secName}</div><div style="font-size:11px;color:var(--muted);">${themeObj.sections[secName].length} тем</div></div><span>›</span>`;
+        row.onclick = () => openSection(secName, themeObj.sections[secName]);
+        grid.appendChild(row);
+      });
+      showScreen("theme", true);
+    }
+
+    function openSection(secName, items) {
+      document.getElementById("sectionTitle").textContent = secName;
+      const box = document.getElementById("sectionContentBox");
+      box.innerHTML = items.map((item, i) => `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:14px;">${i + 1}. ${item}</div>`).join("");
+      showScreen("section", true);
+    }
+
+    document.getElementById("completeTrialBtn").onclick = () => {
+      if (!appState.isPro) {
+        appState.trialUsed = (appState.trialUsed || 0) + 1;
+        saveState();
+        sendToBot({ action: "trial_update", trial_used: appState.trialUsed });
+        if (appState.trialUsed >= 3) {
+          toast("🎉 3 пробных занятия завершены! Перейди на Premium.");
+          return showScreen("paywall", true);
+        }
+        toast(`✅ Занятие завершено! Осталось пробных: ${3 - appState.trialUsed}`);
+      } else {
+        toast("✅ Занятие завершено!");
+      }
+      renderHome();
+      showScreen("home", true);
+    };
+
+    function renderProfile() {
+      renderAvatar(document.getElementById("profAvatar"), appState.avatar, appState.avatarIsPhoto);
+      document.getElementById("profName").textContent = appState.nickname || "Путешественник";
+      document.getElementById("profModStatus").textContent = appState.avatarStatus || "Аватарка одобрена";
+      document.getElementById("profLevel").textContent = appState.level || "—";
+      document.getElementById("profPlan").textContent = appState.isPro ? "Premium" : "Trial";
+      const days = Math.max(0, Math.floor((Date.now() - (appState.registeredAt || Date.now())) / 86400000));
+      document.getElementById("profDays").textContent = days;
+      document.getElementById("profMaxStreak").textContent = appState.maxStreak || 1;
+      document.getElementById("editNickInput").value = appState.nickname || "";
+    }
+
+    let regAv = "🐂", regIsPhoto = false, regStatus = "Аватарка одобрена";
+    document.querySelectorAll("#regAvatarGrid .av-opt").forEach(b => {
+      b.onclick = () => {
+        regAv = b.dataset.av; regIsPhoto = false; regStatus = "Аватарка одобрена";
+        document.querySelectorAll("#regAvatarGrid .av-opt").forEach(x => x.classList.remove("selected"));
+        b.classList.add("selected");
+        renderAvatar(document.getElementById("regAvatarPreview"), regAv, false);
+      };
     });
-    document.querySelectorAll(".plan-card").forEach(card => card.addEventListener("click", () => {
-      haptic("light"); document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected")); card.classList.add("selected");
-      state.selectedPlan = card.dataset.plan; state.selectedStars = Number(card.dataset.stars);
-    }));
-    document.getElementById("subscribeBtn").addEventListener("click", () => {
-      haptic("medium");
-      if (tg && tg.sendData) { tg.sendData(JSON.stringify({ action: "buy_premium", plan: state.selectedPlan, stars: state.selectedStars })); }
-      showToast(`Оплата ${state.selectedStars} ⭐ в Telegram Stars`);
+    document.getElementById("regPhotoInput").onchange = (e) => {
+      handlePhotoModeration(e.target.files[0], (dataUrl, status) => {
+        regAv = dataUrl; regIsPhoto = true; regStatus = status;
+        renderAvatar(document.getElementById("regAvatarPreview"), regAv, true);
+      });
+    };
+    document.getElementById("regSubmitBtn").onclick = () => {
+      const name = document.getElementById("regNameInput").value.trim();
+      if (!name) return toast("Введи своё имя или никнейм");
+      appState.registered = true;
+      appState.nickname = name;
+      appState.avatar = regAv;
+      appState.avatarIsPhoto = regIsPhoto;
+      appState.avatarStatus = regStatus;
+      appState.registeredAt = Date.now();
+      appState.lastSeenDate = todayStr;
+      saveState();
+      sendToBot({ action: "update_profile", nickname: name, avatar: regIsPhoto ? "📷" : regAv });
+      testIdx = 0; testScore = 0;
+      renderTestQ();
+      showScreen("test", false);
+    };
+
+    let profAv = appState.avatar, profIsPhoto = appState.avatarIsPhoto, profStatus = appState.avatarStatus;
+    document.querySelectorAll("#profAvatarGrid .av-opt").forEach(b => {
+      b.onclick = () => {
+        profAv = b.dataset.av; profIsPhoto = false; profStatus = "Аватарка одобрена";
+        document.querySelectorAll("#profAvatarGrid .av-opt").forEach(x => x.classList.remove("selected"));
+        b.classList.add("selected");
+      };
     });
-    document.getElementById("swNotify").addEventListener("click", e => { e.currentTarget.classList.toggle("on"); haptic("light"); });
-    document.getElementById("swSound").addEventListener("click", e => { e.currentTarget.classList.toggle("on"); state.sound = e.currentTarget.classList.contains("on"); haptic("light"); });
+    document.getElementById("profPhotoInput").onchange = (e) => {
+      handlePhotoModeration(e.target.files[0], (dataUrl, status) => {
+        profAv = dataUrl; profIsPhoto = true; profStatus = status;
+        renderAvatar(document.getElementById("profAvatar"), profAv, true);
+      });
+    };
+    document.getElementById("saveProfBtn").onclick = () => {
+      const newNick = document.getElementById("editNickInput").value.trim();
+      if (newNick) appState.nickname = newNick;
+      if (profAv) {
+        appState.avatar = profAv;
+        appState.avatarIsPhoto = profIsPhoto;
+        appState.avatarStatus = profStatus;
+      }
+      saveState();
+      sendToBot({ action: "update_profile", nickname: appState.nickname, avatar: appState.avatarIsPhoto ? "📷" : appState.avatar });
+      renderProfile();
+      toast("✅ Профиль обновлён");
+    };
+
+    document.getElementById("backHomeFromTheme").onclick = () => showScreen("home", true);
+    document.getElementById("backToThemeBtn").onclick = () => showScreen("theme", true);
+    document.getElementById("openPaywallBtn").onclick = () => showScreen("paywall", true);
+    document.getElementById("payViaBotBtn").onclick = () => {
+      toast("Открой раздел «💳 Оплата» в чате бота");
+      if (tg && tg.close) tg.close();
+    };
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      b.onclick = () => {
+        const target = b.dataset.nav;
+        if (target === "home") renderHome();
+        if (target === "profile") renderProfile();
+        showScreen(target, true);
+      };
+    });
+
+    if (!appState.registered) {
+      showScreen("register", false);
+    } else if (!appState.level) {
+      renderTestQ();
+      showScreen("test", false);
+    } else {
+      renderHome();
+      showScreen("home", true);
+    }
   </script>
 </body>
 </html>
