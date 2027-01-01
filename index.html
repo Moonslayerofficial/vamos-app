@@ -19,8 +19,6 @@
       --success: #3CC29E;
       --danger: #E05A47;
       --nav-bg: rgba(16, 10, 9, 0.92);
-      --mx: 50%;
-      --my: 25%;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { min-height: 100vh; width: 100%; background: var(--bg-dark); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -64,7 +62,7 @@
     .btn-ghost {
       width: 100%; border: 1px solid var(--glass-border); border-radius: 999px;
       padding: 12px 18px; font-size: 14px; font-weight: 600; color: var(--text);
-      background: rgba(255, 255, 255, 0.06); cursor: pointer;
+      background: rgba(255, 255, 255, 0.06); cursor: pointer; display: block;
     }
 
     .icon-btn {
@@ -144,6 +142,7 @@
   <div class="bg-layer"></div>
 
   <main class="app">
+    <!-- 1. РЕГИСТРАЦИЯ -->
     <section id="screen-register" class="screen">
       <div class="glass" style="padding:24px 18px;text-align:center;">
         <h1 style="font-family:Georgia,serif;font-size:32px;color:var(--gold-1);">¡Bienvenido! 🇪🇸</h1>
@@ -172,6 +171,7 @@
       </div>
     </section>
 
+    <!-- 2. ВХОДНОЙ ТЕСТ (20 вопросов) -->
     <section id="screen-test" class="screen">
       <div class="header-row">
         <span>Тест на уровень</span>
@@ -187,6 +187,7 @@
       </div>
     </section>
 
+    <!-- 3. РЕЗУЛЬТАТ ТЕСТА -->
     <section id="screen-test-result" class="screen">
       <div class="glass" style="padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:12px;">
         <div style="font-size:48px;">🎯</div>
@@ -199,6 +200,7 @@
       </div>
     </section>
 
+    <!-- 4. ГЛАВНЫЙ ЭКРАН (5 ТЕМ A1–C1) -->
     <section id="screen-home" class="screen">
       <div class="header-row">
         <div>
@@ -220,6 +222,7 @@
       <div id="themesList" style="display:flex;flex-direction:column;gap:10px;"></div>
     </section>
 
+    <!-- 5. ВНУТРИ ТЕМЫ -->
     <section id="screen-theme" class="screen">
       <div class="header-row">
         <button class="icon-btn" id="backHomeFromTheme">‹</button>
@@ -233,6 +236,7 @@
       <div class="section-grid" id="themeSectionsGrid"></div>
     </section>
 
+    <!-- 6. СОДЕРЖИМОЕ РАЗДЕЛА -->
     <section id="screen-section" class="screen">
       <div class="header-row">
         <button class="icon-btn" id="backToThemeBtn">‹</button>
@@ -243,9 +247,10 @@
       <button class="btn-crimson" id="completeTrialBtn">✅ Завершить занятие</button>
     </section>
 
+    <!-- 7. ТАРИФ И ПОДДЕРЖКА -->
     <section id="screen-paywall" class="screen">
       <div class="header-row">
-        <button class="icon-btn" data-nav="home">‹</button>
+        <button class="icon-btn" id="backHomeFromPaywall">‹</button>
         <span>Тарифы ¡Vamos!</span>
         <span style="width:38px;"></span>
       </div>
@@ -267,6 +272,7 @@
       </div>
     </section>
 
+    <!-- 8. ПРОФИЛЬ -->
     <section id="screen-profile" class="screen">
       <div class="header-row">
         <span style="width:38px;"></span>
@@ -324,21 +330,25 @@
     const KEY = "vamos_v3_state";
     const todayStr = new Date().toISOString().slice(0, 10);
 
-    let appState = JSON.parse(localStorage.getItem(KEY) || "null") || {
-      registered: false,
-      nickname: "",
-      avatar: "🐂",
-      avatarIsPhoto: false,
-      avatarStatus: "Аватарка одобрена",
-      level: null,
-      trialUsed: 0,
-      isPro: false,
-      registeredAt: Date.now(),
-      lastSeenDate: todayStr,
-      streak: 1,
-      maxStreak: 1,
-      xp: 0
-    };
+    let appState = null;
+    try { appState = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (!appState) {
+      appState = {
+        registered: false,
+        nickname: "",
+        avatar: "🐂",
+        avatarIsPhoto: false,
+        avatarStatus: "Аватарка одобрена",
+        level: null,
+        trialUsed: 0,
+        isPro: false,
+        registeredAt: Date.now(),
+        lastSeenDate: todayStr,
+        streak: 1,
+        maxStreak: 1,
+        xp: 0
+      };
+    }
 
     if (appState.registered && appState.lastSeenDate !== todayStr) {
       const prev = new Date(appState.lastSeenDate);
@@ -351,7 +361,7 @@
     }
 
     function saveState() {
-      localStorage.setItem(KEY, JSON.stringify(appState));
+      try { localStorage.setItem(KEY, JSON.stringify(appState)); } catch (e) {}
     }
     function sendToBot(payload) {
       if (tg && tg.sendData) {
@@ -366,13 +376,14 @@
       window._t = setTimeout(() => t.classList.remove("show"), 2200);
     }
     function renderAvatar(el, av, isPhoto) {
-      if (isPhoto && av.startsWith("data:image")) {
+      if (isPhoto && av && av.startsWith("data:image")) {
         el.innerHTML = `<img src="${av}" alt="avatar" />`;
       } else {
         el.textContent = av || "🐂";
       }
     }
 
+    // Проверка и сжатие фото до 256x256 (чтобы не переполнять память) + статус модерации 18+
     function handlePhotoModeration(file, cb) {
       if (!file || !file.type.startsWith("image/")) {
         toast("❌ Можно загружать только изображения");
@@ -384,8 +395,23 @@
       }
       const reader = new FileReader();
       reader.onload = () => {
-        toast("🛡 Фото проверено и отправлено на модерацию (18+)");
-        cb(reader.result, "Фото на модерации (фильтр 18+)");
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const size = 256;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const compressed = canvas.toDataURL("image/jpeg", 0.8);
+          toast("🛡 Фото проверено и отправлено на модерацию (18+)");
+          cb(compressed, "Фото на модерации (фильтр 18+)");
+        };
+        img.onerror = () => toast("❌ Не удалось обработать изображение");
+        img.src = reader.result;
       };
       reader.readAsDataURL(file);
     }
@@ -480,7 +506,7 @@
     ];
 
     let testIdx = 0, testScore = 0, selectedMcq = null;
-    let activeTheme = null;
+    let profAv = appState.avatar, profIsPhoto = appState.avatarIsPhoto, profStatus = appState.avatarStatus;
 
     function showScreen(id, withNav = false) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
@@ -587,7 +613,6 @@
         toast("3 пробных занятия закончились — выбери тариф!");
         return showScreen("paywall", true);
       }
-      activeTheme = themeObj;
       document.getElementById("themeDetailTitle").textContent = themeObj.title;
       document.getElementById("themeDetailGoal").textContent = themeObj.goal;
       const grid = document.getElementById("themeSectionsGrid");
@@ -627,6 +652,9 @@
     };
 
     function renderProfile() {
+      profAv = appState.avatar;
+      profIsPhoto = appState.avatarIsPhoto;
+      profStatus = appState.avatarStatus;
       renderAvatar(document.getElementById("profAvatar"), appState.avatar, appState.avatarIsPhoto);
       document.getElementById("profName").textContent = appState.nickname || "Путешественник";
       document.getElementById("profModStatus").textContent = appState.avatarStatus || "Аватарка одобрена";
@@ -636,6 +664,9 @@
       document.getElementById("profDays").textContent = days;
       document.getElementById("profMaxStreak").textContent = appState.maxStreak || 1;
       document.getElementById("editNickInput").value = appState.nickname || "";
+      document.querySelectorAll("#profAvatarGrid .av-opt").forEach(b => {
+        b.classList.toggle("selected", !profIsPhoto && b.dataset.av === profAv);
+      });
     }
 
     let regAv = "🐂", regIsPhoto = false, regStatus = "Аватарка одобрена";
@@ -670,12 +701,12 @@
       showScreen("test", false);
     };
 
-    let profAv = appState.avatar, profIsPhoto = appState.avatarIsPhoto, profStatus = appState.avatarStatus;
     document.querySelectorAll("#profAvatarGrid .av-opt").forEach(b => {
       b.onclick = () => {
         profAv = b.dataset.av; profIsPhoto = false; profStatus = "Аватарка одобрена";
         document.querySelectorAll("#profAvatarGrid .av-opt").forEach(x => x.classList.remove("selected"));
         b.classList.add("selected");
+        renderAvatar(document.getElementById("profAvatar"), profAv, false);
       };
     });
     document.getElementById("profPhotoInput").onchange = (e) => {
@@ -698,8 +729,9 @@
       toast("✅ Профиль обновлён");
     };
 
-    document.getElementById("backHomeFromTheme").onclick = () => showScreen("home", true);
+    document.getElementById("backHomeFromTheme").onclick = () => { renderHome(); showScreen("home", true); };
     document.getElementById("backToThemeBtn").onclick = () => showScreen("theme", true);
+    document.getElementById("backHomeFromPaywall").onclick = () => { renderHome(); showScreen("home", true); };
     document.getElementById("openPaywallBtn").onclick = () => showScreen("paywall", true);
     document.getElementById("payViaBotBtn").onclick = () => {
       toast("Открой раздел «💳 Оплата» в чате бота");
