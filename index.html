@@ -19,11 +19,17 @@
       --success: #3CC29E;
       --danger: #E05A47;
       --nav-bg: rgba(16, 10, 9, 0.92);
+      --mx: 50%;
+      --my: 25%;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { min-height: 100vh; width: 100%; background: var(--bg-dark); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html, body {
+      min-height: 100vh; width: 100%; background: var(--bg-dark); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
     body { display: flex; justify-content: center; overflow-x: hidden; }
 
+    /* Фон «Ночь фламенко» с тёплыми бликами и орнаментом азулехо */
     .bg-layer {
       position: fixed; inset: 0; z-index: 0;
       background:
@@ -33,14 +39,22 @@
         repeating-linear-gradient(-45deg, rgba(255, 214, 153, 0.018) 0 1px, transparent 1px 28px),
         linear-gradient(175deg, #273248 0%, #2C1D1A 38%, #120A09 100%);
     }
-    .app { position: relative; z-index: 2; width: 100%; max-width: 440px; min-height: 100vh; padding: 16px 15px 96px; display: flex; flex-direction: column; gap: 14px; }
+    .app {
+      position: relative; z-index: 2; width: 100%; max-width: 440px; min-height: 100vh;
+      padding: 16px 15px 96px; display: flex; flex-direction: column; gap: 14px;
+    }
 
+    /* PBR-стекло с динамическим отражением */
     .glass {
       position: relative; overflow: hidden;
       background: linear-gradient(145deg, rgba(255, 232, 195, 0.09) 0%, rgba(38, 25, 22, 0.6) 45%, rgba(18, 11, 10, 0.78) 100%);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--glass-border); border-radius: 22px;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 240, 210, 0.2);
+    }
+    .glass::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle 220px at var(--mx) var(--my), rgba(255, 235, 195, 0.12) 0%, transparent 70%);
     }
 
     .screen { display: none; flex-direction: column; gap: 14px; animation: fadeIn 0.25s ease; }
@@ -57,7 +71,7 @@
       width: 100%; border: none; border-radius: 999px; padding: 14px 20px;
       font-size: 15px; font-weight: 800; color: #241508;
       background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 100%);
-      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(201, 145, 59, 0.34); cursor: pointer;
     }
     .btn-ghost {
       width: 100%; border: 1px solid var(--glass-border); border-radius: 999px;
@@ -142,7 +156,7 @@
   <div class="bg-layer"></div>
 
   <main class="app">
-    <!-- 1. РЕГИСТРАЦИЯ -->
+    <!-- 1. РЕГИСТРАЦИЯ (при первом входе) -->
     <section id="screen-register" class="screen">
       <div class="glass" style="padding:24px 18px;text-align:center;">
         <h1 style="font-family:Georgia,serif;font-size:32px;color:var(--gold-1);">¡Bienvenido! 🇪🇸</h1>
@@ -171,7 +185,7 @@
       </div>
     </section>
 
-    <!-- 2. ВХОДНОЙ ТЕСТ (20 вопросов) -->
+    <!-- 2. ВХОДНОЙ ТЕСТ (20 вопросов: 10 тест + 5 перевод + 5 обратный перевод) -->
     <section id="screen-test" class="screen">
       <div class="header-row">
         <span>Тест на уровень</span>
@@ -222,7 +236,7 @@
       <div id="themesList" style="display:flex;flex-direction:column;gap:10px;"></div>
     </section>
 
-    <!-- 5. ВНУТРИ ТЕМЫ -->
+    <!-- 5. ВНУТРИ ТЕМЫ (5 разделов) -->
     <section id="screen-theme" class="screen">
       <div class="header-row">
         <button class="icon-btn" id="backHomeFromTheme">‹</button>
@@ -236,7 +250,7 @@
       <div class="section-grid" id="themeSectionsGrid"></div>
     </section>
 
-    <!-- 6. СОДЕРЖИМОЕ РАЗДЕЛА -->
+    <!-- 6. СОДЕРЖИМОЕ РАЗДЕЛА + ПРОБНОЕ ЗАНЯТИЕ -->
     <section id="screen-section" class="screen">
       <div class="header-row">
         <button class="icon-btn" id="backToThemeBtn">‹</button>
@@ -247,7 +261,7 @@
       <button class="btn-crimson" id="completeTrialBtn">✅ Завершить занятие</button>
     </section>
 
-    <!-- 7. ТАРИФ И ПОДДЕРЖКА -->
+    <!-- 7. ТАРИФ И ПОДДЕРЖКА (после 3 пробных) -->
     <section id="screen-paywall" class="screen">
       <div class="header-row">
         <button class="icon-btn" id="backHomeFromPaywall">‹</button>
@@ -327,9 +341,16 @@
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 
+    // Динамическое PBR-отражение по движению курсора / касания
+    document.addEventListener("pointermove", (e) => {
+      document.documentElement.style.setProperty("--mx", (e.clientX / window.innerWidth * 100) + "%");
+      document.documentElement.style.setProperty("--my", (e.clientY / window.innerHeight * 100) + "%");
+    });
+
     const KEY = "vamos_v3_state";
     const todayStr = new Date().toISOString().slice(0, 10);
 
+    // Для каждого нового пользователя статистика начинается с нуля
     let appState = null;
     try { appState = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
     if (!appState) {
@@ -350,6 +371,7 @@
       };
     }
 
+    // Ежедневное обновление серии при новом заходе
     if (appState.registered && appState.lastSeenDate !== todayStr) {
       const prev = new Date(appState.lastSeenDate);
       const cur = new Date(todayStr);
@@ -363,11 +385,13 @@
     function saveState() {
       try { localStorage.setItem(KEY, JSON.stringify(appState)); } catch (e) {}
     }
+
     function sendToBot(payload) {
       if (tg && tg.sendData) {
         try { tg.sendData(JSON.stringify(payload)); } catch (e) {}
       }
     }
+
     function toast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
@@ -375,6 +399,7 @@
       clearTimeout(window._t);
       window._t = setTimeout(() => t.classList.remove("show"), 2200);
     }
+
     function renderAvatar(el, av, isPhoto) {
       if (isPhoto && av && av.startsWith("data:image")) {
         el.innerHTML = `<img src="${av}" alt="avatar" />`;
@@ -383,7 +408,7 @@
       }
     }
 
-    // Проверка и сжатие фото до 256x256 (чтобы не переполнять память) + статус модерации 18+
+    // Проверка и сжатие фото (256x256) перед сохранением + статус модерации 18+
     function handlePhotoModeration(file, cb) {
       if (!file || !file.type.startsWith("image/")) {
         toast("❌ Можно загружать только изображения");
@@ -416,6 +441,7 @@
       reader.readAsDataURL(file);
     }
 
+    // ================= 5 ТЕМ (A1–C1) =================
     const CURRICULUM = [
       {
         code: "A1", title: "A1 — Начальный (Principiante)",
@@ -482,7 +508,9 @@
       C1: "Уверенно владеешь языком, улавливаешь иронию, стиль и сложную лексику."
     };
 
+    // ================= 20 ВОПРОСОВ ТЕСТА =================
     const TEST_QUESTIONS = [
+      // 10 тестовых
       { type: "mcq", q: "Как сказать «Доброе утро»?", opts: ["Buenas noches", "Buenos días", "Hasta luego", "Por favor"], ans: 1 },
       { type: "mcq", q: "Выберите артикль для слова «___ casa»:", opts: ["el", "los", "la", "un"], ans: 2 },
       { type: "mcq", q: "«Yo ___ de Rusia» (постоянный признак):", opts: ["estoy", "soy", "tengo", "hago"], ans: 1 },
@@ -493,11 +521,13 @@
       { type: "mcq", q: "«Es un regalo ___ ti» (получатель):", opts: ["por", "para", "de", "en"], ans: 1 },
       { type: "mcq", q: "«Espero que ___ bien» (Subjuntivo):", opts: ["estás", "estés", "estuviste", "estarás"], ans: 1 },
       { type: "mcq", q: "«Si tuviera dinero, ___ por España»:", opts: ["viajo", "viajaría", "viajé", "viajar"], ans: 1 },
+      // 5 на перевод (ES -> RU)
       { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Gracias»", ans: ["спасибо"] },
       { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Agua»", ans: ["вода", "воды"] },
       { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Amigo»", ans: ["друг"] },
       { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Casa»", ans: ["дом"] },
       { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Tiempo»", ans: ["время", "погода"] },
+      // 5 на обратный перевод (RU -> ES)
       { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Привет»", ans: ["hola", "¡hola!"] },
       { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Да»", ans: ["si", "sí"] },
       { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Нет»", ans: ["no"] },
@@ -669,6 +699,7 @@
       });
     }
 
+    // Регистрация
     let regAv = "🐂", regIsPhoto = false, regStatus = "Аватарка одобрена";
     document.querySelectorAll("#regAvatarGrid .av-opt").forEach(b => {
       b.onclick = () => {
@@ -701,6 +732,7 @@
       showScreen("test", false);
     };
 
+    // Редактирование профиля
     document.querySelectorAll("#profAvatarGrid .av-opt").forEach(b => {
       b.onclick = () => {
         profAv = b.dataset.av; profIsPhoto = false; profStatus = "Аватарка одобрена";
@@ -729,6 +761,7 @@
       toast("✅ Профиль обновлён");
     };
 
+    // Навигация
     document.getElementById("backHomeFromTheme").onclick = () => { renderHome(); showScreen("home", true); };
     document.getElementById("backToThemeBtn").onclick = () => showScreen("theme", true);
     document.getElementById("backHomeFromPaywall").onclick = () => { renderHome(); showScreen("home", true); };
@@ -746,6 +779,7 @@
       };
     });
 
+    // Старт приложения
     if (!appState.registered) {
       showScreen("register", false);
     } else if (!appState.level) {
