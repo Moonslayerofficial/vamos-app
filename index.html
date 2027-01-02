@@ -872,6 +872,26 @@
 
     // Подхват данных из базы Telegram-бота (существующие пользователи НЕ теряют прогресс)
     const params = new URLSearchParams(window.location.search);
+    const CURRENT_UID = Number(params.get("uid") || tg?.initDataUnsafe?.user?.id || 0);
+    const REAL_LB_KEY = "vamos_real_lb_v1";
+    let realLeaderboard = [];
+    try { realLeaderboard = JSON.parse(localStorage.getItem(REAL_LB_KEY) || "[]"); } catch (e) {}
+    if (params.get("lb")) {
+      try {
+        const parsedLb = JSON.parse(params.get("lb"));
+        if (Array.isArray(parsedLb)) {
+          realLeaderboard = parsedLb.map(r => ({
+            uid: Number(r[0] || 0),
+            name: String(r[1] || "Пользователь"),
+            avatar: String(r[2] || "🐂"),
+            xp: Number(r[3] || 0),
+            lvl: String(r[4] || "A1")
+          }));
+          localStorage.setItem(REAL_LB_KEY, JSON.stringify(realLeaderboard));
+        }
+      } catch (e) {}
+    }
+
     if (params.has("pro")) appState.isPro = params.get("pro") === "1";
     if (params.get("pro_until")) appState.proUntil = Number(params.get("pro_until")) * 1000;
     if (params.get("trial_until") && Number(params.get("trial_until")) > 0) appState.trialUntil = Number(params.get("trial_until")) * 1000;
@@ -1352,11 +1372,17 @@
     let aiHistory = [];
 
     function getSavedGeminiKey() {
-      return (appState.settings.geminiKey || localStorage.getItem(GEMINI_BACKUP_KEY) || "").trim();
+      return extractCleanGeminiKey(appState.settings.geminiKey || localStorage.getItem(GEMINI_BACKUP_KEY) || "");
+    }
+
+    function extractCleanGeminiKey(raw) {
+      const s = String(raw || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
+      const m = s.match(/AIza[0-9A-Za-z_-]{20,}/);
+      return m ? m[0] : s.replace(/\s+/g, "");
     }
 
     function persistGeminiKey(rawKey) {
-      const clean = (rawKey || "").trim();
+      const clean = extractCleanGeminiKey(rawKey);
       appState.settings.geminiKey = clean;
       saveState();
       try {
@@ -1450,13 +1476,45 @@
     }
 
     async function verifyGeminiKey(keyToTest, silent = false) {
-      const key = (keyToTest || getSavedGeminiKey()).trim();
+      const key = extractCleanGeminiKey(keyToTest || getSavedGeminiKey());
       if (!key) {
         if (!silent) toast("Сначала вставь ключ Gemini API");
         return false;
       }
-      updateGeminiKeyUI("⏳ Подбираю модель...");
+      persistGeminiKey(key);
+      updateGeminiKeyUI("⏳ Проверяю ключ...");
+
+      // 1. Сначала проверяем сам ключ через список моделей — это точно отличает валидный ключ от неверного
+      let keyValidByList = false;
+      let listErrMsg = "";
+      try {
+        const lr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        if (lr.ok) {
+          keyValidByList = true;
+        } else {
+          try {
+            const ej = await lr.json();
+            listErrMsg = ej?.error?.message || "";
+          } catch (e) {}
+          if (/API_KEY_INVALID|API key not valid|invalid api key/i.test(listErrMsg)) {
+            updateGeminiKeyUI("❌ Неверный ключ");
+            if (!silent) toast("❌ Ключ отклонён Google — проверь, что скопировал целиком");
+            return false;
+          }
+          if (/location is not supported|region/i.test(listErrMsg)) {
+            updateGeminiKeyUI("🌍 Нужен VPN");
+            if (!silent) toast("🌍 Ключ сохранён, но Google Gemini требует VPN в твоём регионе");
+            return false;
+          }
+        }
+      } catch (e) {}
+
+      // 2. Пробуем подобрать рабочую модель generateContent
       const candidates = await discoverGeminiModels(key);
+      let geoBlocked = false;
+      let quotaExceeded = false;
+      let invalidKey = false;
+
       for (const model of candidates.slice(0, 6)) {
         try {
           const r = await fetch(
@@ -1477,170 +1535,115 @@
             if (!silent) toast(`✅ Gemini подключён (${model})!`);
             return true;
           }
-          if (r.status === 400 || r.status === 403) {
-            updateGeminiKeyUI("❌ Неверный ключ");
-            if (!silent) toast("❌ Неверный ключ API — проверь в Google AI Studio");
-            return false;
+          let emsg = "";
+          try {
+            const ej = await r.json();
+            emsg = ej?.error?.message || "";
+          } catch (e) {}
+          if (/location is not supported|region/i.test(emsg)) {
+            geoBlocked = true;
+            break;
+          }
+          if (r.status === 429 || /quota|rate limit/i.test(emsg)) {
+            quotaExceeded = true;
+            continue;
+          }
+          if (/API_KEY_INVALID|API key not valid|invalid api key/i.test(emsg)) {
+            invalidKey = true;
+            break;
           }
         } catch (e) {}
       }
+
+      if (geoBlocked) {
+        updateGeminiKeyUI("🌍 Нужен VPN");
+        if (!silent) toast("🌍 Ключ верный, но Google Gemini заблокирован в регионе — включи VPN");
+        return false;
+      }
+      if (invalidKey && !keyValidByList) {
+        updateGeminiKeyUI("❌ Неверный ключ");
+        if (!silent) toast("❌ Неверный ключ API — проверь в Google AI Studio");
+        return false;
+      }
+      if (quotaExceeded || keyValidByList) {
+        updateGeminiKeyUI("🟢 Ключ сохранён");
+        if (!silent) toast("✅ Ключ верный и сохранён! (Если лимит модели занят — попробуй в чате)");
+        return true;
+      }
       updateGeminiKeyUI("⚠️ Ошибка сети");
-      if (!silent) toast("⚠️ Ключ сохранён, но API временно недоступен");
+      if (!silent) toast("⚠️ Ключ сохранён, но нет связи с сервером Google (проверь интернет/VPN)");
       return false;
     }
 
+    async function applyPastedKey(inputEl, rawText) {
+      const clean = extractCleanGeminiKey(rawText);
+      if (!clean) {
+        toast("Буфер обмена пуст — сначала скопируй ключ AIza...");
+        return;
+      }
+      inputEl.value = clean;
+      persistGeminiKey(clean);
+      await verifyGeminiKey(clean, false);
+    }
+
     async function pasteKeyFromClipboard(inputEl) {
+      // 1. Нативный метод Telegram WebApp (работает на iOS и Android внутри Telegram)
+      if (tg && typeof tg.readTextFromClipboard === "function") {
+        let handled = false;
+        try {
+          tg.readTextFromClipboard((clipText) => {
+            handled = true;
+            if (clipText && clipText.trim()) {
+              applyPastedKey(inputEl, clipText);
+            } else {
+              fallbackBrowserPaste(inputEl);
+            }
+          });
+          setTimeout(() => { if (!handled) fallbackBrowserPaste(inputEl); }, 600);
+          return;
+        } catch (e) {}
+      }
+      await fallbackBrowserPaste(inputEl);
+    }
+
+    async function fallbackBrowserPaste(inputEl) {
+      // 2. Стандартный Clipboard API браузера
+      if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text && text.trim()) {
+            await applyPastedKey(inputEl, text);
+            return;
+          }
+        } catch (e) {}
+      }
+      // 3. Резерв для ограниченных WebView/iframe: фокус + попытка execCommand('paste')
+      inputEl.focus();
+      inputEl.select();
       try {
-        const text = (await navigator.clipboard.readText()).trim();
-        if (text) {
-          inputEl.value = text;
-          persistGeminiKey(text);
-          await verifyGeminiKey(text, false);
+        if (document.execCommand("paste") && inputEl.value.trim()) {
+          await applyPastedKey(inputEl, inputEl.value);
           return;
         }
       } catch (e) {}
-      toast("Вставь ключ вручную в поле (Ctrl+V / Долгое нажатие)");
-      inputEl.focus();
+      toast("Нажми и удерживай поле ввода → «Вставить» (или Ctrl+V)");
     }
 
-    document.getElementById("aiPasteKeyBtn").onclick = () => pasteKeyFromClipboard(document.getElementById("aiQuickKeyInput"));
-    document.getElementById("settingsPasteKeyBtn").onclick = () => pasteKeyFromClipboard(document.getElementById("settingsGeminiInput"));
-    document.getElementById("aiConnectKeyBtn").onclick = () => {
-      const val = document.getElementById("aiQuickKeyInput").value.trim();
-      persistGeminiKey(val);
-      verifyGeminiKey(val, false);
-    };
-    document.getElementById("settingsVerifyKeyBtn").onclick = () => {
-      const val = document.getElementById("settingsGeminiInput").value.trim();
-      persistGeminiKey(val);
-      verifyGeminiKey(val, false);
-    };
-    document.getElementById("settingsClearKeyBtn").onclick = () => {
-      activeGeminiModel = "";
-      discoveredGeminiModels = [];
-      persistGeminiKey("");
-      toast("Ключ удалён с устройства");
-    };
-    document.getElementById("settingsGeminiInput").addEventListener("input", (e) => persistGeminiKey(e.target.value));
-    document.getElementById("aiQuickKeyInput").addEventListener("input", (e) => persistGeminiKey(e.target.value));
-
-    function formatAiHtml(txt) {
-      return txt
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
-        .replace(/\*(.*?)\*/g, "<i>$1</i>")
-        .replace(/\n/g, "<br/>");
-    }
-
-    async function callGeminiTutor(userText) {
-      const apiKey = getSavedGeminiKey();
-      if (!apiKey) {
-        return "🔑 Вставь свой бесплатный ключ <b>Gemini API</b> в блоке выше или в «⚙️ Настройки», чтобы включить живого AI-преподавателя.";
-      }
-
-      const scNames = {
-        free: "Свободное общение и вопросы по испанскому",
-        intro: "Знакомство в Испании",
-        cafe: "Поход в ресторан Мадрида",
-        shop: "Покупки в магазине",
-        travel: "Путешествия, отель и аэропорт",
-        friends: "Общение с друзьями",
-        work: "Работа и деловые ситуации"
-      };
-      const mistakesStr = (appState.mistakes || []).slice(-5).join("; ") || "нет зафиксированных ошибок";
-      const systemPrompt =
-        `Ты — сертифицированный преподаватель испанского языка (DELE / Instituto Cervantes). ` +
-        `Уровень ученика: ${appState.level || "A1"}. Сценарий: ${scNames[aiScenario] || scNames.free}. ` +
-        `Последние ошибки ученика: ${mistakesStr}. ` +
-        `Если ученик пишет на испанском — мягко исправь ошибки с кратким объяснением на русском и продолжи диалог на испанском на его уровне. ` +
-        `Если задаёт вопрос — отвечай точно и кратко на русском с примерами на испанском.`;
-
-      aiHistory.push({ role: "user", parts: [{ text: userText }] });
-      if (aiHistory.length > 14) aiHistory = aiHistory.slice(-14);
-
-      if (discoveredGeminiModels.length === 0) {
-        await discoverGeminiModels(apiKey);
-      }
-      const pool = discoveredGeminiModels.length > 0 ? discoveredGeminiModels : GEMINI_FALLBACK_MODELS;
-      const modelsToTry = activeGeminiModel ? [activeGeminiModel, ...pool.filter(m => m !== activeGeminiModel)] : pool;
-
-      let lastErr = "";
-      for (const model of modelsToTry.slice(0, 6)) {
-        try {
-          const resp = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                system_instruction: { parts: [{ text: systemPrompt }] },
-                contents: aiHistory,
-                generationConfig: { temperature: 0.7, maxOutputTokens: 700 }
-              })
+    // Автоматическая очистка и проверка при обычной вставке (Ctrl+V / тап «Вставить»)
+    ["settingsGeminiInput", "aiQuickKeyInput"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("paste", () => {
+          setTimeout(() => {
+            const clean = extractCleanGeminiKey(el.value);
+            if (clean) {
+              el.value = clean;
+              persistGeminiKey(clean);
+              verifyGeminiKey(clean, false);
             }
-          );
-          if (resp.ok) {
-            activeGeminiModel = model;
-            updateGeminiKeyUI(`🟢 ${model}`);
-            const data = await resp.json();
-            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Не удалось получить ответ.";
-            aiHistory.push({ role: "model", parts: [{ text }] });
-            return { html: formatAiHtml(text), raw: text };
-          }
-          let detail = `HTTP ${resp.status}`;
-          try {
-            const j = await resp.json();
-            if (j?.error?.message) detail += ` (${j.error.message.slice(0, 70)})`;
-          } catch (e) {}
-          lastErr = detail;
-          if (resp.status === 400 || resp.status === 403) {
-            aiHistory.pop();
-            return { html: `⚠️ Ключ отклонён (${detail}). Проверь его в настройках.`, raw: "" };
-          }
-        } catch (e) {
-          lastErr = "сетевая ошибка";
-        }
+          }, 60);
+        });
       }
-      aiHistory.pop();
-      return { html: `⚠️ Не удалось получить ответ от Gemini (${lastErr}). Попробуй ещё раз.`, raw: "" };
-    }
-
-    function appendAiBubble(html, isMe = false, rawSpeak = "") {
-      const box = document.getElementById("aiChatBox");
-      const div = document.createElement("div");
-      div.className = "bubble " + (isMe ? "me" : "ai");
-      div.innerHTML = html;
-      if (!isMe && rawSpeak) {
-        const btn = document.createElement("button");
-        btn.className = "chip";
-        btn.style.marginTop = "8px";
-        btn.textContent = "🔊 Озвучить";
-        btn.onclick = () => speakText(rawSpeak.replace(/[*_#`]/g, ""), 0.95);
-        div.appendChild(document.createElement("br"));
-        div.appendChild(btn);
-      }
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-      return div;
-    }
-
-    async function sendAiMessage(forcedText = "") {
-      if (!hasAccess()) return showScreen("paywall", true);
-      const inp = document.getElementById("aiInput");
-      const txt = (forcedText || inp.value).trim();
-      if (!txt) return;
-      if (!forcedText) inp.value = "";
-      appendAiBubble(formatAiHtml(txt), true);
-      const loading = appendAiBubble("⏳ Преподаватель печатает...", false);
-      const res = await callGeminiTutor(txt);
-      loading.remove();
-      appendAiBubble(typeof res === "string" ? res : res.html, false, res.raw || "");
-      recordActivity(1, 5);
-    }
-
-    document.getElementById("aiSendBtn").onclick = () => sendAiMessage();
-    document.getElementById("aiInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); sendAiMessage(); }
     });
     document.querySelectorAll("#aiScenarioTabs .chip").forEach(b => {
       b.onclick = () => {
@@ -2210,14 +2213,23 @@
         `<div class="row xs"><span>${a.icon} ${a.title}</span><b>${a.done ? "✅ Получено" : "🔒"}</b></div>`
       ).join("");
 
-      const leaders = [
-        { name: "Карлос", xp: 1420 },
-        { name: "София", xp: 980 },
-        { name: appState.nickname || "Ты", xp: appState.xp, me: true },
-        { name: "Диего", xp: 340 }
-      ].sort((a, b) => b.xp - a.xp);
+      // Таблица лидеров — ТОЛЬКО реальные пользователи из базы бота
+      const leadersMap = new Map();
+      (realLeaderboard || []).forEach(u => {
+        if (u && u.name) leadersMap.set(u.uid || u.name, { ...u, me: CURRENT_UID > 0 && u.uid === CURRENT_UID });
+      });
+      const myKey = CURRENT_UID || (appState.nickname || "me");
+      leadersMap.set(myKey, {
+        uid: CURRENT_UID,
+        name: appState.nickname || "Ты",
+        avatar: appState.avatarIsPhoto ? "📷" : (appState.avatar || "🐂"),
+        xp: appState.xp || 0,
+        lvl: appState.level || "A1",
+        me: true
+      });
+      const leaders = Array.from(leadersMap.values()).sort((a, b) => (b.xp || 0) - (a.xp || 0));
       document.getElementById("leaderboardList").innerHTML = leaders.map((l, i) =>
-        `<div class="row xs" style="${l.me ? "color:var(--accent);font-weight:700;" : ""}"><span>${i + 1}. ${l.name}</span><span>${l.xp} XP</span></div>`
+        `<div class="row xs" style="${l.me ? "color:var(--accent);font-weight:700;" : ""}"><span>${i + 1}. ${l.avatar || "🐂"} ${l.name} (${l.lvl || "A1"})</span><span>${l.xp} XP</span></div>`
       ).join("");
 
       document.getElementById("editNickInput").value = appState.nickname || "";
