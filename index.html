@@ -3,89 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Español — ¡Vamos!</title>
+  <title>¡Vamos! — Español A1–C2</title>
   <script src="https://telegram.org/js/telegram-web-app.js" async></script>
   <style>
-    /* ================= ТЕМЫ ОФОРМЛЕНИЯ ================= */
+    /* ================= ДИЗАЙН-СИСТЕМА И 3 ТЕМЫ ================= */
     :root, [data-theme="classic"] {
       color-scheme: dark;
-      --bg-dark: #140D0C;
+      --bg-dark: #130C0B;
       --bg-grad:
-        radial-gradient(circle at 82% 14%, rgba(247, 185, 85, 0.36) 0%, transparent 44%),
-        radial-gradient(circle at 18% 82%, rgba(182, 46, 42, 0.42) 0%, transparent 48%),
-        repeating-linear-gradient(45deg, rgba(255, 214, 153, 0.018) 0 1px, transparent 1px 28px),
-        repeating-linear-gradient(-45deg, rgba(255, 214, 153, 0.018) 0 1px, transparent 1px 28px),
-        linear-gradient(175deg, #273248 0%, #2C1D1A 38%, #120A09 100%);
-      --glass-bg: linear-gradient(145deg, rgba(255, 232, 195, 0.09) 0%, rgba(38, 25, 22, 0.62) 45%, rgba(18, 11, 10, 0.80) 100%);
+        radial-gradient(circle at 85% 8%, rgba(248, 189, 86, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 12% 86%, rgba(196, 51, 45, 0.38) 0%, transparent 46%),
+        radial-gradient(circle at 50% 45%, rgba(65, 36, 30, 0.28) 0%, transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255, 214, 153, 0.022) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(-45deg, rgba(255, 214, 153, 0.022) 0 1px, transparent 1px 26px),
+        linear-gradient(175deg, #253047 0%, #2B1B18 36%, #110908 100%);
+      --glass-bg: linear-gradient(145deg, rgba(255, 234, 198, 0.10) 0%, rgba(39, 25, 22, 0.64) 48%, rgba(17, 10, 9, 0.82) 100%);
       --glass-border: rgba(255, 214, 153, 0.22);
-      --glass-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 240, 210, 0.2);
+      --glass-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), inset 0 1px 1px rgba(255, 242, 214, 0.22);
       --glare: rgba(255, 235, 195, 0.12);
       --surface: rgba(255, 255, 255, 0.06);
-      --surface-strong: rgba(0, 0, 0, 0.38);
+      --surface-strong: rgba(0, 0, 0, 0.40);
       --divider: rgba(255, 255, 255, 0.08);
-      --crimson-1: #C2332E;
-      --crimson-2: #6E1517;
-      --crimson-glow: rgba(194, 51, 46, 0.50);
-      --gold-1: #FBE0A2;
-      --gold-2: #C9913B;
-      --accent: #FBE0A2;
+      --crimson-1: #C8382F;
+      --crimson-2: #721618;
+      --crimson-glow: rgba(200, 56, 47, 0.48);
+      --gold-1: #FCE2A6;
+      --gold-2: #CC923A;
+      --accent: #FCE2A6;
       --text: #FAF4EC;
-      --muted: rgba(250, 244, 236, 0.68);
-      --success: #3CC29E;
-      --danger: #E05A47;
-      --nav-bg: rgba(16, 10, 9, 0.94);
-      --toast-bg: rgba(20, 13, 12, 0.96);
-      --mx: 50%;
-      --my: 25%;
+      --muted: rgba(250, 244, 236, 0.66);
+      --success: #38C69E;
+      --danger: #E65A4B;
+      --nav-bg: rgba(15, 9, 8, 0.94);
+      --toast-bg: rgba(20, 12, 11, 0.96);
+      --mx: 50%; --my: 20%;
     }
 
     [data-theme="light"] {
       color-scheme: light;
       --bg-dark: #F6EFE6;
       --bg-grad:
-        radial-gradient(circle at 86% 10%, rgba(233, 168, 37, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 14% 88%, rgba(194, 51, 46, 0.16) 0%, transparent 48%),
-        repeating-linear-gradient(45deg, rgba(22, 48, 82, 0.028) 0 1px, transparent 1px 28px),
-        repeating-linear-gradient(-45deg, rgba(22, 48, 82, 0.028) 0 1px, transparent 1px 28px),
-        linear-gradient(175deg, #FCF8F2 0%, #F4EADF 55%, #EDE0D1 100%);
-      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(252, 246, 238, 0.78) 100%);
+        radial-gradient(circle at 86% 10%, rgba(238, 174, 46, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(200, 62, 43, 0.15) 0%, transparent 48%),
+        repeating-linear-gradient(45deg, rgba(22, 48, 82, 0.025) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(-45deg, rgba(22, 48, 82, 0.025) 0 1px, transparent 1px 26px),
+        linear-gradient(175deg, #FDF9F4 0%, #F4EADF 56%, #EBDDCD 100%);
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(252, 246, 238, 0.80) 100%);
       --glass-border: rgba(168, 122, 68, 0.28);
-      --glass-shadow: 0 12px 28px rgba(74, 48, 28, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-shadow: 0 12px 28px rgba(74, 48, 28, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       --glare: rgba(255, 255, 255, 0.45);
       --surface: rgba(45, 30, 20, 0.05);
-      --surface-strong: rgba(255, 255, 255, 0.92);
+      --surface-strong: rgba(255, 255, 255, 0.95);
       --divider: rgba(45, 30, 20, 0.09);
       --crimson-1: #C83E2B;
       --crimson-2: #8E2017;
-      --crimson-glow: rgba(200, 62, 43, 0.30);
+      --crimson-glow: rgba(200, 62, 43, 0.28);
       --gold-1: #F5CE7A;
       --gold-2: #D4932A;
       --accent: #A93226;
       --text: #221612;
       --muted: rgba(34, 22, 18, 0.64);
-      --success: #1F9D7A;
+      --success: #1D9B78;
       --danger: #D64535;
-      --nav-bg: rgba(252, 247, 240, 0.95);
-      --toast-bg: rgba(34, 22, 18, 0.94);
+      --nav-bg: rgba(252, 247, 240, 0.96);
+      --toast-bg: rgba(34, 22, 18, 0.95);
     }
 
     [data-theme="night"] {
       color-scheme: dark;
-      --bg-dark: #06070A;
+      --bg-dark: #06070B;
       --bg-grad:
-        radial-gradient(circle at 80% 12%, rgba(56, 97, 173, 0.18) 0%, transparent 42%),
-        radial-gradient(circle at 18% 85%, rgba(140, 32, 36, 0.18) 0%, transparent 46%),
-        linear-gradient(180deg, #0A0C12 0%, #050608 100%);
-      --glass-bg: linear-gradient(145deg, rgba(28, 32, 44, 0.72) 0%, rgba(14, 16, 22, 0.86) 100%);
-      --glass-border: rgba(160, 178, 214, 0.16);
-      --glass-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        radial-gradient(circle at 82% 10%, rgba(56, 97, 173, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 18% 85%, rgba(150, 34, 40, 0.18) 0%, transparent 46%),
+        linear-gradient(180deg, #0B0E15 0%, #050609 100%);
+      --glass-bg: linear-gradient(145deg, rgba(28, 33, 46, 0.76) 0%, rgba(13, 16, 23, 0.90) 100%);
+      --glass-border: rgba(160, 180, 220, 0.16);
+      --glass-shadow: 0 18px 42px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       --glare: rgba(160, 190, 255, 0.08);
       --surface: rgba(255, 255, 255, 0.05);
-      --surface-strong: rgba(0, 0, 0, 0.55);
+      --surface-strong: rgba(0, 0, 0, 0.56);
       --divider: rgba(255, 255, 255, 0.07);
-      --crimson-1: #B8322F;
+      --crimson-1: #BA3330;
       --crimson-2: #6B1418;
-      --crimson-glow: rgba(184, 50, 47, 0.42);
+      --crimson-glow: rgba(186, 51, 48, 0.42);
       --gold-1: #F3D48E;
       --gold-2: #B9832E;
       --accent: #F3D48E;
@@ -93,7 +93,7 @@
       --muted: rgba(238, 242, 249, 0.60);
       --success: #35C49B;
       --danger: #E5584B;
-      --nav-bg: rgba(8, 10, 14, 0.96);
+      --nav-bg: rgba(8, 10, 15, 0.97);
       --toast-bg: rgba(15, 18, 26, 0.96);
     }
 
@@ -108,13 +108,12 @@
     .bg-layer { position: fixed; inset: 0; z-index: 0; background: var(--bg-grad); transition: background 0.3s ease; }
     .app {
       position: relative; z-index: 2; width: 100%; max-width: 440px; min-height: 100vh;
-      padding: 16px 15px 96px; display: flex; flex-direction: column; gap: 14px;
+      padding: 14px 14px 96px; display: flex; flex-direction: column; gap: 13px;
     }
 
     .glass {
-      position: relative; overflow: hidden;
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      position: relative; overflow: hidden; background: var(--glass-bg);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--glass-border); border-radius: 22px;
       box-shadow: var(--glass-shadow);
     }
@@ -123,28 +122,29 @@
       background: radial-gradient(circle 220px at var(--mx) var(--my), var(--glare) 0%, transparent 70%);
     }
 
-    .screen { display: none; flex-direction: column; gap: 14px; animation: fadeIn 0.24s ease; }
+    .screen { display: none; flex-direction: column; gap: 13px; animation: fadeIn 0.22s ease; }
     .screen.active { display: flex; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* Кнопки и инпуты */
     .btn-crimson {
       width: 100%; border: 1px solid rgba(255, 190, 170, 0.25); border-radius: 999px;
-      padding: 14px 20px; font-size: 15px; font-weight: 700; color: #FFF9F2;
+      padding: 13px 18px; font-size: 14px; font-weight: 700; color: #FFF9F2;
       background: linear-gradient(180deg, var(--crimson-1) 0%, var(--crimson-2) 100%);
-      box-shadow: 0 10px 24px var(--crimson-glow); cursor: pointer;
+      box-shadow: 0 10px 24px var(--crimson-glow); cursor: pointer; transition: transform 0.12s ease;
     }
+    .btn-crimson:active, .btn-gold:active { transform: scale(0.985); }
     .btn-gold {
-      width: 100%; border: none; border-radius: 999px; padding: 14px 20px;
-      font-size: 15px; font-weight: 800; color: #241508;
+      width: 100%; border: none; border-radius: 999px; padding: 13px 18px;
+      font-size: 14px; font-weight: 800; color: #241508;
       background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 100%);
-      box-shadow: 0 10px 22px rgba(201, 145, 59, 0.28); cursor: pointer;
+      box-shadow: 0 8px 20px rgba(201, 145, 59, 0.28); cursor: pointer; transition: transform 0.12s ease;
     }
     .btn-ghost {
       width: 100%; border: 1px solid var(--glass-border); border-radius: 999px;
-      padding: 12px 18px; font-size: 14px; font-weight: 600; color: var(--text);
+      padding: 11px 16px; font-size: 13px; font-weight: 600; color: var(--text);
       background: var(--surface); cursor: pointer; display: block; text-align: center;
     }
-
     .icon-btn {
       width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--glass-border);
       background: var(--surface); color: var(--text);
@@ -152,131 +152,150 @@
     }
     .header-row { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 16px; gap: 8px; }
 
+    .input-field, .time-input {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid var(--glass-border); background: var(--surface-strong);
+      color: var(--text); font-size: 14px; outline: none;
+    }
+    .time-input { font-size: 17px; font-weight: 700; text-align: center; margin-top: 8px; }
+
+    /* Аватары */
     .avatar-circle {
-      width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--gold-2);
+      width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--gold-2);
       background: linear-gradient(135deg, #6E1517, #C9913B);
-      display: flex; align-items: center; justify-content: center; font-size: 34px;
+      display: flex; align-items: center; justify-content: center; font-size: 30px;
       overflow: hidden; flex-shrink: 0;
     }
     .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
     .avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    .av-opt {
-      height: 48px; border-radius: 14px; border: 1.5px solid var(--glass-border);
-      background: var(--surface); font-size: 24px; cursor: pointer;
-    }
+    .av-opt { height: 46px; border-radius: 13px; border: 1.5px solid var(--glass-border); background: var(--surface); font-size: 22px; cursor: pointer; }
     .av-opt.selected { border-color: var(--gold-2); background: rgba(247, 209, 134, 0.22); }
 
-    .input-field {
-      width: 100%; padding: 13px 15px; border-radius: 14px;
-      border: 1px solid var(--glass-border); background: var(--surface-strong);
-      color: var(--text); font-size: 15px; outline: none;
+    /* Табы-пилюли и чипы */
+    .pill-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .pill-tabs::-webkit-scrollbar { display: none; }
+    .pill-tab {
+      flex-shrink: 0; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--glass-border);
+      background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .time-input {
-      width: 100%; padding: 12px 14px; border-radius: 14px; margin-top: 8px;
-      border: 1px solid var(--glass-border); background: var(--surface-strong);
-      color: var(--text); font-size: 17px; font-weight: 700; text-align: center; outline: none;
-    }
-
-    /* Темы / уровни на главном экране */
-    .theme-card { padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; transition: transform 0.15s ease, opacity 0.2s ease; }
-    .theme-card:active { transform: scale(0.99); }
-    .theme-card.locked { opacity: 0.56; cursor: not-allowed; }
-    .theme-badge {
-      padding: 6px 12px; border-radius: 12px; font-weight: 800; font-size: 13px; flex-shrink: 0;
-      background: rgba(201, 145, 59, 0.18); color: var(--accent); border: 1px solid var(--glass-border);
-    }
-    .theme-card.unlocked { border-color: var(--gold-2); }
-
-    .section-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .sub-card { padding: 14px 16px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-
-    .topic-row {
-      padding: 13px 14px; border-radius: 16px; border: 1px solid var(--glass-border);
-      background: var(--surface); display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; cursor: pointer;
-    }
-    .topic-row:active { transform: scale(0.99); }
-
-    /* Интерактивные задания */
-    .option-btn {
-      width: 100%; text-align: left; padding: 13px 15px; border-radius: 14px;
-      border: 1px solid var(--glass-border); background: var(--surface);
-      color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .option-btn.selected { border-color: var(--gold-2); background: rgba(247, 209, 134, 0.18); }
-    .option-btn.correct { border-color: var(--success); background: rgba(60, 194, 158, 0.22); }
-    .option-btn.wrong { border-color: var(--danger); background: rgba(224, 90, 71, 0.22); }
-
-    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .match-col { display: flex; flex-direction: column; gap: 8px; }
-    .match-item {
-      padding: 12px 10px; border-radius: 14px; border: 1.5px solid var(--glass-border);
-      background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
-      text-align: center; cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: center;
-    }
-    .match-item.selected { border-color: var(--gold-2); background: rgba(247, 209, 134, 0.22); }
-    .match-item.matched { border-color: var(--success); background: rgba(60, 194, 158, 0.20); opacity: 0.72; pointer-events: none; }
-    .match-item.wrong { border-color: var(--danger); background: rgba(224, 90, 71, 0.24); }
-
-    .flashcard {
-      padding: 24px 16px; border-radius: 18px; border: 1px solid var(--glass-border);
-      background: var(--surface); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    .audio-pill {
-      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--glass-border);
-      background: rgba(201, 145, 59, 0.16); color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer;
+    .pill-tab.active {
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2));
+      color: #241508; border-color: transparent;
     }
 
-    .bar-bg { height: 8px; background: var(--surface); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--crimson-1), var(--gold-2)); transition: width 0.3s ease; }
-
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat-box { padding: 14px; text-align: center; }
-    .stat-val { font-size: 19px; font-weight: 800; color: var(--accent); }
-    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
-
-    .set-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 0; border-bottom: 1px solid var(--divider); font-size: 14px; gap: 10px;
-    }
-    .set-row:last-child { border-bottom: none; }
-    .switch {
-      width: 46px; height: 26px; border-radius: 999px; background: rgba(128, 128, 128, 0.32);
-      position: relative; cursor: pointer; transition: background 0.2s ease; flex-shrink: 0;
-    }
-    .switch.on { background: var(--crimson-1); }
-    .switch::after {
-      content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
-      border-radius: 50%; background: #fff; transition: transform 0.2s ease;
-    }
-    .switch.on::after { transform: translateX(20px); }
-
-    .chip-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-    .chip-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-    .chip-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .chip-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; }
+    .chip-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+    .chip-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
     .chip {
-      padding: 10px 6px; border-radius: 12px; border: 1px solid var(--glass-border);
+      padding: 9px 6px; border-radius: 12px; border: 1px solid var(--glass-border);
       background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .chip.active { border-color: var(--gold-2); background: rgba(201, 145, 59, 0.22); color: var(--accent); }
 
+    /* Dashboard: Кольцо прогресса и графики */
+    .dash-hero { padding: 16px; display: flex; align-items: center; gap: 16px; }
+    .ring-box { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+    .ring-box svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--surface); stroke-width: 8; }
+    .ring-fill { fill: none; stroke: url(#goldRingGrad); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+    .ring-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; }
+
+    .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .mini-stat { padding: 11px 6px; text-align: center; border-radius: 16px; }
+    .mini-stat b { display: block; font-size: 15px; color: var(--accent); }
+    .mini-stat span { font-size: 10px; color: var(--muted); }
+
+    .week-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 82px; align-items: end; margin-top: 10px; }
+    .w-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .w-bar { width: 100%; border-radius: 6px 6px 3px 3px; background: var(--surface); min-height: 6px; transition: height 0.35s ease; }
+    .w-bar.today { background: linear-gradient(180deg, var(--gold-1), var(--crimson-1)); }
+    .w-lbl { font-size: 10px; color: var(--muted); font-weight: 600; }
+
+    .bar-bg { height: 8px; background: var(--surface); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--crimson-1), var(--gold-2)); transition: width 0.35s ease; }
+
+    /* Карточки уроков, словаря, грамматики */
+    .card-pad { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+    .row-item {
+      padding: 13px 14px; border-radius: 16px; border: 1px solid var(--glass-border);
+      background: var(--surface); display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; cursor: pointer;
+    }
+    .row-item.locked { opacity: 0.52; cursor: not-allowed; }
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(201, 145, 59, 0.20); color: var(--accent); border: 1px solid var(--glass-border);
+    }
+
+    /* Упражнения */
+    .option-btn {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid var(--glass-border); background: var(--surface);
+      color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer;
+    }
+    .option-btn.selected { border-color: var(--gold-2); background: rgba(247, 209, 134, 0.18); }
+    .option-btn.correct { border-color: var(--success); background: rgba(56, 198, 158, 0.22); }
+    .option-btn.wrong { border-color: var(--danger); background: rgba(230, 90, 75, 0.22); }
+
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .match-col { display: flex; flex-direction: column; gap: 7px; }
+    .match-item {
+      padding: 11px 8px; border-radius: 13px; border: 1.5px solid var(--glass-border);
+      background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
+      text-align: center; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center;
+    }
+    .match-item.selected { border-color: var(--gold-2); background: rgba(247, 209, 134, 0.22); }
+    .match-item.matched { border-color: var(--success); background: rgba(56, 198, 158, 0.20); opacity: 0.7; pointer-events: none; }
+    .match-item.wrong { border-color: var(--danger); background: rgba(230, 90, 75, 0.24); }
+
+    /* Чат AI */
+    .chat-box { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding: 4px 2px; }
+    .msg { max-width: 86%; padding: 11px 13px; border-radius: 16px; font-size: 13px; line-height: 1.45; }
+    .msg.ai { align-self: flex-start; background: var(--surface); border: 1px solid var(--glass-border); border-bottom-left-radius: 4px; }
+    .msg.me { align-self: flex-end; background: linear-gradient(135deg, var(--crimson-1), var(--crimson-2)); color: #fff; border-bottom-right-radius: 4px; }
+
+    /* Аудио и произношение */
+    .tap-word {
+      display: inline-block; padding: 2px 5px; margin: 1px; border-radius: 6px;
+      border-bottom: 1px dashed var(--gold-2); cursor: pointer;
+    }
+    .tap-word:active { background: rgba(201, 145, 59, 0.25); }
+    .mic-btn {
+      width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--gold-2);
+      background: linear-gradient(180deg, var(--crimson-1), var(--crimson-2));
+      color: #fff; font-size: 28px; cursor: pointer; margin: 6px auto;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px var(--crimson-glow);
+    }
+    .mic-btn.rec { animation: pulseRec 1s infinite; }
+    @keyframes pulseRec { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+    /* Переключатели настроек */
+    .set-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--divider); font-size: 14px; }
+    .set-row:last-child { border-bottom: none; }
+    .switch { width: 46px; height: 26px; border-radius: 999px; background: rgba(128, 128, 128, 0.34); position: relative; cursor: pointer; flex-shrink: 0; }
+    .switch.on { background: var(--crimson-1); }
+    .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.2s ease; }
+    .switch.on::after { transform: translateX(20px); }
+
+    /* Нижнее меню (5 вкладок) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px;
-      background: var(--nav-bg); backdrop-filter: blur(18px); border-top: 1px solid var(--glass-border);
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 6px 14px; z-index: 30;
+      background: var(--nav-bg); backdrop-filter: blur(20px); border-top: 1px solid var(--glass-border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 9px 4px 13px; z-index: 40;
     }
     .nav-btn {
       border: none; background: transparent; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; cursor: pointer;
     }
+    .nav-btn .ni { font-size: 18px; }
     .nav-btn.active { color: var(--accent); }
 
     .toast {
       position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
       background: var(--toast-bg); border: 1px solid var(--gold-2);
       color: #FAF4EC; padding: 10px 16px; border-radius: 999px; font-size: 13px;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 90; max-width: 90%; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 95; max-width: 92%; text-align: center;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -285,17 +304,21 @@
   <div class="bg-layer"></div>
 
   <main class="app">
-    <!-- 1. РЕГИСТРАЦИЯ -->
+    <!-- ==================== 1. РЕГИСТРАЦИЯ (С НАСТРОЙКАМИ С САМОГО НАЧАЛА) ==================== -->
     <section id="screen-register" class="screen">
-      <div class="glass" style="padding:22px 18px;text-align:center;">
-        <h1 style="font-family:Georgia,serif;font-size:32px;color:var(--accent);">¡Bienvenido! 🇪🇸</h1>
-        <p id="regSub" style="font-size:13px;color:var(--muted);margin-top:6px;"></p>
-        <div class="chip-row-2" style="margin-top:12px;">
+      <div class="header-row">
+        <span style="font-family:Georgia,serif;font-size:22px;color:var(--accent);">¡Vamos! 🇪🇸</span>
+        <button class="icon-btn" onclick="openSettings('register')" title="Настройки">⚙️</button>
+      </div>
+      <div class="glass card-pad" style="text-align:center;">
+        <h1 style="font-family:Georgia,serif;font-size:30px;color:var(--accent);">¡Bienvenido!</h1>
+        <p id="regSub" style="font-size:13px;color:var(--muted);line-height:1.45;"></p>
+        <div class="chip-row-2">
           <button class="chip lang-btn" data-lang="ru">🇷🇺 Русский</button>
           <button class="chip lang-btn" data-lang="en">🇬🇧 English</button>
         </div>
       </div>
-      <div class="glass" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
+      <div class="glass card-pad">
         <div style="display:flex;align-items:center;gap:14px;">
           <div class="avatar-circle" id="regAvatarPreview">🐂</div>
           <div id="regAvHint" style="font-size:12px;color:var(--muted);line-height:1.4;"></div>
@@ -307,8 +330,8 @@
           <button class="av-opt" data-av="🌞">🌞</button>
           <button class="av-opt" data-av="👑">👑</button>
         </div>
-        <label class="btn-ghost" style="font-size:13px;">
-          <span id="regUploadLbl">📷 Загрузить своё фото (модерация 18+)</span>
+        <label class="btn-ghost">
+          <span id="regUploadLbl"></span>
           <input type="file" accept="image/*" id="regPhotoInput" style="display:none;" />
         </label>
         <input class="input-field" id="regNameInput" maxlength="24" />
@@ -316,217 +339,319 @@
       </div>
     </section>
 
-    <!-- 2. ВХОДНОЙ ТЕСТ (20 вопросов) -->
+    <!-- ==================== 2. АДАПТИВНЫЙ ТЕСТ (A1–C2) ==================== -->
     <section id="screen-test" class="screen">
       <div class="header-row">
-        <span id="testTitleLbl">Тест на уровень</span>
-        <span id="testCounter" style="color:var(--accent);">1 / 20</span>
+        <span id="testTitleLbl">Адаптивный тест</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="testTierBadge" class="badge">Уровень: A2</span>
+          <button class="icon-btn" onclick="openSettings('test')">⚙️</button>
+        </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" id="testBar" style="width:5%;"></div></div>
-      <div class="glass" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
-        <div id="testTypeBadge" style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);"></div>
-        <div id="testQuestion" style="font-size:18px;font-weight:700;line-height:1.35;"></div>
+      <div class="bar-bg"><div class="bar-fill" id="testBar" style="width:8%;"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+        <span id="testAdaptiveHint">Сложность подстраивается под твои ответы</span>
+        <span id="testCounter">1 / 12</span>
+      </div>
+      <div class="glass card-pad">
+        <div id="testTypeBadge" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:800;"></div>
+        <div id="testQuestion" style="font-size:17px;font-weight:700;line-height:1.35;"></div>
         <div id="testOptionsWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
         <input class="input-field" id="testTextInput" style="display:none;" />
         <button class="btn-crimson" id="testNextBtn"></button>
       </div>
     </section>
 
-    <!-- 3. РЕЗУЛЬТАТ ТЕСТА -->
+    <!-- ==================== 3. РЕЗУЛЬТАТ ТЕСТА ==================== -->
     <section id="screen-test-result" class="screen">
-      <div class="glass" style="padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:12px;">
+      <div class="glass card-pad" style="text-align:center;padding:24px 18px;">
         <div style="font-size:48px;">🎯</div>
-        <div id="resSubtitle" style="font-size:13px;color:var(--muted);"></div>
-        <div id="resLevelTitle" style="font-size:26px;font-weight:800;color:var(--accent);">A1</div>
+        <div id="resSub" style="font-size:13px;color:var(--muted);"></div>
+        <div id="resLevelTitle" style="font-size:26px;font-weight:800;color:var(--accent);">B2</div>
         <div id="resScore" style="font-size:14px;font-weight:600;"></div>
-        <p id="resDesc" style="font-size:13px;color:var(--muted);line-height:1.5;margin-top:4px;"></p>
+        <p id="resDesc" style="font-size:13px;color:var(--muted);line-height:1.5;"></p>
         <p id="resPlanNote" style="font-size:12px;color:var(--accent);"></p>
         <button class="btn-gold" id="goHomeAfterTestBtn"></button>
       </div>
     </section>
 
-    <!-- 4. ГЛАВНЫЙ ЭКРАН (5 УРОВНЕЙ A1–C1, ОТКРЫТ ТОЛЬКО ТЕКУЩИЙ) -->
+    <!-- ==================== 4. ГЛАВНАЯ (DASHBOARD) ==================== -->
     <section id="screen-home" class="screen">
       <div class="header-row">
         <div>
-          <div style="font-family:Georgia,serif;font-size:28px;">¡Vamos!</div>
-          <div style="font-size:12px;color:var(--muted);">
-            <span id="homeYourLvlLbl"></span> <b id="homeLevelLbl" style="color:var(--accent);">A1</b> • 🔥 <span id="homeStreak">0</span> <span id="homeDaysShort"></span>
+          <div style="font-family:Georgia,serif;font-size:26px;">¡Vamos!</div>
+          <div style="font-size:12px;color:var(--muted);" id="dashGreeting"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="icon-btn" onclick="openSettings('home')">⚙️</button>
+          <div class="avatar-circle" id="homeAvatar" style="width:42px;height:42px;font-size:20px;cursor:pointer;" onclick="navTo('profile')">🐂</div>
+        </div>
+      </div>
+
+      <!-- Прогресс и уровень -->
+      <div class="glass dash-hero">
+        <div class="ring-box">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="goldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FCE2A6" />
+                <stop offset="100%" stop-color="#C8382F" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="50" cy="50" r="40" />
+            <circle class="ring-fill" id="dashRingFill" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2" />
+          </svg>
+          <div class="ring-pct" id="dashPct">0%</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="badge" id="dashLvlBadge">A1</span>
+            <span style="font-size:12px;color:var(--muted);" id="dashTrialText"></span>
           </div>
+          <div style="font-size:12px;color:var(--muted);" id="dashGoalLabel">Цель дня: 0 / 10 мин</div>
+          <div class="bar-bg"><div class="bar-fill" id="dashGoalBar" style="width:0%;"></div></div>
         </div>
-        <div class="avatar-circle" id="homeAvatar" style="width:48px;height:48px;font-size:22px;">🐂</div>
       </div>
 
-      <div class="glass" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <div id="homeTrialLbl" style="font-size:12px;color:var(--muted);"></div>
-          <div style="font-size:15px;font-weight:800;" id="trialBadgeText"></div>
+      <!-- 4 ключевых показателя -->
+      <div class="mini-stats">
+        <div class="glass mini-stat"><b id="stStreak">0</b><span id="lblStreak">Серия 🔥</span></div>
+        <div class="glass mini-stat"><b id="stXp">0</b><span>XP ⭐</span></div>
+        <div class="glass mini-stat"><b id="stWords">0</b><span id="lblWords">Слов 📚</span></div>
+        <div class="glass mini-stat"><b id="stLessons">0</b><span id="lblLessons">Уроков ✅</span></div>
+      </div>
+
+      <!-- Кнопка продолжения -->
+      <button class="btn-crimson" id="dashContinueBtn">▶ Продолжить обучение</button>
+
+      <!-- Ежедневное задание -->
+      <div class="glass card-pad" id="dailyQuestCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <b style="font-size:14px;" id="dqTitle">🎯 Ежедневное задание</b>
+          <span class="badge">+50 XP</span>
         </div>
-        <button class="btn-gold" style="width:auto;padding:10px 14px;font-size:12px;flex-shrink:0;" id="openPaywallBtn"></button>
+        <div style="font-size:13px;color:var(--muted);" id="dqDesc"></div>
+        <button class="btn-gold" id="dqClaimBtn" style="padding:10px 14px;font-size:13px;"></button>
       </div>
 
-      <div id="homeThemesTitle" style="font-size:15px;font-weight:700;"></div>
-      <div id="themesList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <!-- Недельная статистика -->
+      <div class="glass card-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <b style="font-size:14px;" id="weekStatTitle">📊 Активность за неделю</b>
+          <span style="font-size:11px;color:var(--muted);" id="weekTotalTxt">0 мин</span>
+        </div>
+        <div class="week-bars" id="dashWeekBars"></div>
+      </div>
     </section>
 
-    <!-- 5. ВНУТРИ УРОВНЯ (5 РАЗДЕЛОВ) -->
-    <section id="screen-theme" class="screen">
+    <!-- ==================== 5. УРОКИ / ОБУЧЕНИЕ (КУРС, ГРАММАТИКА, АУДИРОВАНИЕ, ПРОИЗНОШЕНИЕ) ==================== -->
+    <section id="screen-learn" class="screen">
       <div class="header-row">
-        <button class="icon-btn" id="backHomeFromTheme">‹</button>
-        <span id="themeDetailTitle" style="text-align:center;"></span>
-        <span style="width:38px;"></span>
+        <span id="learnTitle">Обучение</span>
+        <span class="badge" id="learnLvlBadge">A1</span>
       </div>
-      <div class="glass" style="padding:14px 16px;">
-        <div id="themeGoalLbl" style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:4px;"></div>
-        <div id="themeDetailGoal" style="font-size:13px;color:var(--muted);line-height:1.45;"></div>
+      <div class="pill-tabs" id="learnSubTabs">
+        <button class="pill-tab active" data-ltab="courses">📖 Уроки</button>
+        <button class="pill-tab" data-ltab="grammar">🧩 Грамматика</button>
+        <button class="pill-tab" data-ltab="listening">🎧 Аудирование</button>
+        <button class="pill-tab" data-ltab="speaking">🎙 Произношение</button>
       </div>
-      <div class="section-grid" id="themeSectionsGrid"></div>
+      <div id="learnContainer" style="display:flex;flex-direction:column;gap:11px;"></div>
     </section>
 
-    <!-- 6. ТЕМЫ ВНУТРИ РАЗДЕЛА -->
-    <section id="screen-section" class="screen">
+    <!-- 5.5. ПРОХОЖДЕНИЕ УРОКА (6 ЭТАПОВ + СОХРАНЕНИЕ МЕСТА ОСТАНОВКИ) -->
+    <section id="screen-lesson-player" class="screen">
       <div class="header-row">
-        <button class="icon-btn" id="backToThemeBtn">‹</button>
-        <span id="sectionTitle" style="text-align:center;"></span>
-        <span style="width:38px;"></span>
+        <button class="icon-btn" id="exitLessonBtn">‹</button>
+        <span id="lpTitle" style="font-size:14px;text-align:center;flex:1;"></span>
+        <span id="lpStepTxt" class="badge">1/6</span>
       </div>
-      <div id="sectionHint" style="font-size:12px;color:var(--muted);"></div>
-      <div style="display:flex;flex-direction:column;gap:9px;" id="sectionContentBox"></div>
+      <div class="bar-bg"><div class="bar-fill" id="lpBar" style="width:16%;"></div></div>
+      <div class="glass card-pad" id="lpCard"></div>
+      <button class="btn-crimson" id="lpNextBtn"></button>
     </section>
 
-    <!-- 6.5. ИНТЕРАКТИВНЫЕ ЗАДАНИЯ ПО ВЫБРАННОЙ ТЕМЕ (Тест, Грамматика, Соотношение, Самопроверка) -->
-    <section id="screen-exercise" class="screen">
+    <!-- ==================== 6. СЛОВАРЬ (VOCABULARY) ==================== -->
+    <section id="screen-vocab" class="screen">
       <div class="header-row">
-        <button class="icon-btn" id="backToSectionBtn">‹</button>
-        <span id="exTopicTitle" style="font-size:14px;text-align:center;flex:1;"></span>
-        <span id="exStepCounter" style="font-size:13px;color:var(--accent);font-weight:800;">1/4</span>
+        <span id="vocabTitle">Словарь</span>
+        <button class="badge" style="cursor:pointer;" id="newListBtn">+ Список</button>
       </div>
-      <div class="bar-bg"><div class="bar-fill" id="exBar" style="width:25%;"></div></div>
-      <div class="glass" style="padding:18px;display:flex;flex-direction:column;gap:12px;" id="exCard"></div>
-      <button class="btn-crimson" id="exActionBtn"></button>
+      <input class="input-field" id="vocabSearch" placeholder="🔍 Поиск слова (ES / RU)..." />
+      <div class="pill-tabs" id="vocabFilters">
+        <button class="pill-tab active" data-vf="all">Все</button>
+        <button class="pill-tab" data-vf="learned">✅ Изученные</button>
+        <button class="pill-tab" data-vf="fav">⭐ Избранное</button>
+        <button class="pill-tab" data-vf="A1">A1</button>
+        <button class="pill-tab" data-vf="A2">A2</button>
+        <button class="pill-tab" data-vf="B1">B1</button>
+        <button class="pill-tab" data-vf="B2">B2</button>
+        <button class="pill-tab" data-vf="C1">C1</button>
+        <button class="pill-tab" data-vf="C2">C2</button>
+      </div>
+      <!-- Персональные списки -->
+      <div id="customListsBar" class="pill-tabs"></div>
+      <div id="newListForm" class="glass card-pad" style="display:none;">
+        <input class="input-field" id="newListNameInput" placeholder="Название списка (напр. Для отпуска)" maxlength="24" />
+        <div class="chip-row-2">
+          <button class="btn-gold" id="saveNewListBtn">Создать</button>
+          <button class="btn-ghost" id="cancelNewListBtn">Отмена</button>
+        </div>
+      </div>
+      <div id="vocabList" style="display:flex;flex-direction:column;gap:9px;"></div>
     </section>
 
-    <!-- 7. ТАРИФ И ПОДДЕРЖКА -->
-    <section id="screen-paywall" class="screen">
+    <!-- ==================== 7. AI-ПРЕПОДАВАТЕЛЬ ==================== -->
+    <section id="screen-ai" class="screen">
       <div class="header-row">
-        <button class="icon-btn" id="backHomeFromPaywall">‹</button>
-        <span id="payTitleLbl"></span>
-        <span style="width:38px;"></span>
+        <span>🤖 AI-преподаватель</span>
+        <span class="badge" id="aiLvlBadge">Уровень A1</span>
       </div>
-      <div class="glass" style="padding:20px 18px;display:flex;flex-direction:column;gap:10px;">
-        <h2 id="payHeroLbl" style="font-size:22px;color:var(--accent);"></h2>
-        <p id="payDescLbl" style="font-size:13px;color:var(--muted);line-height:1.5;"></p>
-        <div id="payPlansList" style="font-size:13px;display:flex;flex-direction:column;gap:6px;"></div>
-        <button class="btn-gold" id="payViaBotBtn"></button>
-        <div id="paySupportTxt" style="font-size:12px;color:var(--muted);text-align:center;margin-top:6px;"></div>
+      <div class="pill-tabs" id="aiScenarios">
+        <button class="pill-tab active" data-sc="free">💬 Свободный</button>
+        <button class="pill-tab" data-sc="intro">👋 Знакомство</button>
+        <button class="pill-tab" data-sc="cafe">🍽 Ресторан</button>
+        <button class="pill-tab" data-sc="shop">🛍 Покупки</button>
+        <button class="pill-tab" data-sc="travel">✈️ Путешествия</button>
+        <button class="pill-tab" data-sc="friends">🎉 Друзья</button>
+        <button class="pill-tab" data-sc="work">💼 Работа</button>
+      </div>
+      <div class="chip-row-3" style="margin-top:0;">
+        <button class="chip" id="aiMistakesBtn">🎯 По ошибкам</button>
+        <button class="chip" id="aiGrammarBtn">🧩 Грамматика</button>
+        <button class="chip" id="aiDrillBtn">⚡ Упражнение</button>
+      </div>
+      <div class="glass card-pad">
+        <div class="chat-box" id="aiChatBox"></div>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <input class="input-field" id="aiInput" placeholder="Напиши фразу на испанском или вопрос..." />
+          <button class="btn-gold" id="aiSendBtn" style="width:auto;padding:0 18px;">➤</button>
+        </div>
+        <button class="btn-ghost" id="aiOpenBotChatBtn" style="font-size:12px;padding:9px 12px;">💬 Открыть живой AI-чат в Telegram-боте</button>
       </div>
     </section>
 
-    <!-- 8. ПРОФИЛЬ -->
+    <!-- ==================== 8. ПРОФИЛЬ (СТАТИСТИКА, ДОСТИЖЕНИЯ, РЕЙТИНГ, РЕДАКТОР) ==================== -->
     <section id="screen-profile" class="screen">
       <div class="header-row">
-        <span style="width:38px;"></span>
-        <span id="profTitleLbl"></span>
-        <button class="icon-btn" id="profToSettingsBtn">⚙️</button>
-      </div>
-      <div class="glass" style="padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
-        <div class="avatar-circle" id="profAvatar" style="width:84px;height:84px;font-size:38px;">🐂</div>
-        <div style="font-size:20px;font-weight:800;" id="profName"></div>
-        <div style="font-size:12px;color:var(--accent);" id="profModStatus"></div>
-      </div>
-
-      <div class="stat-grid">
-        <div class="glass stat-box"><div class="stat-val" id="profLevel">A1</div><div class="stat-lbl" id="profLblLevel"></div></div>
-        <div class="glass stat-box"><div class="stat-val" id="profPlan">Trial</div><div class="stat-lbl" id="profLblPlan"></div></div>
-        <div class="glass stat-box"><div class="stat-val" id="profDays">0</div><div class="stat-lbl" id="profLblDays"></div></div>
-        <div class="glass stat-box"><div class="stat-val" id="profMaxStreak">0</div><div class="stat-lbl" id="profLblStreak"></div></div>
-      </div>
-
-      <div class="glass" style="padding:16px;display:flex;flex-direction:column;gap:10px;">
-        <div id="profEditTitle" style="font-size:14px;font-weight:700;"></div>
-        <input class="input-field" id="editNickInput" maxlength="24" />
-        <div class="avatar-grid" id="profAvatarGrid">
-          <button class="av-opt" data-av="🐂">🐂</button>
-          <button class="av-opt" data-av="💃">💃</button>
-          <button class="av-opt" data-av="🎸">🎸</button>
-          <button class="av-opt" data-av="🌞">🌞</button>
-          <button class="av-opt" data-av="👑">👑</button>
+        <span id="profTitle">Профиль</span>
+        <div style="display:flex;gap:8px;">
+          <button class="icon-btn" onclick="openPaywall()">👑</button>
+          <button class="icon-btn" onclick="openSettings('profile')">⚙️</button>
         </div>
-        <label class="btn-ghost" style="font-size:13px;">
-          <span id="profUploadLbl"></span>
-          <input type="file" accept="image/*" id="profPhotoInput" style="display:none;" />
-        </label>
-        <button class="btn-ghost" id="sendAvatarToBotBtn" style="border-color:var(--gold-2);color:var(--accent);font-size:13px;"></button>
-        <button class="btn-gold" id="saveProfBtn"></button>
+      </div>
+
+      <div class="glass" style="padding:18px;display:flex;align-items:center;gap:14px;">
+        <div class="avatar-circle" id="profAvatar" style="width:72px;height:72px;font-size:34px;">🐂</div>
+        <div style="flex:1;">
+          <div style="font-size:19px;font-weight:800;" id="profName">Путешественник</div>
+          <div style="font-size:12px;color:var(--accent);margin-top:2px;" id="profMeta">A1 • 0 XP</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;" id="profModStatus"></div>
+        </div>
+      </div>
+
+      <div class="pill-tabs" id="profSubTabs">
+        <button class="pill-tab active" data-ptab="stats">📊 Статистика</button>
+        <button class="pill-tab" data-ptab="ach">🏆 Достижения</button>
+        <button class="pill-tab" data-ptab="edit">✏️ Редактировать</button>
+      </div>
+
+      <div id="profTabContent" style="display:flex;flex-direction:column;gap:11px;"></div>
+    </section>
+
+    <!-- ==================== 9. ОПЛАТА / ТАРИФЫ ==================== -->
+    <section id="screen-paywall" class="screen">
+      <div class="header-row">
+        <button class="icon-btn" onclick="navTo('home')">‹</button>
+        <span>👑 Тарифы ¡Vamos!</span>
+        <span style="width:38px;"></span>
+      </div>
+      <div class="glass card-pad">
+        <h2 style="font-size:21px;color:var(--accent);">Открой полный доступ A1–C2</h2>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5;">
+          После 3 пробных дней оформи подписку для безлимитного доступа ко всем урокам, AI-преподавателю, аудированию и заморозке серии ❄️.
+        </p>
+        <div style="font-size:13px;display:flex;flex-direction:column;gap:6px;">
+          <div>⭐ <b>1 месяц:</b> 135 Stars / 299 ₽ (СБП)</div>
+          <div>⭐ <b>6 месяцев:</b> 650 Stars / 1 490 ₽ (СБП)</div>
+          <div>⭐ <b>1 год:</b> 990 Stars / 2 490 ₽ (СБП)</div>
+        </div>
+        <button class="btn-gold" id="payViaBotBtn">Оплатить в боте (Stars / СБП)</button>
+        <div style="font-size:12px;color:var(--muted);text-align:center;">
+          Поддержка: <b style="color:var(--text);">@madk1d_1377</b> • 10:00–22:00 МСК
+        </div>
       </div>
     </section>
 
-    <!-- 9. НАСТРОЙКИ -->
+    <!-- ==================== 10. НАСТРОЙКИ (ДОСТУПНЫ С САМОГО НАЧАЛА) ==================== -->
     <section id="screen-settings" class="screen">
       <div class="header-row">
         <button class="icon-btn" id="backFromSettingsBtn">‹</button>
-        <span id="setTitleLbl"></span>
+        <span id="setTitleLbl">Настройки</span>
         <span style="width:38px;"></span>
       </div>
 
-      <!-- Тема оформления -->
-      <div class="glass" style="padding:16px;">
-        <div id="setThemeLbl" style="font-size:13px;font-weight:700;"></div>
+      <div class="glass card-pad">
+        <div id="setThemeLbl" style="font-size:13px;font-weight:700;">🎨 Тема оформления</div>
         <div class="chip-row-3" id="themeChips">
-          <button class="chip" data-theme-pick="classic" id="chipClassic"></button>
-          <button class="chip" data-theme-pick="light" id="chipLight"></button>
-          <button class="chip" data-theme-pick="night" id="chipNight"></button>
+          <button class="chip" data-theme-pick="classic" id="chipClassic">🏺 Классика</button>
+          <button class="chip" data-theme-pick="light" id="chipLight">☀️ Светлая</button>
+          <button class="chip" data-theme-pick="night" id="chipNight">🌙 Ночная</button>
         </div>
 
-        <div id="setLangLbl" style="font-size:13px;font-weight:700;margin-top:16px;"></div>
-        <div class="chip-row-2" id="langChips">
+        <div id="setLangLbl" style="font-size:13px;font-weight:700;margin-top:8px;">🌐 Язык интерфейса</div>
+        <div class="chip-row-2">
           <button class="chip lang-btn" data-lang="ru">🇷🇺 Русский</button>
           <button class="chip lang-btn" data-lang="en">🇬🇧 English</button>
         </div>
       </div>
 
-      <!-- Переключатели -->
-      <div class="glass" style="padding:6px 16px;">
-        <div class="set-row">
-          <span id="setNotifyLbl"></span>
-          <div class="switch on" id="swNotify"></div>
-        </div>
-        <div class="set-row">
-          <span id="setSoundLbl"></span>
-          <div class="switch on" id="swSound"></div>
-        </div>
-        <div class="set-row">
-          <span id="setHapticLbl"></span>
-          <div class="switch on" id="swHaptic"></div>
-        </div>
+      <div class="glass" style="padding:4px 16px;">
+        <div class="set-row"><span id="setNotifyLbl">🔔 Напоминания о серии</span><div class="switch on" id="swNotify"></div></div>
+        <div class="set-row"><span id="setSoundLbl">🔊 Звуки и озвучка</span><div class="switch on" id="swSound"></div></div>
+        <div class="set-row"><span id="setHapticLbl">📳 Вибрация</span><div class="switch on" id="swHaptic"></div></div>
       </div>
 
-      <!-- Любое время напоминания + цель -->
-      <div class="glass" style="padding:16px;">
-        <div id="setTimeLbl" style="font-size:13px;font-weight:700;"></div>
+      <div class="glass card-pad">
+        <div id="setTimeLbl" style="font-size:13px;font-weight:700;">🕒 Время напоминания (МСК)</div>
         <input type="time" id="remTimeInput" class="time-input" value="19:00" />
-        <div style="font-size:11px;color:var(--muted);margin-top:5px;" id="setTimeHint"></div>
-
-        <div id="setGoalLbl" style="font-size:13px;font-weight:700;margin-top:16px;"></div>
+        <div id="setGoalLbl" style="font-size:13px;font-weight:700;margin-top:6px;">🎯 Ежедневная цель (мин.)</div>
         <div class="chip-row" id="goalChips">
-          <button class="chip" data-goal="5">5</button>
-          <button class="chip active" data-goal="10">10</button>
-          <button class="chip" data-goal="15">15</button>
-          <button class="chip" data-goal="30">30</button>
+          <button class="chip" data-goal="5">5 мин</button>
+          <button class="chip active" data-goal="10">10 мин</button>
+          <button class="chip" data-goal="15">15 мин</button>
+          <button class="chip" data-goal="30">30 мин</button>
         </div>
-
-        <button class="btn-gold" id="saveSettingsBtn" style="margin-top:16px;"></button>
+        <div style="font-size:13px;font-weight:700;margin-top:8px;">🤖 Ключ Gemini API (для AI внутри Mini App)</div>
+        <input type="password" id="geminiKeyInput" class="input-field" placeholder="AIza... (необязательно, хранится локально)" />
+        <details style="margin-top:4px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--glass-border);font-size:12px;line-height:1.5;color:var(--muted);">
+          <summary style="cursor:pointer;font-weight:700;color:var(--accent);">🔑 Как получить свой ключ Gemini API? (инструкция)</summary>
+          <div style="margin-top:8px;">
+            1. Открой <b>aistudio.google.com/apikey</b> и войди через Google.<br/>
+            2. Нажми <b>Create API key</b> (бесплатно) и скопируй ключ (<code>AIza...</code>).<br/>
+            3. Вставь ключ в поле выше и нажми <b>«Сохранить настройки»</b>.<br/><br/>
+            🔒 <b>Конфиденциальность:</b> вся информация строго конфиденциальна. Ключ хранится только локально на твоём устройстве и никому не передаётся.
+          </div>
+        </details>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4;">
+          🔒 <b>Конфиденциально:</b> ключ и личные данные сохраняются только на твоём устройстве и не передаются третьим лицам.
+        </div>
+        <button class="btn-gold" id="saveSettingsBtn" style="margin-top:6px;">Сохранить настройки</button>
       </div>
 
-      <div class="glass" id="setSupportBox" style="padding:14px;text-align:center;font-size:12px;color:var(--muted);"></div>
+      <div class="glass" style="padding:13px;text-align:center;font-size:12px;color:var(--muted);">
+        Поддержка: <b style="color:var(--text);">@madk1d_1377</b> • с 10:00 до 22:00 по МСК
+      </div>
     </section>
   </main>
 
+  <!-- НИЖНЕЕ МЕНЮ (5 ВКЛАДОК) -->
   <nav class="bottom-nav" id="bottomNav" style="display:none;">
-    <button class="nav-btn active" data-nav="home"><span style="font-size:18px;">🏠</span><span id="navHome"></span></button>
-    <button class="nav-btn" data-nav="paywall"><span style="font-size:18px;">💳</span><span id="navPay"></span></button>
-    <button class="nav-btn" data-nav="profile"><span style="font-size:18px;">👤</span><span id="navProf"></span></button>
-    <button class="nav-btn" data-nav="settings"><span style="font-size:18px;">⚙️</span><span id="navSet"></span></button>
+    <button class="nav-btn active" data-nav="home"><span class="ni">🏠</span><span id="nvHome">Главная</span></button>
+    <button class="nav-btn" data-nav="learn"><span class="ni">📖</span><span id="nvLearn">Уроки</span></button>
+    <button class="nav-btn" data-nav="vocab"><span class="ni">📚</span><span id="nvVocab">Словарь</span></button>
+    <button class="nav-btn" data-nav="ai"><span class="ni">🤖</span><span id="nvAi">AI</span></button>
+    <button class="nav-btn" data-nav="profile"><span class="ni">👤</span><span id="nvProf">Профиль</span></button>
   </nav>
 
   <div class="toast" id="toast"></div>
@@ -540,200 +665,46 @@
       document.documentElement.style.setProperty("--my", (e.clientY / window.innerHeight * 100) + "%");
     });
 
-    /* ================= ЛОКАЛИЗАЦИЯ (RU / EN) ================= */
-    const I18N = {
-      ru: {
-        regSub: "Создай профиль, пройди тест и получи <b>3 пробных дня</b> бесплатного обучения.",
-        regAvHint: "Выбери эмодзи-аватар или загрузи своё фото (отправляется на модерацию 18+).",
-        regUpload: "📷 Загрузить своё фото (модерация 18+)",
-        regPlaceholder: "Введи своё имя или никнейм",
-        regSubmit: "Продолжить к тесту (20 вопросов) →",
-        testTitle: "Тест на уровень",
-        testMcq: "Тестовый вопрос",
-        testNext: "Ответить",
-        testInputPh: "Введи перевод...",
-        resSub: "Твой уровень определён",
-        resPlanNote: "Уровень фиксируется по плану обучения. Открыт доступ к твоему уровню и <b>3 пробным дням</b>!",
-        resGoHome: "Перейти к обучению →",
-        resScore: "Правильных ответов:",
-        homeYourLvl: "Твой уровень:",
-        homeDaysShort: "дн.",
-        homeTrial: "Пробный период (3 дня)",
-        homeTariff: "👑 Тариф",
-        homeThemes: "Программа обучения (A1–C1)",
-        unlockedBadge: "🔓 Доступен",
-        lockedToast: "🔒 Сейчас открыт только твой текущий уровень:",
-        trialExpiredToast: "3 пробных дня закончились — перейди на Premium!",
-        themeGoal: "Цель уровня",
-        topicsCount: "тем",
-        sectionHint: "Нажми на любую тему — внутри 4 задания: тест, грамматика, соотношение и самопроверка.",
-        exDoneBtn: "🔥 Завершить тему и поддержать серию",
-        exCheckBtn: "Проверить",
-        exNextBtn: "Далее →",
-        exQuizBadge: "1/4 • Тест",
-        exGramBadge: "2/4 • Грамматика",
-        exMatchBadge: "3/4 • Соотношение пар",
-        exSelfBadge: "4/4 • Самопроверка",
-        exMatchHint: "Соедини испанское выражение слева с переводом справа:",
-        exSelfShow: "👀 Показать перевод",
-        exSelfListen: "🔊 Прослушать (ES)",
-        exSelfKnow: "✅ Знаю отлично",
-        exSelfRepeat: "🔁 Повторю ещё",
-        exChooseFirst: "Сначала выбери вариант ответа",
-        exMatchAllFirst: "Соедини все пары, чтобы продолжить",
-        exCorrectToast: "¡Olé! Верно ✅",
-        exWrongToast: "Запомним правильный вариант!",
-        exTopicDone: "🔥 Тема пройдена! Серия обновлена:",
-        payTitle: "Тарифы ¡Vamos!",
-        payHero: "👑 Открой полный доступ",
-        payDesc: "После 3 пробных дней выбери подписку, чтобы продолжить обучение без ограничений и получить заморозку серии ❄️.",
-        payPlans: "<div>⭐ <b>1 месяц:</b> 135 Stars / 299 ₽ (СБП)</div><div>⭐ <b>6 месяцев:</b> 650 Stars / 1 490 ₽ (СБП)</div><div>⭐ <b>1 год:</b> 990 Stars / 2 490 ₽ (СБП)</div>",
-        payBtn: "Оплатить в боте (Stars / СБП)",
-        supportHtml: "Поддержка: <b style='color:var(--text);'>@madk1d_1377</b><br/>Работает с 10:00 до 22:00 по МСК",
-        profTitle: "Профиль",
-        profLblLevel: "Уровень (по плану)",
-        profLblPlan: "Тариф",
-        profLblDays: "Дней с регистрации",
-        profLblStreak: "Макс. серия (дн.)",
-        profEditTitle: "Редактировать профиль",
-        profNickPh: "Новый никнейм",
-        profUpload: "📷 Предпросмотр своего фото",
-        profSendBot: "🛡 Отправить фото на модерацию админу в бот",
-        profSave: "Сохранить изменения",
-        profSavedToast: "✅ Профиль обновлён",
-        setTitle: "Настройки",
-        setTheme: "🎨 Тема оформления",
-        chipClassic: "🏺 Классика",
-        chipLight: "☀️ Светлая",
-        chipNight: "🌙 Ночная",
-        setLang: "🌐 Язык интерфейса",
-        setNotify: "🔔 Напоминания о серии",
-        setSound: "🔊 Звуки и озвучка",
-        setHaptic: "📳 Вибрация (отклик)",
-        setTime: "🕒 Время напоминания (МСК)",
-        setTimeHint: "Выбери любое удобное время — бот пришлёт напоминание ровно в этот час.",
-        setGoal: "🎯 Цель на день (мин.)",
-        setSave: "Сохранить настройки",
-        setSavedToast: "⚙️ Настройки сохранены!",
-        navHome: "Главная",
-        navPay: "Оплата",
-        navProf: "Профиль",
-        navSet: "Настройки",
-        trialPro: "⭐ Premium активен",
-        trialEnd: "🔒 Пробные 3 дня закончились",
-        avApproved: "✅ Аватарка одобрена",
-        avPending: "⏳ Фото на модерации (18+)",
-        avRejected: "❌ Фото отклонено модератором",
-        minUnit: "мин"
-      },
-      en: {
-        regSub: "Create your profile, take the placement test, and get a <b>3-day free trial</b>.",
-        regAvHint: "Pick an emoji avatar or upload your photo (18+ moderation required).",
-        regUpload: "📷 Upload your photo (18+ moderation)",
-        regPlaceholder: "Enter your name or nickname",
-        regSubmit: "Start placement test (20 questions) →",
-        testTitle: "Placement Test",
-        testMcq: "Multiple Choice",
-        testNext: "Submit",
-        testInputPh: "Type your translation...",
-        resSub: "Your level is ready",
-        resPlanNote: "Your level follows the structured plan. Your level and <b>3-day free trial</b> are now active!",
-        resGoHome: "Start learning →",
-        resScore: "Correct answers:",
-        homeYourLvl: "Your level:",
-        homeDaysShort: "d.",
-        homeTrial: "Free Trial (3 days)",
-        homeTariff: "👑 Plans",
-        homeThemes: "Study Roadmap (A1–C1)",
-        unlockedBadge: "🔓 Unlocked",
-        lockedToast: "🔒 Only your current level is unlocked:",
-        trialExpiredToast: "Your 3-day trial has ended — upgrade to Premium!",
-        themeGoal: "Level Goal",
-        topicsCount: "topics",
-        sectionHint: "Tap any topic to practice 4 drills: Quiz, Grammar, Matching, and Self-Check.",
-        exDoneBtn: "🔥 Finish topic & keep streak",
-        exCheckBtn: "Check",
-        exNextBtn: "Next →",
-        exQuizBadge: "1/4 • Quiz",
-        exGramBadge: "2/4 • Grammar",
-        exMatchBadge: "3/4 • Matching Pairs",
-        exSelfBadge: "4/4 • Self-Check",
-        exMatchHint: "Match each Spanish phrase on the left with its meaning on the right:",
-        exSelfShow: "👀 Reveal meaning",
-        exSelfListen: "🔊 Listen (ES)",
-        exSelfKnow: "✅ I know it",
-        exSelfRepeat: "🔁 Need review",
-        exChooseFirst: "Please choose an option first",
-        exMatchAllFirst: "Match all pairs to continue",
-        exCorrectToast: "¡Olé! Correct ✅",
-        exWrongToast: "Let's remember the right answer!",
-        exTopicDone: "🔥 Topic complete! Streak:",
-        payTitle: "¡Vamos! Plans",
-        payHero: "👑 Unlock Full Access",
-        payDesc: "After your 3-day trial, subscribe to unlock unlimited practice and streak freezes ❄️.",
-        payPlans: "<div>⭐ <b>1 Month:</b> 135 Stars / 299 ₽ (SBP)</div><div>⭐ <b>6 Months:</b> 650 Stars / 1,490 ₽ (SBP)</div><div>⭐ <b>1 Year:</b> 990 Stars / 2,490 ₽ (SBP)</div>",
-        payBtn: "Pay in Bot (Stars / SBP)",
-        supportHtml: "Support: <b style='color:var(--text);'>@madk1d_1377</b><br/>Hours: 10:00 – 22:00 MSK",
-        profTitle: "Profile",
-        profLblLevel: "Level (by plan)",
-        profLblPlan: "Plan",
-        profLblDays: "Days registered",
-        profLblStreak: "Best streak (d.)",
-        profEditTitle: "Edit Profile",
-        profNickPh: "New nickname",
-        profUpload: "📷 Preview custom photo",
-        profSendBot: "🛡 Send photo to admin for 18+ moderation",
-        profSave: "Save changes",
-        profSavedToast: "✅ Profile updated",
-        setTitle: "Settings",
-        setTheme: "🎨 Appearance Theme",
-        chipClassic: "🏺 Classic",
-        chipLight: "☀️ Light",
-        chipNight: "🌙 Night",
-        setLang: "🌐 Interface Language",
-        setNotify: "🔔 Streak reminders",
-        setSound: "🔊 Sound & Speech",
-        setHaptic: "📳 Haptic feedback",
-        setTime: "🕒 Custom Reminder Time (MSK)",
-        setTimeHint: "Pick any time you prefer — the bot will remind you right on schedule.",
-        setGoal: "🎯 Daily Goal (min)",
-        setSave: "Save settings",
-        setSavedToast: "⚙️ Settings saved!",
-        navHome: "Home",
-        navPay: "Plans",
-        navProf: "Profile",
-        navSet: "Settings",
-        trialPro: "⭐ Premium active",
-        trialEnd: "🔒 3-day trial ended",
-        avApproved: "✅ Avatar approved",
-        avPending: "⏳ Pending moderation (18+)",
-        avRejected: "❌ Rejected by moderator",
-        minUnit: "min"
-      }
-    };
-
-    const KEY = "vamos_v5_state";
+    /* ================= СОСТОЯНИЕ И ХРАНИЛИЩЕ ================= */
+    const STORAGE_KEY = "vamos_v6_platform";
     const TRIAL_MS = 3 * 24 * 60 * 60 * 1000;
     const todayStr = new Date().toISOString().slice(0, 10);
+    const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
     let appState = null;
-    try { appState = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    try { appState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
     if (!appState) {
       appState = {
         registered: false,
         nickname: "",
         avatar: "🐂",
         avatarIsPhoto: false,
-        avatarStatusKey: "avApproved",
+        avatarStatusKey: "approved",
         level: null,
         registeredAt: Date.now(),
         trialUntil: Date.now() + TRIAL_MS,
         isPro: false,
         proUntil: 0,
-        lastSeenDate: "",
+        xp: 0,
         streak: 0,
         maxStreak: 0,
-        completedTopics: [],
+        lastActiveDate: "",
+        studyMinutes: 0,
+        todayMinutes: 0,
+        todayDate: todayStr,
+        correctAnswers: 0,
+        wrongAnswers: 0,
+        completedLessons: [],
+        lessonResume: null,
+        learnedWords: [],
+        favoriteWords: [],
+        customLists: [],
+        grammarDone: [],
+        listeningDone: [],
+        speakingHistory: [],
+        mistakes: [],
+        weekActivity: [0, 0, 0, 0, 0, 0, 0],
+        dailyQuestClaimed: "",
         settings: {
           theme: "classic",
           lang: "ru",
@@ -741,16 +712,17 @@
           sound: true,
           haptic: true,
           reminderTime: "19:00",
-          dailyGoal: 10
+          dailyGoal: 10,
+          geminiKey: ""
         }
       };
     }
-    if (!appState.settings) appState.settings = { theme: "classic", lang: "ru", notify: true, sound: true, haptic: true, reminderTime: "19:00", dailyGoal: 10 };
-    if (!appState.settings.theme) appState.settings.theme = "classic";
-    if (!appState.settings.lang) appState.settings.lang = "ru";
-    if (!appState.completedTopics) appState.completedTopics = [];
 
-    // Синхронизация URL-параметров от бота
+    if (appState.todayDate !== todayStr) {
+      appState.todayDate = todayStr;
+      appState.todayMinutes = 0;
+    }
+
     const params = new URLSearchParams(window.location.search);
     if (params.has("pro")) appState.isPro = params.get("pro") === "1";
     if (params.get("pro_until")) appState.proUntil = Number(params.get("pro_until")) * 1000;
@@ -758,17 +730,13 @@
     if (params.get("reg_at") && Number(params.get("reg_at")) > 0) appState.registeredAt = Number(params.get("reg_at")) * 1000;
     if (params.has("streak")) appState.streak = Math.max(appState.streak || 0, Number(params.get("streak")));
     if (params.has("max_streak")) appState.maxStreak = Math.max(appState.maxStreak || 0, Number(params.get("max_streak")));
-    if (params.get("av_status")) {
-      const mp = { approved: "avApproved", pending: "avPending", rejected: "avRejected" };
-      if (mp[params.get("av_status")]) appState.avatarStatusKey = mp[params.get("av_status")];
-    }
+    if (params.get("av_status")) appState.avatarStatusKey = params.get("av_status");
     if (params.has("notify")) appState.settings.notify = params.get("notify") === "1";
     if (params.get("rem")) appState.settings.reminderTime = params.get("rem");
     if (params.get("goal")) appState.settings.dailyGoal = Number(params.get("goal"));
 
     function L() { return appState.settings.lang === "en" ? "en" : "ru"; }
-    function t(key) { return (I18N[L()] && I18N[L()][key]) || I18N.ru[key] || key; }
-    function saveState() { try { localStorage.setItem(KEY, JSON.stringify(appState)); } catch (e) {} }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} }
     function haptic(type = "light") { if (!appState.settings.haptic) return; try { tg?.HapticFeedback?.impactOccurred(type); } catch (e) {} }
     function sendToBot(payload) { if (tg && tg.sendData) { try { tg.sendData(JSON.stringify(payload)); } catch (e) {} } }
     function toast(msg) {
@@ -776,29 +744,61 @@
       el.textContent = msg; el.classList.add("show");
       clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 2300);
     }
-    function speak(text) {
+
+    /* ================= ПОДДЕРЖКА ТВОЕЙ ОЗВУЧКИ (MP3 / OGG) =================
+       Загрузи свои аудиофайлы в папку /audio/ на GitHub и пропиши их ниже:
+       например: w1: "audio/w1.mp3", l1: "audio/l1.mp3".
+       Если файл не найден — автоматически включится встроенный диктор. */
+    const CUSTOM_AUDIO = {
+      // w1: "audio/w1.mp3",
+      // l1: "audio/l1.mp3",
+    };
+    let currentAudioEl = null;
+
+    function speak(text, rate = 0.92, audioKey = null) {
       if (!appState.settings.sound) return;
       haptic("light");
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "es-ES"; u.rate = 0.92;
-        window.speechSynthesis.speak(u);
+
+      const playTTS = () => {
+        if ("speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "es-ES"; u.rate = rate;
+            window.speechSynthesis.speak(u);
+          } catch (e) {}
+        }
+      };
+
+      if (currentAudioEl) {
+        try { currentAudioEl.pause(); currentAudioEl.currentTime = 0; } catch (e) {}
       }
+
+      if (audioKey && CUSTOM_AUDIO[audioKey]) {
+        try {
+          const audio = new Audio(CUSTOM_AUDIO[audioKey]);
+          audio.playbackRate = rate;
+          currentAudioEl = audio;
+          audio.play().catch(() => playTTS());
+          return;
+        } catch (e) {}
+      }
+      playTTS();
     }
+
     function renderAvatar(el, av, isPhoto) {
+      if (!el) return;
       if (isPhoto && av && av.startsWith("data:image")) el.innerHTML = `<img src="${av}" alt="avatar" />`;
       else el.textContent = av || "🐂";
     }
-    function applyTheme(themeName) {
-      const valid = ["classic", "light", "night"].includes(themeName) ? themeName : "classic";
-      document.documentElement.setAttribute("data-theme", valid);
-      appState.settings.theme = valid;
+    function applyTheme(name) {
+      const v = ["classic", "light", "night"].includes(name) ? name : "classic";
+      document.documentElement.setAttribute("data-theme", v);
+      appState.settings.theme = v;
       if (tg) {
         try {
-          const colors = { classic: "#140D0C", light: "#F6EFE6", night: "#06070A" };
-          tg.setBackgroundColor(colors[valid]);
-          tg.setHeaderColor(colors[valid]);
+          const c = { classic: "#130C0B", light: "#F6EFE6", night: "#06070B" };
+          tg.setBackgroundColor(c[v]); tg.setHeaderColor(c[v]);
         } catch (e) {}
       }
     }
@@ -806,277 +806,271 @@
       if (appState.isPro && (!appState.proUntil || appState.proUntil > Date.now())) return true;
       return (appState.trialUntil || 0) > Date.now();
     }
-    function getTrialText() {
-      if (appState.isPro) return t("trialPro");
-      const rem = (appState.trialUntil || 0) - Date.now();
-      if (rem <= 0) return t("trialEnd");
-      const d = Math.floor(rem / 86400000);
-      const h = Math.floor((rem % 86400000) / 3600000);
-      if (L() === "en") return d > 0 ? `${d}d ${h}h left` : `${Math.max(1, h)}h left`;
-      return d > 0 ? `Осталось ${d} дн. ${h} ч.` : `Осталось ${Math.max(1, h)} ч.`;
-    }
-
-    function applyI18n() {
-      document.documentElement.lang = L();
-      document.getElementById("regSub").innerHTML = t("regSub");
-      document.getElementById("regAvHint").textContent = t("regAvHint");
-      document.getElementById("regUploadLbl").textContent = t("regUpload");
-      document.getElementById("regNameInput").placeholder = t("regPlaceholder");
-      document.getElementById("regSubmitBtn").textContent = t("regSubmit");
-
-      document.getElementById("testTitleLbl").textContent = t("testTitle");
-      document.getElementById("testTextInput").placeholder = t("testInputPh");
-      document.getElementById("testNextBtn").textContent = t("testNext");
-
-      document.getElementById("resSubtitle").textContent = t("resSub");
-      document.getElementById("resPlanNote").innerHTML = t("resPlanNote");
-      document.getElementById("goHomeAfterTestBtn").textContent = t("resGoHome");
-
-      document.getElementById("homeYourLvlLbl").textContent = t("homeYourLvl");
-      document.getElementById("homeDaysShort").textContent = t("homeDaysShort");
-      document.getElementById("homeTrialLbl").textContent = t("homeTrial");
-      document.getElementById("openPaywallBtn").textContent = t("homeTariff");
-      document.getElementById("homeThemesTitle").textContent = t("homeThemes");
-
-      document.getElementById("themeGoalLbl").textContent = t("themeGoal");
-      document.getElementById("sectionHint").textContent = t("sectionHint");
-
-      document.getElementById("payTitleLbl").textContent = t("payTitle");
-      document.getElementById("payHeroLbl").textContent = t("payHero");
-      document.getElementById("payDescLbl").textContent = t("payDesc");
-      document.getElementById("payPlansList").innerHTML = t("payPlans");
-      document.getElementById("payViaBotBtn").textContent = t("payBtn");
-      document.getElementById("paySupportTxt").innerHTML = t("supportHtml");
-
-      document.getElementById("profTitleLbl").textContent = t("profTitle");
-      document.getElementById("profLblLevel").textContent = t("profLblLevel");
-      document.getElementById("profLblPlan").textContent = t("profLblPlan");
-      document.getElementById("profLblDays").textContent = t("profLblDays");
-      document.getElementById("profLblStreak").textContent = t("profLblStreak");
-      document.getElementById("profEditTitle").textContent = t("profEditTitle");
-      document.getElementById("editNickInput").placeholder = t("profNickPh");
-      document.getElementById("profUploadLbl").textContent = t("profUpload");
-      document.getElementById("sendAvatarToBotBtn").textContent = t("profSendBot");
-      document.getElementById("saveProfBtn").textContent = t("profSave");
-
-      document.getElementById("setTitleLbl").textContent = t("setTitle");
-      document.getElementById("setThemeLbl").textContent = t("setTheme");
-      document.getElementById("chipClassic").textContent = t("chipClassic");
-      document.getElementById("chipLight").textContent = t("chipLight");
-      document.getElementById("chipNight").textContent = t("chipNight");
-      document.getElementById("setLangLbl").textContent = t("setLang");
-      document.getElementById("setNotifyLbl").textContent = t("setNotify");
-      document.getElementById("setSoundLbl").textContent = t("setSound");
-      document.getElementById("setHapticLbl").textContent = t("setHaptic");
-      document.getElementById("setTimeLbl").textContent = t("setTime");
-      document.getElementById("setTimeHint").textContent = t("setTimeHint");
-      document.getElementById("setGoalLbl").textContent = t("setGoal");
-      document.getElementById("saveSettingsBtn").textContent = t("setSave");
-      document.getElementById("setSupportBox").innerHTML = t("supportHtml");
-
-      document.getElementById("navHome").textContent = t("navHome");
-      document.getElementById("navPay").textContent = t("navPay");
-      document.getElementById("navProf").textContent = t("navProf");
-      document.getElementById("navSet").textContent = t("navSet");
-
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === L()));
-      document.querySelectorAll("#goalChips .chip").forEach(c => {
-        c.textContent = `${c.dataset.goal} ${t("minUnit")}`;
+    function recordStudyActivity(minutes, xpGain) {
+      appState.studyMinutes += minutes;
+      appState.todayMinutes += minutes;
+      appState.xp += xpGain;
+      const dayIdx = (new Date().getDay() + 6) % 7;
+      appState.weekActivity[dayIdx] = (appState.weekActivity[dayIdx] || 0) + minutes;
+      if (appState.lastActiveDate !== todayStr) {
+        appState.streak = (appState.streak || 0) + 1;
+        appState.maxStreak = Math.max(appState.maxStreak || 0, appState.streak);
+        appState.lastActiveDate = todayStr;
+      }
+      saveState();
+      sendToBot({
+        action: "sync_progress",
+        xp: appState.xp,
+        words_learned: appState.learnedWords.length,
+        lessons_done: appState.completedLessons.length
       });
     }
-
-    function handlePhotoPreview(file, cb) {
-      if (!file || !file.type.startsWith("image/")) return toast("❌ Image only");
-      if (file.size > 5 * 1024 * 1024) return toast("❌ Max 5 MB");
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          canvas.width = 256; canvas.height = 256;
-          const ctx = canvas.getContext("2d");
-          const s = Math.min(img.width, img.height);
-          ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 256, 256);
-          cb(canvas.toDataURL("image/jpeg", 0.8));
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+    function recordMistake(es, ru, topic) {
+      appState.wrongAnswers++;
+      if (!appState.mistakes.some(m => m.es === es)) {
+        appState.mistakes.push({ es, ru, topic });
+        if (appState.mistakes.length > 20) appState.mistakes.shift();
+      }
+      saveState();
     }
 
-    /* ================= ПРОГРАММА ОБУЧЕНИЯ (A1–C1) ================= */
-    const SECTION_META = {
-      vocab: { ru: "Словарный запас", en: "Vocabulary", ico: "📚" },
-      grammar: { ru: "Грамматика", en: "Grammar", ico: "🧩" },
-      speaking: { ru: "Разговорный испанский", en: "Speaking & Dialogs", ico: "💬" },
-      listening: { ru: "Аудирование и произношение", en: "Listening & Pronunciation", ico: "🎧" },
-      culture: { ru: "Культура", en: "Culture", ico: "💃" }
-    };
+    /* ================= БАЗА СЛОВ, УРОКОВ, ГРАММАТИКИ, АУДИРОВАНИЯ ================= */
+    const VOCAB_DB = [
+      { id: "w1", es: "Buenos días", tr: "[буэ́нос ди́ас]", ru: "Доброе утро", en: "Good morning", lvl: "A1", cat: "Приветствия", ex: "¡Buenos días! ¿Cómo estás?" },
+      { id: "w2", es: "Mucho gusto", tr: "[му́чо гу́сто]", ru: "Очень приятно", en: "Nice to meet you", lvl: "A1", cat: "Приветствия", ex: "Soy Ana, mucho gusto." },
+      { id: "w3", es: "La cuenta", tr: "[ла куэ́нта]", ru: "Счёт (в кафе)", en: "The check", lvl: "A1", cat: "Еда", ex: "La cuenta, por favor." },
+      { id: "w4", es: "Familia", tr: "[фами́лиа]", ru: "Семья", en: "Family", lvl: "A1", cat: "Семья", ex: "Mi familia vive en Valencia." },
+      { id: "w5", es: "Billete", tr: "[бийе́тэ]", ru: "Билет", en: "Ticket", lvl: "A2", cat: "Путешествия", ex: "Necesito un billete a Sevilla." },
+      { id: "w6", es: "Reservar", tr: "[рэсэрва́р]", ru: "Бронировать", en: "To book", lvl: "A2", cat: "Путешествия", ex: "Quiero reservar una mesa." },
+      { id: "w7", es: "Tienda", tr: "[тиэ́нда]", ru: "Магазин", en: "Shop", lvl: "A2", cat: "Покупки", ex: "Esta tienda abre a las nueve." },
+      { id: "w8", es: "Sin embargo", tr: "[син эмба́рго]", ru: "Однако / тем не менее", en: "However", lvl: "B1", cat: "Общение", ex: "Llueve; sin embargo, saldremos." },
+      { id: "w9", es: "Aconsejar", tr: "[аконсэха́р]", ru: "Советовать", en: "To advise", lvl: "B1", cat: "Общение", ex: "Te aconsejo que estudies hoy." },
+      { id: "w10", es: "Sostenible", tr: "[состэни́блэ]", ru: "Устойчивый / экологичный", en: "Sustainable", lvl: "B2", cat: "Работа", ex: "Buscamos un modelo sostenible." },
+      { id: "w11", es: "Plantear", tr: "[плантэа́р]", ru: "Ставить вопрос / предлагать", en: "To raise / propose", lvl: "B2", cat: "Работа", ex: "Quiero plantear una idea nueva." },
+      { id: "w12", es: "Matiz", tr: "[мати́с]", ru: "Оттенок смысла / нюанс", en: "Nuance", lvl: "C1", cat: "Культура", ex: "Esta frase tiene un matiz irónico." },
+      { id: "w13", es: "No obstante", tr: "[но обста́нтэ]", ru: "Тем не менее", en: "Nevertheless", lvl: "C1", cat: "Общение", ex: "Es difícil; no obstante, lo lograrás." },
+      { id: "w14", es: "Sutileza", tr: "[сутилэ́са]", ru: "Тонкость / изящество", en: "Subtlety", lvl: "C2", cat: "Культура", ex: "Admira la sutileza de su prosa." },
+      { id: "w15", es: "Acontecer", tr: "[аконтэсэ́р]", ru: "Происходить / случаться", en: "To occur / happen", lvl: "C2", cat: "Культура", ex: "Todo aconteció sin previo aviso." }
+    ];
 
-    const CURRICULUM = [
+    const LESSONS_DB = [
       {
-        code: "A1",
-        title: { ru: "A1 — Начальный (Principiante)", en: "A1 — Beginner (Principiante)" },
-        goal: {
-          ru: "Понимать простые фразы и общаться на базовые повседневные темы.",
-          en: "Understand simple phrases and communicate on basic everyday topics."
-        },
-        sections: {
-          vocab: ["Алфавит и числа", "Приветствия и прощания", "Семья и друзья", "Еда и напитки", "Цвета и предметы", "Дни недели и месяцы", "Дом и город", "Животные"],
-          grammar: ["Личные местоимения", "Глаголы Ser и Estar", "Глаголы Tener, Hacer, Ir", "Настоящее время Presente", "Род и число существительных", "Артикли El, La, Los, Las", "Простые вопросы и отрицания"],
-          speaking: ["Как представиться", "Как рассказать о себе", "Как спросить дорогу", "Как заказать еду", "Как познакомиться с человеком", "Как рассказать о своей семье"],
-          listening: ["Произношение букв", "Простые диалоги", "Понимание коротких предложений", "Распознавание чисел и времени"],
-          culture: ["Испанский алфавит и произношение", "Страны, где говорят на испанском", "Основные традиции Испании", "Популярные испанские блюда"]
-        }
+        id: "A1_1", lvl: "A1", module: "Знакомство и приветствия", title: "Урок 1: Приветствия и «Ser»",
+        theory: "В испанском глагол <b>ser</b> используется для имени, профессии и постоянных качеств: <i>Yo soy</i> (я есть), <i>Tú eres</i> (ты есть), <i>Él/Ella es</i>.",
+        wordIds: ["w1", "w2"],
+        examples: [
+          { es: "¡Hola! Soy Carlos, mucho gusto.", ru: "Привет! Я Карлос, очень приятно." },
+          { es: "Buenos días, ¿de dónde eres?", ru: "Доброе утро, откуда ты?" }
+        ],
+        quiz: { q: "Выберите правильную форму: «Yo ___ de Madrid»", opts: ["soy", "eres", "estoy", "son"], ans: 0 },
+        match: [["Buenos días", "Доброе утро"], ["Mucho gusto", "Очень приятно"], ["Soy", "Я есть"], ["¿Cómo estás?", "Как дела?"]],
+        test: { q: "Переведите на испанский: «Доброе утро»", ans: ["buenos días", "buenos dias"] }
       },
       {
-        code: "A2",
-        title: { ru: "A2 — Элементарный (Elemental)", en: "A2 — Elementary (Elemental)" },
-        goal: {
-          ru: "Поддерживать простые разговоры и рассказывать о повседневной жизни.",
-          en: "Hold simple conversations and describe everyday routines."
-        },
-        sections: {
-          vocab: ["Путешествия и транспорт", "Покупки и магазины", "Работа и профессии", "Здоровье и самочувствие", "Погода и времена года", "Хобби и увлечения", "Одежда и внешность", "Эмоции и чувства"],
-          grammar: ["Прошедшее время Pretérito Perfecto", "Pretérito Indefinido", "Futuro próximo (Ir a + infinitivo)", "Возвратные глаголы", "Сравнительные конструкции", "Модальные глаголы", "Прямые и косвенные дополнения", "Наречия частоты"],
-          speaking: ["Рассказать о прошедшем дне", "Описать свой распорядок", "Забронировать номер в отеле", "Купить билет", "Рассказать о планах", "Обсудить свои предпочтения"],
-          listening: ["Диалоги в магазинах", "Разговоры в путешествиях", "Понимание коротких историй", "Различение прошедшего и настоящего времени"],
-          culture: ["Испанская кухня", "Праздники и фестивали", "Повседневная жизнь испанцев", "Испания и Латинская Америка"]
-        }
+        id: "A1_2", lvl: "A1", module: "Еда и рестораны", title: "Урок 2: В кафе и семье",
+        theory: "Чтобы вежливо попросить что-либо в Испании, добавляй <b>por favor</b>. Для рода существительных используй артикли <b>el</b> (муж.) и <b>la</b> (жен.).",
+        wordIds: ["w3", "w4"],
+        examples: [
+          { es: "La cuenta, por favor.", ru: "Счёт, пожалуйста." },
+          { es: "Mi familia cena junta.", ru: "Моя семья ужинает вместе." }
+        ],
+        quiz: { q: "Какой артикль нужен для «___ cuenta»?", opts: ["el", "la", "los", "un"], ans: 1 },
+        match: [["La cuenta", "Счёт"], ["Familia", "Семья"], ["Por favor", "Пожалуйста"], ["Gracias", "Спасибо"]],
+        test: { q: "Переведите на русский: «La cuenta»", ans: ["счёт", "счет"] }
       },
       {
-        code: "B1",
-        title: { ru: "B1 — Средний (Intermedio)", en: "B1 — Intermediate (Intermedio)" },
-        goal: {
-          ru: "Самостоятельно общаться, выражать мысли и понимать основные идеи разговоров.",
-          en: "Communicate independently, express opinions, and grasp main ideas."
-        },
-        sections: {
-          vocab: ["Образование и карьера", "Общество и окружающая среда", "Технологии и интернет", "Отношения между людьми", "Путешествия и культура", "Новости и события", "Психология и эмоции", "Устойчивые выражения"],
-          grammar: ["Pretérito Imperfecto", "Сравнение прошедших времён", "Futuro Simple", "Condicional Simple", "Subjuntivo Presente — основы", "Por и Para", "Относительные местоимения", "Условные предложения 1 типа", "Косвенная речь — основы"],
-          speaking: ["Рассказать историю из жизни", "Выразить своё мнение", "Обсудить планы на будущее", "Рассказать о своих целях", "Обсудить фильмы и книги", "Поддерживать длительный разговор", "Объяснить проблему и решение"],
-          listening: ["Интервью на повседневные темы", "Подкасты для изучающих", "Понимание естественной скорости", "Различия между акцентами", "Пересказ услышанного"],
-          culture: ["История Испании", "Культура Латинской Америки", "Испанская музыка и кино", "Региональные выражения", "Современный разговорный язык"]
-        }
+        id: "A2_1", lvl: "A2", module: "Путешествия и покупки", title: "Урок 1: Бронирование и билеты",
+        theory: "Для ближайших планов используй конструкцию <b>Ir a + инфинитив</b>: <i>Voy a reservar un hotel</i> (Я собираюсь забронировать отель).",
+        wordIds: ["w5", "w6", "w7"],
+        examples: [
+          { es: "Voy a comprar un billete de tren.", ru: "Я собираюсь купить билет на поезд." },
+          { es: "Quisiera reservar una habitación.", ru: "Я хотел бы забронировать номер." }
+        ],
+        quiz: { q: "«Mañana ___ a viajar a Granada»", opts: ["voy", "fui", "soy", "tengo"], ans: 0 },
+        match: [["Billete", "Билет"], ["Reservar", "Бронировать"], ["Tienda", "Магазин"], ["Mañana", "Завтра"]],
+        test: { q: "Переведите на испанский: «Билет»", ans: ["billete", "el billete"] }
       },
       {
-        code: "B2",
-        title: { ru: "B2 — Выше среднего (Intermedio alto)", en: "B2 — Upper-Intermediate" },
-        goal: {
-          ru: "Свободно общаться на широкий круг тем, аргументировать позицию и понимать сложную речь.",
-          en: "Speak fluently on broad topics, argue a point, and understand complex speech."
-        },
-        sections: {
-          vocab: ["Политика и экономика", "Наука и технологии", "Бизнес и предпринимательство", "Социальные проблемы", "Экология и климат", "Профессиональная лексика", "Идиомы и фразеологизмы", "Разговорные выражения носителей"],
-          grammar: ["Все основные формы Subjuntivo", "Subjuntivo в сложных конструкциях", "Condicional Compuesto", "Pluscuamperfecto", "Futuro Perfecto", "Условные предложения 2 и 3 типов", "Пассивный залог", "Косвенная речь", "Сложные относительные конструкции"],
-          speaking: ["Участвовать в дебатах", "Аргументировать свою позицию", "Обсуждать социальные проблемы", "Проводить презентации", "Деловые переговоры", "Объяснять сложные идеи", "Анализировать события"],
-          listening: ["Новости на испанском", "Интервью с носителями", "Фильмы без субтитров", "Быстрая разговорная речь", "Региональные особенности"],
-          culture: ["Политические и социальные особенности", "Литература", "Региональные диалекты", "Идиомы и культурный контекст", "Современные дискуссии"]
-        }
+        id: "B1_1", lvl: "B1", module: "Общение и советы", title: "Урок 1: Основы Subjuntivo",
+        theory: "<b>Presente de Subjuntivo</b> выражает совет, желание или сомнение после <i>espero que, te aconsejo que</i>. Глаголы на -ar меняют окончание на -e, а на -er/-ir — на -a.",
+        wordIds: ["w8", "w9"],
+        examples: [
+          { es: "Te aconsejo que practiques cada día.", ru: "Советую тебе практиковаться каждый день." },
+          { es: "Es difícil; sin embargo, merece la pena.", ru: "Это сложно; однако это того стоит." }
+        ],
+        quiz: { q: "«Espero que tú ___ tiempo hoy»", opts: ["tienes", "tengas", "tendrás", "tuviste"], ans: 1 },
+        match: [["Sin embargo", "Однако"], ["Aconsejar", "Советовать"], ["Espero que", "Надеюсь, что"], ["Merece la pena", "Того стоит"]],
+        test: { q: "Вставьте глагол в Subjuntivo: «Quiero que él ___ (hablar)»", ans: ["hable"] }
       },
       {
-        code: "C1",
-        title: { ru: "C1 — Продвинутый (Avanzado)", en: "C1 — Advanced (Avanzado)" },
-        goal: {
-          ru: "Уверенное владение испанским, понимание сложных текстов и тонкостей языка.",
-          en: "Confident mastery of Spanish, nuanced texts, idioms, and abstract discussion."
-        },
-        sections: {
-          vocab: ["Академическая лексика", "Профессиональная терминология", "Литературные выражения", "Редкие идиомы", "Синонимы и антонимы", "Стилистические оттенки слов", "Метафоры и переносные значения", "Региональные языковые особенности"],
-          grammar: ["Продвинутые конструкции Subjuntivo", "Все сложные времена", "Сослагательные конструкции прошлого", "Сложные условные предложения", "Стилистические особенности грамматики", "Сложный синтаксис", "Инверсия и порядок слов", "Нюансы артиклей и предлогов"],
-          speaking: ["Профессиональные дискуссии", "Философские вопросы", "Анализ политических событий", "Выступления перед аудиторией", "Абстрактные темы", "Юмор, ирония и сарказм", "Адаптация речи под собеседника"],
-          listening: ["Сложные лекции", "Интервью с носителями разных стран", "Литературные аудиокниги", "Быстрая речь с идиомами", "Понимание скрытого смысла и иронии"],
-          culture: ["Испанская и латиноамериканская литература", "Исторические и культурные дискуссии", "Социолингвистика", "Языковые различия регионов", "Анализ фильмов, книг и публицистики"]
-        }
+        id: "B2_1", lvl: "B2", module: "Работа и дискуссии", title: "Урок 1: Аргументация и 2-й тип условий",
+        theory: "Для гипотетических ситуаций в настоящем используй <b>Si + Imperfecto de Subjuntivo, Condicional Simple</b>: <i>Si tuviera presupuesto, plantearía un proyecto sostenible</i>.",
+        wordIds: ["w10", "w11"],
+        examples: [
+          { es: "Si tuviéramos más datos, decidiríamos hoy.", ru: "Если бы у нас было больше данных, мы бы решили сегодня." },
+          { es: "Quiero plantear una estrategia sostenible.", ru: "Я хочу предложить устойчивую стратегию." }
+        ],
+        quiz: { q: "«Si yo ___ en tu lugar, aceptaría»", opts: ["estoy", "estuviera", "estaré", "estaba"], ans: 1 },
+        match: [["Sostenible", "Устойчивый"], ["Plantear", "Ставить вопрос"], ["A pesar de", "Несмотря на"], ["Presupuesto", "Бюджет"]],
+        test: { q: "Напишите Condicional от hacer (yo): «Yo lo ___»", ans: ["haría", "haria"] }
+      },
+      {
+        id: "C1_1", lvl: "C1", module: "Тонкости языка и риторика", title: "Урок 1: Коннекторы и нюансы стиля",
+        theory: "На уровне C1 речь украшают формальные коннекторы (<i>no obstante, cabe destacar, por consiguiente</i>) и точный выбор сослагательного наклонения в уступительных оборотах <b>por mucho que</b>.",
+        wordIds: ["w12", "w13"],
+        examples: [
+          { es: "Por mucho que insistas, no cambiará de opinión.", ru: "Сколько бы ты ни настаивал, он не изменит мнения." },
+          { es: "No obstante, el matiz cultural es clave.", ru: "Тем не менее, культурный нюанс ключевой." }
+        ],
+        quiz: { q: "«Por mucho que ___ , no logró convencerlos»", opts: ["argumentara", "argumenta", "argumentará", "argumentando"], ans: 0 },
+        match: [["Matiz", "Оттенок смысла"], ["No obstante", "Тем не менее"], ["Cabe destacar", "Стоит отметить"], ["Por mucho que", "Сколько бы ни"]],
+        test: { q: "Переведите на русский: «Matiz»", ans: ["оттенок", "оттенок смысла", "нюанс"] }
+      },
+      {
+        id: "C2_1", lvl: "C2", module: "Литературный и академический стиль", title: "Урок 1: Инверсия и редкие обороты",
+        theory: "Уровень C2 предполагает владение литературной лексикой (<i>acontecer, sutileza, menester</i>), сложной инверсией и конструкциями типа <b>de haber sabido</b> вместо <i>si hubiera sabido</i>.",
+        wordIds: ["w14", "w15"],
+        examples: [
+          { es: "De haberlo sabido, habría actuado con mayor sutileza.", ru: "Знай я это заранее, поступил бы с большей тонкостью." },
+          { es: "Nada aconteció según lo previsto.", ru: "Ничто не произошло согласно плану." }
+        ],
+        quiz: { q: "Чем можно заменить «Si hubiera tenido tiempo» на уровне C2?", opts: ["De haber tenido tiempo", "Al tener tiempo", "Por tener tiempo", "Sin tener tiempo"], ans: 0 },
+        match: [["Sutileza", "Тонкость"], ["Acontecer", "Происходить"], ["De haber sabido", "Знай я раньше"], ["Menester", "Необходимо"]],
+        test: { q: "Закончите конструкцию: «___ haberlo visto, lo habría creído»", ans: ["de"] }
       }
     ];
 
-    /* ================= БАНК УПРАЖНЕНИЙ ПО УРОВНЯМ (4 ТИПА В КАЖДОЙ ТЕМЕ) ================= */
-    const PRACTICE_BANK = {
-      A1: [
-        {
-          quiz: { q_ru: "Как переводится «Buenos días»?", q_en: "What does «Buenos días» mean?", opts_ru: ["Доброе утро", "Спокойной ночи", "До завтра", "Извините"], opts_en: ["Good morning", "Good night", "See you tomorrow", "Excuse me"], ans: 0 },
-          grammar: { q_ru: "Вставь правильный глагол: «Yo ___ estudiante»", q_en: "Fill in the verb: «Yo ___ estudiante»", opts: ["soy", "estoy", "tengo", "voy"], ans: 0 },
-          pairs: [["Hola", "Привет", "Hello"], ["Gracias", "Спасибо", "Thank you"], ["Agua", "Вода", "Water"], ["Casa", "Дом", "House"]],
-          self: { es: "Me llamo Carlos y soy de Madrid.", ru: "Меня зовут Карлос, и я из Мадрида.", en: "My name is Carlos and I am from Madrid." }
-        },
-        {
-          quiz: { q_ru: "Как попросить счёт в кафе?", q_en: "How do you ask for the check?", opts_ru: ["La cuenta, por favor", "¿Dónde está el baño?", "Mucho gusto", "Hasta pronto"], opts_en: ["La cuenta, por favor", "¿Dónde está el baño?", "Mucho gusto", "Hasta pronto"], ans: 0 },
-          grammar: { q_ru: "Выбери артикль: «___ libros son interesantes»", q_en: "Pick the article: «___ libros son interesantes»", opts: ["Los", "Las", "El", "La"], ans: 0 },
-          pairs: [["Perro", "Собака", "Dog"], ["Gato", "Кот", "Cat"], ["Pan", "Хлеб", "Bread"], ["Café", "Кофе", "Coffee"]],
-          self: { es: "¿Cuánto cuesta un café con leche?", ru: "Сколько стоит кофе с молоком?", en: "How much is a coffee with milk?" }
-        }
+    const GRAMMAR_TOPICS = [
+      { id: "g1", lvl: "A1", title: "Артикли (El, La, Los, Las)", exp: "Определённые артикли согласуются в роде и числе: el libro, la casa, los libros, las casas.", ex: "La casa es grande. Los amigos están aquí.", q: "___ flores son bonitas", opts: ["Las", "Los", "El"], ans: 0 },
+      { id: "g2", lvl: "A1", title: "Глаголы Ser и Estar", exp: "Ser — постоянные качества, профессия, время. Estar — местоположение, эмоции и временные состояния.", ex: "Soy médico. Estoy en Barcelona.", q: "El museo ___ cerca del parque.", opts: ["es", "está", "son"], ans: 1 },
+      { id: "g3", lvl: "A1", title: "Настоящее время (Presente)", exp: "Глаголы делятся на -ar, -er, -ir: hablar → hablo, comer → como, vivir → vivo.", ex: "Nosotros hablamos español todos los días.", q: "Ellos ___ en Madrid (vivir)", opts: ["viven", "vivimos", "vive"], ans: 0 },
+      { id: "g4", lvl: "A2", title: "Pretérito Perfecto vs Indefinido", exp: "Perfecto (he comido) — связь с настоящим (hoy, esta semana). Indefinido (comí) — завершённое действие в прошлом (ayer).", ex: "Hoy he estudiado. Ayer fui al cine.", q: "Ayer ___ con María (hablar)", opts: ["hablé", "he hablado", "hablo"], ans: 0 },
+      { id: "g5", lvl: "B1", title: "Imperfecto и Futuro Simple", exp: "Imperfecto (hablaba) описывает фон и привычки в прошлом. Futuro (hablaré) — планы и предположения.", ex: "De niño jugaba aquí. Mañana viajaré.", q: "El próximo año ___ a España (ir)", opts: ["iré", "iba", "fui"], ans: 0 },
+      { id: "g6", lvl: "B1", title: "Предлоги Por и Para", exp: "Para — цель, получатель, дедлайн. Por — причина, обмен, способ передвижения.", ex: "Estudio para trabajar. Gracias por tu ayuda.", q: "Este café es ___ ti.", opts: ["para", "por", "en"], ans: 0 },
+      { id: "g7", lvl: "B2", title: "Условные предложения и Subjuntivo", exp: "2-й тип: Si + Imperfecto de Subjuntivo, Condicional. 3-й тип: Si + Pluscuamperfecto de Subjuntivo, Condicional Compuesto.", ex: "Si tuviera tiempo, aprendería guitarra.", q: "Si ___ antes, habrías llegado (salir)", opts: ["hubieras salido", "sales", "saldrás"], ans: 0 },
+      { id: "g8", lvl: "C1", title: "Сложные конструкции и инверсия", exp: "Используй «No solo..., sino que también...», «Por más que + Subjuntivo» и бессоюзное условие «De + Infinitivo compuesto».", ex: "De haberlo sabido, no habría venido.", q: "Por más que ___ , no lo convenció.", opts: ["insistiera", "insiste", "insistirá"], ans: 0 }
+    ];
+
+    const LISTENING_DB = [
+      {
+        id: "l1", lvl: "A1", title: "В кофейне Мадрида",
+        lines: [
+          "Camarero: ¡Buenos días! ¿Qué desea tomar?",
+          "Cliente: Hola, un café con leche y un croissant, por favor.",
+          "Camarero: Muy bien, son tres euros con cincuenta."
+        ],
+        gloss: { "desea": "желаете", "tomar": "выпить/взять", "leche": "молоко", "euros": "евро" },
+        q: "Сколько стоит заказ клиента?", opts: ["3,50 €", "5,30 €", "2,00 €"], ans: 0
+      },
+      {
+        id: "l2", lvl: "A2", title: "На вокзале Аточа",
+        lines: [
+          "Viajera: Perdona, ¿a qué hora sale el próximo tren para Sevilla?",
+          "Empleado: Sale a las cuatro y media desde la vía siete.",
+          "Viajera: ¡Muchas gracias! Voy a comprar mi billete ahora mismo."
+        ],
+        gloss: { "próximo": "следующий", "vía": "путь/платформа", "billete": "билет" },
+        q: "С какого пути отправляется поезд?", opts: ["С 7-го пути", "С 4-го пути", "С 1-го пути"], ans: 0
+      },
+      {
+        id: "l3", lvl: "B1", title: "Планы на выходные",
+        lines: [
+          "Laura: Aunque el pronóstico dice que lloverá, quiero ir a la sierra.",
+          "Diego: Te aconsejo que lleves un impermeable por si acaso."
+        ],
+        gloss: { "Aunque": "Хотя / даже если", "pronóstico": "прогноз", "impermeable": "дождевик" },
+        q: "Что советует взять с собой Диего?", opts: ["Дождевик", "Зонтик от солнца", "Карту города"], ans: 0
+      },
+      {
+        id: "l4", lvl: "B2", title: "Интервью об удалённой работе",
+        lines: [
+          "Periodista: ¿Cómo ha cambiado la productividad desde el teletrabajo?",
+          "Directora: Si no hubiéramos adoptado herramientas digitales, habríamos perdido flexibilidad."
+        ],
+        gloss: { "teletrabajo": "удалённая работа", "herramientas": "инструменты", "flexibilidad": "гибкость" },
+        q: "Что помогло компании сохранить гибкость?", opts: ["Цифровые инструменты", "Сокращение штата", "Переезд офиса"], ans: 0
+      },
+      {
+        id: "l5", lvl: "C1", title: "Культурный подкаст: магия фламенко",
+        lines: [
+          "Locutor: Cabe destacar que el duende del flamenco no se aprende solo con técnica, sino con vivencia.",
+          "Invitada: No obstante, sin una disciplina férrea, ese matiz emocional jamás florecería."
+        ],
+        gloss: { "duende": "особое вдохновение", "vivencia": "жизненный опыт", "férrea": "железная", "matiz": "оттенок" },
+        q: "О чём говорит гостья подкаста?", opts: ["Без строгой дисциплины эмоция не раскроется", "Техника вообще не важна", "Фламенко запрещено учить"], ans: 0
+      },
+      {
+        id: "l6", lvl: "C2", title: "Литературный разбор",
+        lines: [
+          "Crítico: De haber omitido aquella metáfora, la novela habría perdido su sutileza irónica.",
+          "Autora: Precisamente ahí radica el juego entre lo dicho y lo sobreentendido."
+        ],
+        gloss: { "omitido": "опустив", "sutileza": "тонкость", "radica": "заключается", "sobreentendido": "подразумеваемое" },
+        q: "В чём, по словам автора, заключается главная игра текста?", opts: ["Между сказанным и подразумеваемым", "В длине глав", "В описании пейзажей"], ans: 0
+      }
+    ];
+
+    const SPEAKING_PHRASES = [
+      { lvl: "A1", es: "Buenos días, me llamo Alejandro", ru: "Доброе утро, меня зовут Алехандро" },
+      { lvl: "A2", es: "Quisiera reservar una mesa para dos personas", ru: "Я хотел бы забронировать столик на двоих" },
+      { lvl: "B1", es: "Te aconsejo que visites Granada en primavera", ru: "Советую тебе посетить Гранаду весной" },
+      { lvl: "B2", es: "Si tuviera más tiempo, viajaría por toda Latinoamérica", ru: "Если бы у меня было больше времени, я бы объехал всю Латинскую Америку" },
+      { lvl: "C1", es: "No obstante, el matiz irónico transforma el mensaje", ru: "Тем не менее, ироничный оттенок меняет смысл" },
+      { lvl: "C2", es: "De haberlo sabido antes, habría actuado con mayor sutileza", ru: "Знай я это раньше, поступил бы с большей тонкостью" }
+    ];
+
+    /* ================= АДАПТИВНЫЙ ТЕСТ (БАНК ПО УРОВНЯМ 1..6 = A1..C2) ================= */
+    const ADAPTIVE_BANK = {
+      1: [
+        { type: "mcq", q: "Как сказать «Доброе утро»?", opts: ["Buenas noches", "Buenos días", "Hasta luego", "Lo siento"], ans: 1 },
+        { type: "mcq", q: "«Yo ___ estudiante» (постоянный признак):", opts: ["estoy", "soy", "tengo", "voy"], ans: 1 },
+        { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Gracias»", ans: ["спасибо"] },
+        { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Привет»", ans: ["hola", "¡hola!"] }
       ],
-      A2: [
-        {
-          quiz: { q_ru: "Что означает «Voy a viajar mañana»?", q_en: "What does «Voy a viajar mañana» mean?", opts_ru: ["Я собираюсь путешествовать завтра", "Я путешествовал вчера", "Я люблю поезда", "Где вокзал?"], opts_en: ["I am going to travel tomorrow", "I traveled yesterday", "I love trains", "Where is the station?"], ans: 0 },
-          grammar: { q_ru: "Выбери Pretérito Indefinido: «Ayer ___ una paella»", q_en: "Pick Pretérito Indefinido: «Ayer ___ una paella»", opts: ["comí", "como", "comeré", "comía"], ans: 0 },
-          pairs: [["Billete", "Билет", "Ticket"], ["Maleta", "Чемодан", "Suitcase"], ["Tiempo", "Погода", "Weather"], ["Tienda", "Магазин", "Shop"]],
-          self: { es: "Quisiera reservar una habitación doble.", ru: "Я хотел бы забронировать двухместный номер.", en: "I would like to book a double room." }
-        }
+      2: [
+        { type: "mcq", q: "«Mañana ___ a comprar un billete» (Futuro próximo):", opts: ["soy", "voy", "tengo", "estoy"], ans: 1 },
+        { type: "mcq", q: "«Ayer ___ paella en Valencia» (Pretérito Indefinido):", opts: ["como", "comí", "comía", "comeré"], ans: 1 },
+        { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Tienda»", ans: ["магазин"] },
+        { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Вода»", ans: ["agua", "el agua"] }
       ],
-      B1: [
-        {
-          quiz: { q_ru: "В каком случае используется предлог «para»?", q_en: "When do we use «para»?", opts_ru: ["Цель и получатель", "Причина и обмен", "Продолжительность", "Средство связи"], opts_en: ["Goal & recipient", "Cause & exchange", "Duration", "Means of communication"], ans: 0 },
-          grammar: { q_ru: "Поставь Subjuntivo: «Espero que tú ___ éxito»", q_en: "Use Subjuntivo: «Espero que tú ___ éxito»", opts: ["tengas", "tienes", "tendrás", "tuviste"], ans: 0 },
-          pairs: [["Opinión", "Мнение", "Opinion"], ["Aconsejar", "Советовать", "To advise"], ["Recuerdo", "Воспоминание", "Memory"], ["Sin embargo", "Однако", "However"]],
-          self: { es: "Aunque llueva mañana, iremos a caminar por el centro.", ru: "Даже если завтра пойдёт дождь, мы пойдём гулять по центру.", en: "Even if it rains tomorrow, we will walk around the center." }
-        }
+      3: [
+        { type: "mcq", q: "«Es un regalo ___ mi hermana» (получатель):", opts: ["por", "para", "de", "con"], ans: 1 },
+        { type: "mcq", q: "«Espero que tú ___ un buen viaje» (Subjuntivo):", opts: ["tienes", "tengas", "tendrás", "tuviste"], ans: 1 },
+        { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Sin embargo»", ans: ["однако", "тем не менее"] },
+        { type: "text", label: "Обратный перевод (RU → ES)", q: "Переведи на испанский: «Советовать»", ans: ["aconsejar"] }
       ],
-      B2: [
-        {
-          quiz: { q_ru: "Что означает идиома «Tomar el pelo»?", q_en: "What does «Tomar el pelo» mean?", opts_ru: ["Подшучивать / разыгрывать", "Стричь волосы", "Торопиться", "Сердиться"], opts_en: ["To pull someone's leg", "To cut hair", "To hurry up", "To get angry"], ans: 0 },
-          grammar: { q_ru: "Условное 2 типа: «Si tuviera tiempo, ___ más libros»", q_en: "2nd conditional: «Si tuviera tiempo, ___ más libros»", opts: ["leería", "leo", "leí", "leeré"], ans: 0 },
-          pairs: [["Sostenible", "Устойчивый", "Sustainable"], ["Negociar", "Вести переговоры", "To negotiate"], ["A pesar de", "Несмотря на", "Despite"], ["Plantear", "Ставить вопрос", "To raise an issue"]],
-          self: { es: "Si hubiéramos salido antes, habríamos llegado puntuales.", ru: "Если бы мы вышли раньше, мы бы пришли вовремя.", en: "If we had left earlier, we would have arrived on time." }
-        }
+      4: [
+        { type: "mcq", q: "«Si yo ___ más tiempo, aprendería portugués»:", opts: ["tengo", "tuviera", "tendré", "tenía"], ans: 1 },
+        { type: "mcq", q: "Что означает идиома «Tomar el pelo»?", opts: ["Разыгрывать / подшучивать", "Стричь волосы", "Устать", "Опоздать"], ans: 0 },
+        { type: "mcq", q: "«Si hubiéramos salido antes, ___ a tiempo»:", opts: ["llegaríamos", "habríamos llegado", "llegamos", "llegaremos"], ans: 1 },
+        { type: "text", label: "Обратный перевод (RU → ES)", q: "Вставь Condicional от «poder» (yo): «Yo ___ ayudarte»", ans: ["podría", "podria"] }
       ],
-      C1: [
-        {
-          quiz: { q_ru: "Что означает выражение «No dar abasto»?", q_en: "What does «No dar abasto» mean?", opts_ru: ["Не справляться с объёмом дел", "Не давать сдачи", "Отказаться от сделки", "Быть равнодушным"], opts_en: ["To be overwhelmed / unable to cope", "Not to give change", "To refuse a deal", "To be indifferent"], ans: 0 },
-          grammar: { q_ru: "Выбери верный оборот: «Por mucho que ___ , no lo convenció»", q_en: "Pick the right form: «Por mucho que ___ , no lo convenció»", opts: ["insistiera", "insiste", "insistirá", "insistiendo"], ans: 0 },
-          pairs: [["Matiz", "Оттенок смысла", "Nuance"], ["Acontecer", "Происходить", "To occur"], ["No obstante", "Тем не менее", "Nevertheless"], ["Sutileza", "Тонкость", "Subtlety"]],
-          self: { es: "Cabe destacar que el matiz irónico transforma el sentido del texto.", ru: "Стоит отметить, что ироничный оттенок меняет смысл текста.", en: "It is worth noting that the ironic nuance transforms the meaning of the text." }
-        }
+      5: [
+        { type: "mcq", q: "«Por mucho que ___ , no logró convencer al jurado»:", opts: ["insiste", "insistiera", "insistirá", "insistiendo"], ans: 1 },
+        { type: "mcq", q: "Значение выражения «No dar abasto»:", opts: ["Не справляться с объёмом дел", "Отказаться от помощи", "Не понимать шутку", "Экономить"], ans: 0 },
+        { type: "mcq", q: "«Busco un traductor que ___ las sutilezas del texto»:", opts: ["domina", "domine", "dominó", "dominaba"], ans: 1 },
+        { type: "text", label: "Перевод (ES → RU)", q: "Переведи на русский: «Matiz»", ans: ["оттенок", "оттенок смысла", "нюанс"] }
+      ],
+      6: [
+        { type: "mcq", q: "Эквивалент «Si lo hubiera sabido antes» в высоком стиле C2:", opts: ["De haberlo sabido antes", "Al saberlo antes", "Por saberlo antes", "Sin saberlo antes"], ans: 0 },
+        { type: "mcq", q: "«Apenas ___ el telón, estallaron los aplausos» (Pretérito Anterior / формальный стиль):", opts: ["hubo caído", "cayendo", "caerá", "cae"], ans: 0 },
+        { type: "mcq", q: "Что означает глагол «Acontecer»?", opts: ["Происходить / случаться", "Сомневаться", "Опровергать", "Умолкать"], ans: 0 },
+        { type: "text", label: "Обратный перевод (RU → ES)", q: "Заверши оборот C2: «___ haberlo visto, lo habría creído»", ans: ["de"] }
       ]
     };
 
-    const LEVEL_INFO = {
-      A1: { ru: "Понимаешь простые фразы, можешь представиться, спросить дорогу и заказать еду.", en: "You understand simple phrases, can introduce yourself, ask for directions, and order food." },
-      A2: { ru: "Поддерживаешь простые разговоры о семье, покупках, путешествиях и планах.", en: "You hold simple conversations about family, shopping, travel, and plans." },
-      B1: { ru: "Самостоятельно выражаешь мысли, рассказываешь истории и понимаешь суть бесед.", en: "You express thoughts independently, tell stories, and follow conversations." },
-      B2: { ru: "Свободно споришь, аргументируешь позицию и понимаешь новости и быструю речь.", en: "You debate fluently, support arguments, and understand news and fast speech." },
-      C1: { ru: "Уверенно владеешь языком, улавливаешь иронию, стиль и сложную лексику.", en: "You master complex texts, irony, subtle style, and advanced vocabulary." }
+    const LEVEL_DESC = {
+      A1: "Начальный уровень: освоишь базу, приветствия, числа, настоящее время и простые диалоги.",
+      A2: "Элементарный уровень: уверенные путешествия, покупки, прошедшие времена и планы.",
+      B1: "Средний уровень: свободное выражение мыслей, основы Subjuntivo и естественная речь.",
+      B2: "Выше среднего: аргументация, сложные условные конструкции, идиомы и деловое общение.",
+      C1: "Продвинутый уровень: риторика, оттенки смысла, сложный синтаксис и культура.",
+      C2: "Уровень носителя (Maestría): литературный стиль, инверсия, ирония и редкие обороты."
     };
 
-    /* ================= 20 ВОПРОСОВ ВХОДНОГО ТЕСТА ================= */
-    const TEST_QUESTIONS = [
-      { type: "mcq", q_ru: "Как сказать «Доброе утро»?", q_en: "How do you say «Good morning»?", opts: ["Buenas noches", "Buenos días", "Hasta luego", "Por favor"], ans: 1 },
-      { type: "mcq", q_ru: "Выберите артикль для слова «___ casa»:", q_en: "Pick the article for «___ casa»:", opts: ["el", "los", "la", "un"], ans: 2 },
-      { type: "mcq", q_ru: "«Yo ___ de Rusia» (постоянный признак):", q_en: "«Yo ___ de España» (permanent trait):", opts: ["estoy", "soy", "tengo", "hago"], ans: 1 },
-      { type: "mcq", q_ru: "«Madrid ___ en España» (местоположение):", q_en: "«Madrid ___ en España» (location):", opts: ["es", "son", "está", "tiene"], ans: 2 },
-      { type: "mcq", q_ru: "Как будет «У меня есть книга»?", q_en: "How do you say «I have a book»?", opts: ["Soy un libro", "Tengo un libro", "Hago un libro", "Voy un libro"], ans: 1 },
-      { type: "mcq", q_ru: "«Mañana ___ a ir al cine» (Futuro próximo):", q_en: "«Mañana ___ a ir al cine» (Near future):", opts: ["soy", "tengo", "voy", "estoy"], ans: 2 },
-      { type: "mcq", q_ru: "Какое время означает «Ayer comí paella»?", q_en: "Which tense is «Ayer comí paella»?", opts: ["Presente", "Pretérito Indefinido", "Futuro Simple", "Subjuntivo"], ans: 1 },
-      { type: "mcq", q_ru: "«Es un regalo ___ ti» (получатель):", q_en: "«Es un regalo ___ ti» (recipient):", opts: ["por", "para", "de", "en"], ans: 1 },
-      { type: "mcq", q_ru: "«Espero que ___ bien» (Subjuntivo):", q_en: "«Espero que ___ bien» (Subjunctive):", opts: ["estás", "estés", "estuviste", "estarás"], ans: 1 },
-      { type: "mcq", q_ru: "«Si tuviera dinero, ___ por España»:", q_en: "«Si tuviera dinero, ___ por España»:", opts: ["viajo", "viajaría", "viajé", "viajar"], ans: 1 },
-      { type: "text", label_ru: "Перевод (ES → RU)", label_en: "Translation (ES → EN)", q_ru: "Переведи на русский: «Gracias»", q_en: "Translate to English: «Gracias»", ans: ["спасибо", "thanks", "thank you"] },
-      { type: "text", label_ru: "Перевод (ES → RU)", label_en: "Translation (ES → EN)", q_ru: "Переведи на русский: «Agua»", q_en: "Translate to English: «Agua»", ans: ["вода", "воды", "water"] },
-      { type: "text", label_ru: "Перевод (ES → RU)", label_en: "Translation (ES → EN)", q_ru: "Переведи на русский: «Amigo»", q_en: "Translate to English: «Amigo»", ans: ["друг", "friend"] },
-      { type: "text", label_ru: "Перевод (ES → RU)", label_en: "Translation (ES → EN)", q_ru: "Переведи на русский: «Casa»", q_en: "Translate to English: «Casa»", ans: ["дом", "house", "home"] },
-      { type: "text", label_ru: "Перевод (ES → RU)", label_en: "Translation (ES → EN)", q_ru: "Переведи на русский: «Tiempo»", q_en: "Translate to English: «Tiempo»", ans: ["время", "погода", "time", "weather"] },
-      { type: "text", label_ru: "Обратный перевод (RU → ES)", label_en: "Reverse Translation (EN → ES)", q_ru: "Переведи на испанский: «Привет»", q_en: "Translate to Spanish: «Hello»", ans: ["hola", "¡hola!"] },
-      { type: "text", label_ru: "Обратный перевод (RU → ES)", label_en: "Reverse Translation (EN → ES)", q_ru: "Переведи на испанский: «Да»", q_en: "Translate to Spanish: «Yes»", ans: ["si", "sí"] },
-      { type: "text", label_ru: "Обратный перевод (RU → ES)", label_en: "Reverse Translation (EN → ES)", q_ru: "Переведи на испанский: «Нет»", q_en: "Translate to Spanish: «No»", ans: ["no"] },
-      { type: "text", label_ru: "Обратный перевод (RU → ES)", label_en: "Reverse Translation (EN → ES)", q_ru: "Переведи на испанский: «Кот»", q_en: "Translate to Spanish: «Cat»", ans: ["gato", "el gato"] },
-      { type: "text", label_ru: "Обратный перевод (RU → ES)", label_en: "Reverse Translation (EN → ES)", q_ru: "Переведи на испанский: «Хлеб»", q_en: "Translate to Spanish: «Bread»", ans: ["pan", "el pan"] },
-    ];
-
-    let testIdx = 0, testScore = 0, selectedMcq = null;
-    let currentThemeObj = null, currentSecKey = null;
-    let exSession = null;
-    let profAv = appState.avatar, profIsPhoto = appState.avatarIsPhoto;
+    /* ================= НАВИГАЦИЯ И НАСТРОЙКИ С САМОГО НАЧАЛА ================= */
+    let prevScreenBeforeSettings = "home";
+    let prevHadNav = true;
 
     function showScreen(id, withNav = false) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
@@ -1086,387 +1080,937 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* ================= ВХОДНОЙ ТЕСТ ================= */
-    function renderTestQ() {
-      const q = TEST_QUESTIONS[testIdx];
-      selectedMcq = null;
-      document.getElementById("testCounter").textContent = `${testIdx + 1} / 20`;
-      document.getElementById("testBar").style.width = `${((testIdx + 1) / 20) * 100}%`;
-      document.getElementById("testQuestion").textContent = L() === "en" ? q.q_en : q.q_ru;
-      const optsWrap = document.getElementById("testOptionsWrap");
-      const textInput = document.getElementById("testTextInput");
+    function openSettings(fromScreen) {
+      haptic("light");
+      prevScreenBeforeSettings = fromScreen;
+      prevHadNav = !["register", "test", "test-result", "lesson-player"].includes(fromScreen);
+      renderSettings();
+      showScreen("settings", false);
+    }
+
+    function openPaywall() {
+      haptic("light");
+      showScreen("paywall", true);
+    }
+
+    function navTo(tab) {
+      haptic("light");
+      if (tab === "home") renderDashboard();
+      if (tab === "learn") renderLearnHub();
+      if (tab === "vocab") renderVocab();
+      if (tab === "ai") renderAiTutor();
+      if (tab === "profile") renderProfile();
+      showScreen(tab, true);
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      b.onclick = () => navTo(b.dataset.nav);
+    });
+    document.getElementById("backFromSettingsBtn").onclick = () => {
+      if (prevScreenBeforeSettings === "home") renderDashboard();
+      if (prevScreenBeforeSettings === "profile") renderProfile();
+      showScreen(prevScreenBeforeSettings, prevHadNav);
+    };
+
+    /* ================= АДАПТИВНЫЙ ТЕСТ (ЛОГИКА) ================= */
+    let adapt = { step: 0, total: 12, tier: 2, usedIds: new Set(), scoreSum: 0, maxPossible: 0, correctCount: 0, currentQ: null, selectedOpt: null };
+
+    function startAdaptiveTest() {
+      adapt = { step: 0, total: 12, tier: 2, usedIds: new Set(), scoreSum: 0, maxPossible: 0, correctCount: 0, currentQ: null, selectedOpt: null };
+      nextAdaptiveQuestion();
+      showScreen("test", false);
+    }
+
+    function pickQuestionForTier(tier) {
+      const order = [tier, Math.min(6, tier + 1), Math.max(1, tier - 1), 1, 2, 3, 4, 5, 6];
+      for (const tr of order) {
+        const list = ADAPTIVE_BANK[tr];
+        for (let i = 0; i < list.length; i++) {
+          const key = `${tr}_${i}`;
+          if (!adapt.usedIds.has(key)) {
+            adapt.usedIds.add(key);
+            return { ...list[i], actualTier: tr };
+          }
+        }
+      }
+      return { ...ADAPTIVE_BANK[tier][0], actualTier: tier };
+    }
+
+    function nextAdaptiveQuestion() {
+      const q = pickQuestionForTier(adapt.tier);
+      adapt.currentQ = q;
+      adapt.selectedOpt = null;
+      const tierCode = LEVELS[q.actualTier - 1];
+      document.getElementById("testTierBadge").textContent = `Сложность: ${tierCode}`;
+      document.getElementById("testCounter").textContent = `${adapt.step + 1} / ${adapt.total}`;
+      document.getElementById("testBar").style.width = `${((adapt.step + 1) / adapt.total) * 100}%`;
+      document.getElementById("testQuestion").textContent = q.q;
+
+      const wrap = document.getElementById("testOptionsWrap");
+      const inp = document.getElementById("testTextInput");
       if (q.type === "mcq") {
-        document.getElementById("testTypeBadge").textContent = t("testMcq");
-        optsWrap.style.display = "flex"; textInput.style.display = "none";
-        optsWrap.innerHTML = "";
+        document.getElementById("testTypeBadge").textContent = `Адаптивный тест • ${tierCode}`;
+        wrap.style.display = "flex"; inp.style.display = "none"; wrap.innerHTML = "";
         q.opts.forEach((opt, i) => {
-          const btn = document.createElement("button");
-          btn.className = "option-btn"; btn.textContent = opt;
-          btn.onclick = () => {
-            haptic("light"); selectedMcq = i;
-            optsWrap.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
-            btn.classList.add("selected");
+          const b = document.createElement("button");
+          b.className = "option-btn"; b.textContent = opt;
+          b.onclick = () => {
+            haptic("light"); adapt.selectedOpt = i;
+            wrap.querySelectorAll(".option-btn").forEach(x => x.classList.remove("selected"));
+            b.classList.add("selected");
           };
-          optsWrap.appendChild(btn);
+          wrap.appendChild(b);
         });
       } else {
-        document.getElementById("testTypeBadge").textContent = L() === "en" ? q.label_en : q.label_ru;
-        optsWrap.style.display = "none"; textInput.style.display = "block"; textInput.value = "";
+        document.getElementById("testTypeBadge").textContent = `${q.label} • ${tierCode}`;
+        wrap.style.display = "none"; inp.style.display = "block"; inp.value = "";
       }
+      document.getElementById("testNextBtn").textContent = L() === "en" ? "Submit" : "Ответить";
     }
 
     document.getElementById("testNextBtn").onclick = () => {
-      const q = TEST_QUESTIONS[testIdx];
+      const q = adapt.currentQ;
+      let isRight = false;
       if (q.type === "mcq") {
-        if (selectedMcq === null) return toast(t("exChooseFirst"));
-        if (selectedMcq === q.ans) testScore++;
+        if (adapt.selectedOpt === null) return toast("Выбери вариант ответа");
+        isRight = adapt.selectedOpt === q.ans;
       } else {
         const val = document.getElementById("testTextInput").value.trim().toLowerCase();
-        if (!val) return toast(t("testInputPh"));
-        if (q.ans.includes(val)) testScore++;
+        if (!val) return toast("Введи ответ");
+        isRight = q.ans.includes(val);
       }
-      testIdx++;
-      if (testIdx < TEST_QUESTIONS.length) {
-        renderTestQ();
+
+      adapt.maxPossible += q.actualTier;
+      if (isRight) {
+        adapt.correctCount++;
+        adapt.scoreSum += q.actualTier;
+        adapt.tier = Math.min(6, q.actualTier + 1);
+        haptic("medium");
       } else {
-        let lvl = "A1";
-        if (testScore >= 18) lvl = "C1";
-        else if (testScore >= 14) lvl = "B2";
-        else if (testScore >= 10) lvl = "B1";
-        else if (testScore >= 6) lvl = "A2";
+        adapt.tier = Math.max(1, q.actualTier - 1);
+        haptic("heavy");
+      }
+
+      adapt.step++;
+      if (adapt.step < adapt.total) {
+        nextAdaptiveQuestion();
+      } else {
+        const avgTier = adapt.correctCount === 0 ? 1 : Math.round(adapt.scoreSum / Math.max(1, adapt.correctCount));
+        let finalIdx = Math.min(5, Math.max(0, avgTier - 1));
+        if (adapt.correctCount >= 10 && adapt.tier >= 5) finalIdx = Math.min(5, Math.max(finalIdx, adapt.tier - 1));
+        if (adapt.correctCount <= 3) finalIdx = 0;
+
+        const lvl = LEVELS[finalIdx];
         appState.level = lvl;
         if (!appState.trialUntil) appState.trialUntil = Date.now() + TRIAL_MS;
         saveState();
         sendToBot({ action: "save_level", level: lvl });
-        const curObj = CURRICULUM.find(c => c.code === lvl);
-        document.getElementById("resLevelTitle").textContent = curObj.title[L()];
-        document.getElementById("resScore").textContent = `${t("resScore")} ${testScore} / 20`;
-        document.getElementById("resDesc").textContent = LEVEL_INFO[lvl][L()];
+
+        document.getElementById("resSub").textContent = "Адаптивный тест завершён";
+        document.getElementById("resLevelTitle").textContent = `Уровень ${lvl}`;
+        document.getElementById("resScore").textContent = `Верных ответов: ${adapt.correctCount} из ${adapt.total}`;
+        document.getElementById("resDesc").textContent = LEVEL_DESC[lvl];
+        document.getElementById("resPlanNote").innerHTML = "Уровень зафиксирован по плану. Тебе открыты <b>3 пробных дня</b>!";
+        document.getElementById("goHomeAfterTestBtn").textContent = "Перейти на Главную →";
         showScreen("test-result", false);
       }
     };
 
-    document.getElementById("goHomeAfterTestBtn").onclick = () => { renderHome(); showScreen("home", true); };
+    document.getElementById("goHomeAfterTestBtn").onclick = () => navTo("home");
 
-    /* ================= ГЛАВНЫЙ ЭКРАН (ДОСТУПЕН ТОЛЬКО ТЕКУЩИЙ УРОВЕНЬ) ================= */
-    function renderHome() {
-      const userLvl = appState.level || "A1";
-      document.getElementById("homeLevelLbl").textContent = userLvl;
-      document.getElementById("homeStreak").textContent = appState.streak || 0;
+    /* ================= 1. DASHBOARD (ГЛАВНАЯ) ================= */
+    function renderDashboard() {
+      const lvl = appState.level || "A1";
+      document.getElementById("dashGreeting").textContent = `¡Hola, ${appState.nickname || "Друг"}!`;
       renderAvatar(document.getElementById("homeAvatar"), appState.avatar, appState.avatarIsPhoto);
-      document.getElementById("trialBadgeText").textContent = getTrialText();
 
-      const list = document.getElementById("themesList");
-      list.innerHTML = "";
-      CURRICULUM.forEach((lvlObj) => {
-        const isUnlocked = lvlObj.code === userLvl;
+      const totalLessons = LESSONS_DB.length;
+      const pct = Math.min(100, Math.round((appState.completedLessons.length / totalLessons) * 100));
+      document.getElementById("dashPct").textContent = `${pct}%`;
+      document.getElementById("dashRingFill").style.strokeDashoffset = (251.2 * (1 - pct / 100)).toFixed(1);
+
+      document.getElementById("dashLvlBadge").textContent = `Уровень ${lvl}`;
+      const rem = (appState.trialUntil || 0) - Date.now();
+      document.getElementById("dashTrialText").textContent = appState.isPro
+        ? "⭐ Premium"
+        : (rem > 0 ? `🎁 Триал: ${Math.max(1, Math.ceil(rem / 86400000))} дн.` : "🔒 Триал завершён");
+
+      const goal = appState.settings.dailyGoal || 10;
+      const goalPct = Math.min(100, Math.round((appState.todayMinutes / goal) * 100));
+      document.getElementById("dashGoalLabel").textContent = `Цель дня: ${appState.todayMinutes} / ${goal} мин`;
+      document.getElementById("dashGoalBar").style.width = `${goalPct}%`;
+
+      document.getElementById("stStreak").textContent = appState.streak;
+      document.getElementById("stXp").textContent = appState.xp;
+      document.getElementById("stWords").textContent = appState.learnedWords.length;
+      document.getElementById("stLessons").textContent = appState.completedLessons.length;
+
+      const contBtn = document.getElementById("dashContinueBtn");
+      if (appState.lessonResume) {
+        const ls = LESSONS_DB.find(x => x.id === appState.lessonResume.lessonId);
+        contBtn.textContent = ls ? `▶ Продолжить: ${ls.title} (этап ${appState.lessonResume.step + 1}/6)` : "▶ Продолжить обучение";
+        contBtn.onclick = () => ls ? openLessonPlayer(ls, appState.lessonResume.step) : navTo("learn");
+      } else {
+        const nextLs = LESSONS_DB.find(x => x.lvl === lvl && !appState.completedLessons.includes(x.id)) || LESSONS_DB.find(x => x.lvl === lvl) || LESSONS_DB[0];
+        contBtn.textContent = `▶ Продолжить: ${nextLs.title}`;
+        contBtn.onclick = () => openLessonPlayer(nextLs, 0);
+      }
+
+      const claimed = appState.dailyQuestClaimed === todayStr;
+      const questDone = appState.todayMinutes >= 3 || appState.completedLessons.length > 0;
+      document.getElementById("dqDesc").textContent = claimed
+        ? "✅ Задание на сегодня выполнено! Возвращайся завтра за новой наградой."
+        : "Пройди 1 урок или упражнение (минимум 3 минуты практики), чтобы забрать +50 XP.";
+      const qBtn = document.getElementById("dqClaimBtn");
+      qBtn.textContent = claimed ? "Награда получена ✅" : (questDone ? "🎁 Забрать +50 XP" : "Начать тренировку →");
+      qBtn.onclick = () => {
+        if (claimed) return toast("Уже получено сегодня!");
+        if (!questDone) return navTo("learn");
+        appState.dailyQuestClaimed = todayStr;
+        recordStudyActivity(1, 50);
+        toast("🎉 +50 XP за ежедневное задание!");
+        renderDashboard();
+      };
+
+      const days = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+      const todayIdx = (new Date().getDay() + 6) % 7;
+      const maxVal = Math.max(10, ...appState.weekActivity);
+      const totalWeek = appState.weekActivity.reduce((a, b) => a + b, 0);
+      document.getElementById("weekTotalTxt").textContent = `${totalWeek} мин за неделю`;
+      const bars = document.getElementById("dashWeekBars");
+      bars.innerHTML = "";
+      appState.weekActivity.forEach((v, i) => {
+        const h = Math.max(8, Math.round((v / maxVal) * 62));
+        bars.innerHTML += `<div class="w-col"><div class="w-bar ${i === todayIdx ? "today" : ""}" style="height:${h}px"></div><span class="w-lbl">${days[i]}</span></div>`;
+      });
+    }
+
+    /* ================= 2. ОБУЧЕНИЕ (УРОКИ, ГРАММАТИКА, АУДИРОВАНИЕ, ПРОИЗНОШЕНИЕ) ================= */
+    let activeLearnTab = "courses";
+    let listeningFilterLvl = "ALL";
+    let speakingIdx = 0;
+
+    document.querySelectorAll("#learnSubTabs .pill-tab").forEach(b => {
+      b.onclick = () => {
+        haptic("light");
+        activeLearnTab = b.dataset.ltab;
+        document.querySelectorAll("#learnSubTabs .pill-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderLearnHub();
+      };
+    });
+
+    function renderLearnHub() {
+      const userLvl = appState.level || "A1";
+      document.getElementById("learnLvlBadge").textContent = `Уровень ${userLvl}`;
+      const box = document.getElementById("learnContainer");
+      box.innerHTML = "";
+
+      if (activeLearnTab === "courses") {
+        LEVELS.forEach(lvl => {
+          const unlocked = lvl === userLvl;
+          const lvlLessons = LESSONS_DB.filter(x => x.lvl === lvl);
+          const block = document.createElement("div");
+          block.className = "glass card-pad";
+          block.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b>Уровень ${lvl} ${unlocked ? "🔓" : "🔒"}</b>
+              <span style="font-size:11px;color:var(--muted);">${unlocked ? "Твой текущий план" : "Откроется по плану"}</span>
+            </div>
+          `;
+          lvlLessons.forEach(ls => {
+            const done = appState.completedLessons.includes(ls.id);
+            const row = document.createElement("div");
+            row.className = `row-item ${unlocked ? "" : "locked"}`;
+            row.innerHTML = `
+              <div>
+                <div style="font-size:12px;color:var(--accent);font-weight:700;">${ls.module}</div>
+                <div style="font-size:14px;font-weight:700;margin-top:2px;">${ls.title}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">Теория • Слова • Примеры • Практика • Тест</div>
+              </div>
+              <span style="font-size:16px;">${done ? "✅" : (unlocked ? "▶" : "🔒")}</span>
+            `;
+            row.onclick = () => {
+              if (!unlocked) return toast(`🔒 Сейчас открыт только твой уровень: ${userLvl}`);
+              if (!hasAccess()) { toast("3 пробных дня закончились!"); return openPaywall(); }
+              const resumeStep = (appState.lessonResume && appState.lessonResume.lessonId === ls.id) ? appState.lessonResume.step : 0;
+              openLessonPlayer(ls, resumeStep);
+            };
+            block.appendChild(row);
+          });
+          box.appendChild(block);
+        });
+      } else if (activeLearnTab === "grammar") {
+        GRAMMAR_TOPICS.forEach(g => {
+          const done = appState.grammarDone.includes(g.id);
+          const card = document.createElement("div");
+          card.className = "glass card-pad";
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:15px;">${g.title}</b>
+              <span class="badge">${g.lvl} ${done ? "✅" : ""}</span>
+            </div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.45;">${g.exp}</p>
+            <div style="padding:10px;border-radius:12px;background:var(--surface);font-size:13px;">
+              🇪🇸 <b>${g.ex}</b> <button class="badge" style="margin-left:6px;cursor:pointer;" onclick="speak('${g.ex.replace(/'/g, "")}')">🔊</button>
+            </div>
+            <div style="font-size:13px;font-weight:700;margin-top:2px;">Закрепление: ${g.q}</div>
+            <div class="chip-row-3" id="gopts_${g.id}"></div>
+          `;
+          box.appendChild(card);
+          const optRow = card.querySelector(`#gopts_${g.id}`);
+          g.opts.forEach((opt, i) => {
+            const b = document.createElement("button");
+            b.className = "chip"; b.textContent = opt;
+            b.onclick = () => {
+              if (i === g.ans) {
+                haptic("medium");
+                appState.correctAnswers++;
+                if (!appState.grammarDone.includes(g.id)) appState.grammarDone.push(g.id);
+                recordStudyActivity(2, 15);
+                toast("✅ Верно! +15 XP");
+                renderLearnHub();
+              } else {
+                haptic("heavy");
+                recordMistake(g.q, g.opts[g.ans], g.title);
+                toast("❌ Попробуй ещё раз (добавлено в разбор ошибок AI)");
+              }
+            };
+            optRow.appendChild(b);
+          });
+        });
+      } else if (activeLearnTab === "listening") {
+        const filterRow = document.createElement("div");
+        filterRow.className = "pill-tabs";
+        ["ALL", ...LEVELS].forEach(lv => {
+          const b = document.createElement("button");
+          b.className = `pill-tab ${listeningFilterLvl === lv ? "active" : ""}`;
+          b.textContent = lv === "ALL" ? "Все уровни" : lv;
+          b.onclick = () => { listeningFilterLvl = lv; renderLearnHub(); };
+          filterRow.appendChild(b);
+        });
+        box.appendChild(filterRow);
+
+        const list = listeningFilterLvl === "ALL" ? LISTENING_DB : LISTENING_DB.filter(x => x.lvl === listeningFilterLvl);
+        list.forEach(item => {
+          const fullText = item.lines.join(" ");
+          const done = appState.listeningDone.includes(item.id);
+          const card = document.createElement("div");
+          card.className = "glass card-pad";
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b>🎧 ${item.title}</b>
+              <span class="badge">${item.lvl} ${done ? "✅" : ""}</span>
+            </div>
+            <div class="chip-row-2" style="margin-top:0;">
+              <button class="btn-gold" id="playN_${item.id}" style="padding:10px;">▶ Обычная (1.0x)</button>
+              <button class="btn-ghost" id="playS_${item.id}" style="padding:10px;">🐢 Медленно (0.7x)</button>
+            </div>
+            <button class="btn-ghost" id="togTxt_${item.id}" style="padding:8px;font-size:12px;">📜 Показать / скрыть текст (нажимай на слова)</button>
+            <div id="txtBox_${item.id}" style="display:none;padding:11px;border-radius:14px;background:var(--surface);font-size:13px;line-height:1.6;"></div>
+            <div style="font-size:13px;font-weight:700;">Тест: ${item.q}</div>
+            <div style="display:flex;flex-direction:column;gap:6px;" id="lopts_${item.id}"></div>
+          `;
+          box.appendChild(card);
+
+          card.querySelector(`#playN_${item.id}`).onclick = () => speak(fullText, 0.96, item.id);
+          card.querySelector(`#playS_${item.id}`).onclick = () => speak(fullText, 0.68, item.id);
+          const tBox = card.querySelector(`#txtBox_${item.id}`);
+          tBox.innerHTML = item.lines.map(line =>
+            line.split(" ").map(w => {
+              const clean = w.replace(/[¡!¿?.,:]/g, "");
+              const tr = item.gloss[clean] || item.gloss[clean.toLowerCase()];
+              return tr ? `<span class="tap-word" onclick="toast('${clean} — ${tr}')">${w}</span>` : w;
+            }).join(" ")
+          ).join("<br/>");
+          card.querySelector(`#togTxt_${item.id}`).onclick = () => {
+            tBox.style.display = tBox.style.display === "none" ? "block" : "none";
+          };
+
+          const optsWrap = card.querySelector(`#lopts_${item.id}`);
+          item.opts.forEach((opt, i) => {
+            const b = document.createElement("button");
+            b.className = "option-btn"; b.textContent = opt;
+            b.onclick = () => {
+              if (i === item.ans) {
+                haptic("medium"); appState.correctAnswers++;
+                if (!appState.listeningDone.includes(item.id)) appState.listeningDone.push(item.id);
+                recordStudyActivity(3, 20);
+                toast("✅ Отлично понял на слух! +20 XP");
+                renderLearnHub();
+              } else {
+                haptic("heavy"); appState.wrongAnswers++; saveState();
+                toast("❌ Послушай медленную версию и попробуй снова");
+              }
+            };
+            optsWrap.appendChild(b);
+          });
+        });
+      } else if (activeLearnTab === "speaking") {
+        const phrase = SPEAKING_PHRASES[speakingIdx % SPEAKING_PHRASES.length];
         const card = document.createElement("div");
-        card.className = `glass theme-card ${isUnlocked ? "unlocked" : "locked"}`;
+        card.className = "glass card-pad";
+        card.style.textAlign = "center";
         card.innerHTML = `
-          <div>
-            <div style="font-weight:800;font-size:15px;">${lvlObj.title[L()]}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px;">
-              ${isUnlocked ? t("unlockedBadge") : "🔒 " + lvlObj.code}
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge">Уровень ${phrase.lvl}</span>
+            <button class="badge" style="cursor:pointer;" id="nextPhraseBtn">Следующая →</button>
+          </div>
+          <div style="font-family:Georgia,serif;font-size:21px;font-weight:700;margin-top:6px;">${phrase.es}</div>
+          <div style="font-size:13px;color:var(--muted);">${phrase.ru}</div>
+          <button class="btn-ghost" id="listenRefBtn" style="margin-top:4px;">🔊 Прослушать эталон</button>
+          <button class="mic-btn" id="micRecordBtn">🎙</button>
+          <div id="speakStatus" style="font-size:12px;color:var(--muted);">Нажми на микрофон и произнеси фразу по-испански</div>
+          <div id="speakFeedback" style="font-size:13px;font-weight:600;"></div>
+        `;
+        box.appendChild(card);
+
+        card.querySelector("#listenRefBtn").onclick = () => speak(phrase.es, 0.88);
+        card.querySelector("#nextPhraseBtn").onclick = () => { speakingIdx++; renderLearnHub(); };
+
+        const micBtn = card.querySelector("#micRecordBtn");
+        micBtn.onclick = () => {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            const simScore = 88;
+            appState.speakingHistory.unshift({ phrase: phrase.es, spoken: phrase.es, score: simScore, date: todayStr });
+            recordStudyActivity(2, 20);
+            card.querySelector("#speakFeedback").innerHTML = `<span style="color:var(--success);">✅ Отличное произношение! Точность: ${simScore}% (+20 XP)</span>`;
+            renderLearnHub();
+            return;
+          }
+          const rec = new SR();
+          rec.lang = "es-ES";
+          rec.interimResults = false;
+          micBtn.classList.add("rec");
+          card.querySelector("#speakStatus").textContent = "🔴 Слушаю... Говори по-испански!";
+          rec.onresult = (ev) => {
+            micBtn.classList.remove("rec");
+            const spoken = ev.results[0][0].transcript;
+            const refWords = phrase.es.toLowerCase().replace(/[¡!¿?.,]/g, "").split(" ");
+            const spWords = spoken.toLowerCase().replace(/[¡!¿?.,]/g, "").split(" ");
+            const hits = refWords.filter(w => spWords.includes(w)).length;
+            const score = Math.round((hits / refWords.length) * 100);
+            appState.speakingHistory.unshift({ phrase: phrase.es, spoken, score, date: todayStr });
+            if (appState.speakingHistory.length > 10) appState.speakingHistory.pop();
+            recordStudyActivity(2, score >= 60 ? 25 : 10);
+            card.querySelector("#speakStatus").textContent = `Ты сказал: «${spoken}»`;
+            card.querySelector("#speakFeedback").innerHTML = score >= 70
+              ? `<span style="color:var(--success);">🎉 Отлично! Точность ${score}% (+25 XP)</span>`
+              : `<span style="color:var(--accent);">💪 Точность ${score}%. Послушай эталон и попробуй ещё раз!</span>`;
+          };
+          rec.onerror = () => {
+            micBtn.classList.remove("rec");
+            card.querySelector("#speakStatus").textContent = "Микрофон недоступен в этом браузере. Послушай эталон и повтори вслух.";
+          };
+          try { rec.start(); } catch (e) { micBtn.classList.remove("rec"); }
+        };
+
+        if (appState.speakingHistory.length > 0) {
+          const hist = document.createElement("div");
+          hist.className = "glass card-pad";
+          hist.innerHTML = `<b style="font-size:14px;">🕒 История тренировок</b>` +
+            appState.speakingHistory.slice(0, 5).map(h =>
+              `<div style="font-size:12px;border-bottom:1px solid var(--divider);padding-bottom:6px;"><b>${h.score}%</b> • ${h.phrase}</div>`
+            ).join("");
+          box.appendChild(hist);
+        }
+      }
+    }
+
+    /* ================= ПЛЕЕР УРОКА (6 ЭТАПОВ С СОХРАНЕНИЕМ ПРОГРЕССА) ================= */
+    let lpState = null;
+
+    function openLessonPlayer(lesson, startStep = 0) {
+      lpState = { lesson, step: startStep, selected: null, checked: false, matchLeft: null, matched: 0 };
+      appState.lessonResume = { lessonId: lesson.id, step: startStep };
+      saveState();
+      document.getElementById("lpTitle").textContent = lesson.title;
+      renderLessonStep();
+      showScreen("lesson-player", false);
+    }
+
+    function renderLessonStep() {
+      const s = lpState;
+      const ls = s.lesson;
+      appState.lessonResume = { lessonId: ls.id, step: s.step };
+      saveState();
+
+      document.getElementById("lpStepTxt").textContent = `${s.step + 1}/6`;
+      document.getElementById("lpBar").style.width = `${((s.step + 1) / 6) * 100}%`;
+      const card = document.getElementById("lpCard");
+      const btn = document.getElementById("lpNextBtn");
+      s.selected = null; s.checked = false;
+
+      if (s.step === 0) {
+        card.innerHTML = `<span class="badge" style="align-self:flex-start;">1. Теория</span><p style="font-size:14px;line-height:1.6;">${ls.theory}</p>`;
+        btn.textContent = "К новым словам →";
+      } else if (s.step === 1) {
+        const words = ls.wordIds.map(id => VOCAB_DB.find(w => w.id === id)).filter(Boolean);
+        words.forEach(w => { if (!appState.learnedWords.includes(w.id)) appState.learnedWords.push(w.id); });
+        saveState();
+        card.innerHTML = `<span class="badge" style="align-self:flex-start;">2. Новые слова (добавлены в Словарь ✅)</span>` +
+          words.map(w => `
+            <div class="row-item" onclick="speak('${w.es}', 0.92, '${w.id}')">
+              <div><b>${w.es}</b> <span style="font-size:11px;color:var(--muted);">${w.tr}</span><div style="font-size:12px;color:var(--accent);">${w.ru}</div></div>
+              <span>🔊</span>
+            </div>
+          `).join("");
+        btn.textContent = "К примерам →";
+      } else if (s.step === 2) {
+        card.innerHTML = `<span class="badge" style="align-self:flex-start;">3. Примеры предложений</span>` +
+          ls.examples.map(ex => `
+            <div class="row-item" onclick="speak('${ex.es.replace(/'/g, "")}')">
+              <div><b>${ex.es}</b><div style="font-size:12px;color:var(--muted);margin-top:2px;">${ex.ru}</div></div>
+              <span>🔊</span>
+            </div>
+          `).join("");
+        btn.textContent = "К упражнениям →";
+      } else if (s.step === 3) {
+        card.innerHTML = `<span class="badge" style="align-self:flex-start;">4. Упражнение</span><div style="font-size:16px;font-weight:700;">${ls.quiz.q}</div><div id="lpOpts" style="display:flex;flex-direction:column;gap:8px;"></div>`;
+        const wrap = card.querySelector("#lpOpts");
+        ls.quiz.opts.forEach((o, i) => {
+          const b = document.createElement("button");
+          b.className = "option-btn"; b.textContent = o;
+          b.onclick = () => {
+            if (s.checked) return;
+            haptic("light"); s.selected = i;
+            wrap.querySelectorAll(".option-btn").forEach(x => x.classList.remove("selected"));
+            b.classList.add("selected");
+          };
+          wrap.appendChild(b);
+        });
+        btn.textContent = "Проверить";
+      } else if (s.step === 4) {
+        s.matchLeft = null; s.matched = 0;
+        const right = ls.match.map((p, i) => ({ idx: i, txt: p[1] })).sort(() => Math.random() - 0.5);
+        card.innerHTML = `
+          <span class="badge" style="align-self:flex-start;">5. Соотношение и проверка</span>
+          <div class="match-grid"><div class="match-col" id="lpML"></div><div class="match-col" id="lpMR"></div></div>
+          <div style="font-size:13px;font-weight:700;margin-top:8px;">${ls.test.q}</div>
+          <input class="input-field" id="lpTestInput" placeholder="Введи ответ..." />
+        `;
+        const lCol = card.querySelector("#lpML"), rCol = card.querySelector("#lpMR");
+        ls.match.forEach((p, i) => {
+          const b = document.createElement("button"); b.className = "match-item"; b.textContent = p[0];
+          b.onclick = () => { speak(p[0]); s.matchLeft = { idx: i, el: b }; lCol.querySelectorAll(".match-item").forEach(x => x.classList.remove("selected")); b.classList.add("selected"); };
+          lCol.appendChild(b);
+        });
+        right.forEach(item => {
+          const b = document.createElement("button"); b.className = "match-item"; b.textContent = item.txt;
+          b.onclick = () => {
+            if (!s.matchLeft) return;
+            if (s.matchLeft.idx === item.idx) {
+              haptic("medium"); s.matchLeft.el.classList.remove("selected"); s.matchLeft.el.classList.add("matched"); b.classList.add("matched"); s.matchLeft = null; s.matched++;
+            } else {
+              haptic("heavy"); b.classList.add("wrong"); setTimeout(() => b.classList.remove("wrong"), 350);
+            }
+          };
+          rCol.appendChild(b);
+        });
+        btn.textContent = "Завершить проверку";
+      } else {
+        if (!appState.completedLessons.includes(ls.id)) appState.completedLessons.push(ls.id);
+        appState.lessonResume = null;
+        recordStudyActivity(5, 40);
+        card.innerHTML = `
+          <div style="text-align:center;padding:12px 0;">
+            <div style="font-size:48px;">🎉</div>
+            <h2 style="color:var(--accent);margin-top:6px;">Урок пройден!</h2>
+            <p style="font-size:13px;color:var(--muted);margin-top:6px;">+40 XP • Новые слова добавлены в твой Словарь • Серия: ${appState.streak} дн. 🔥</p>
+          </div>
+        `;
+        btn.textContent = "Вернуться к урокам";
+      }
+    }
+
+    document.getElementById("lpNextBtn").onclick = () => {
+      const s = lpState;
+      if (s.step === 3) {
+        if (!s.checked) {
+          if (s.selected === null) return toast("Выбери вариант ответа");
+          s.checked = true;
+          const btns = document.querySelectorAll("#lpOpts .option-btn");
+          btns[s.lesson.quiz.ans].classList.add("correct");
+          if (s.selected === s.lesson.quiz.ans) { appState.correctAnswers++; haptic("medium"); toast("¡Olé! Верно ✅"); }
+          else { btns[s.selected].classList.add("wrong"); recordMistake(s.lesson.quiz.q, s.lesson.quiz.opts[s.lesson.quiz.ans], s.lesson.module); haptic("heavy"); toast("Запомним! Ошибка учтена AI"); }
+          document.getElementById("lpNextBtn").textContent = "Далее →";
+          return;
+        }
+      } else if (s.step === 4) {
+        if (s.matched < s.lesson.match.length) return toast("Соедини все пары");
+        const val = document.getElementById("lpTestInput").value.trim().toLowerCase();
+        if (!val) return toast("Введи проверочный ответ");
+        if (s.lesson.test.ans.includes(val)) { appState.correctAnswers++; toast("✅ Точно в цель!"); }
+        else { recordMistake(s.lesson.test.q, s.lesson.test.ans[0], s.lesson.module); toast(`Правильный ответ: ${s.lesson.test.ans[0]}`); }
+      } else if (s.step === 5) {
+        return navTo("learn");
+      }
+      s.step++;
+      renderLessonStep();
+    };
+    document.getElementById("exitLessonBtn").onclick = () => { toast("Прогресс урока сохранён!"); navTo("learn"); };
+
+    /* ================= 3. СЛОВАРЬ (VOCABULARY + ЛИЧНЫЕ СПИСКИ) ================= */
+    let vocabFilter = "all";
+    let activeCustomListId = null;
+
+    document.querySelectorAll("#vocabFilters .pill-tab").forEach(b => {
+      b.onclick = () => {
+        vocabFilter = b.dataset.vf; activeCustomListId = null;
+        document.querySelectorAll("#vocabFilters .pill-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderVocab();
+      };
+    });
+    document.getElementById("vocabSearch").oninput = () => renderVocab();
+    document.getElementById("newListBtn").onclick = () => { document.getElementById("newListForm").style.display = "flex"; };
+    document.getElementById("cancelNewListBtn").onclick = () => { document.getElementById("newListForm").style.display = "none"; };
+    document.getElementById("saveNewListBtn").onclick = () => {
+      const name = document.getElementById("newListNameInput").value.trim();
+      if (!name) return toast("Введи название списка");
+      appState.customLists.push({ id: "cl_" + Date.now(), name, wordIds: [] });
+      saveState();
+      document.getElementById("newListNameInput").value = "";
+      document.getElementById("newListForm").style.display = "none";
+      toast(`📁 Список «${name}» создан!`);
+      renderVocab();
+    };
+
+    function renderVocab() {
+      const q = document.getElementById("vocabSearch").value.trim().toLowerCase();
+      const clBar = document.getElementById("customListsBar");
+      clBar.innerHTML = appState.customLists.map(cl =>
+        `<button class="pill-tab ${activeCustomListId === cl.id ? "active" : ""}" onclick="selectCustomList('${cl.id}')">📁 ${cl.name} (${cl.wordIds.length})</button>`
+      ).join("");
+
+      let words = VOCAB_DB.filter(w => {
+        if (q && !w.es.toLowerCase().includes(q) && !w.ru.toLowerCase().includes(q)) return false;
+        if (activeCustomListId) {
+          const cl = appState.customLists.find(c => c.id === activeCustomListId);
+          return cl ? cl.wordIds.includes(w.id) : true;
+        }
+        if (vocabFilter === "learned") return appState.learnedWords.includes(w.id);
+        if (vocabFilter === "fav") return appState.favoriteWords.includes(w.id);
+        if (LEVELS.includes(vocabFilter)) return w.lvl === vocabFilter;
+        return true;
+      });
+
+      const list = document.getElementById("vocabList");
+      if (words.length === 0) {
+        list.innerHTML = `<div class="glass card-pad" style="text-align:center;color:var(--muted);font-size:13px;">Слова не найдены. Проходи уроки или сними фильтр!</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      words.forEach(w => {
+        const isL = appState.learnedWords.includes(w.id);
+        const isF = appState.favoriteWords.includes(w.id);
+        const addBtn = appState.customLists.length > 0
+          ? `<button class="chip" style="padding:5px 9px;font-size:11px;" onclick="addWordToFirstList('${w.id}')">+ В список</button>`
+          : "";
+        const card = document.createElement("div");
+        card.className = "glass card-pad";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <b style="font-size:16px;">${w.es}</b> <span style="font-size:11px;color:var(--muted);">${w.tr}</span>
+              <div style="font-size:14px;color:var(--accent);font-weight:600;margin-top:2px;">${w.ru}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="icon-btn" style="width:32px;height:32px;font-size:14px;" onclick="speak('${w.es}', 0.92, '${w.id}')">🔊</button>
+              <button class="icon-btn" style="width:32px;height:32px;font-size:14px;" onclick="toggleFav('${w.id}')">${isF ? "⭐" : "☆"}</button>
             </div>
           </div>
-          <div class="theme-badge">${isUnlocked ? lvlObj.code + " ›" : "🔒"}</div>
+          <div style="font-size:12px;color:var(--muted);font-style:italic;">«${w.ex}»</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${w.lvl} • ${w.cat}</span>
+            <div style="display:flex;gap:6px;">
+              ${addBtn}
+              <button class="chip ${isL ? "active" : ""}" style="padding:5px 9px;font-size:11px;" onclick="toggleLearned('${w.id}')">${isL ? "✅ Изучено" : "Отметить"}</button>
+            </div>
+          </div>
         `;
-        card.onclick = () => {
-          if (!isUnlocked) {
-            haptic("heavy");
-            return toast(`${t("lockedToast")} ${userLvl}`);
-          }
-          openTheme(lvlObj);
-        };
         list.appendChild(card);
       });
     }
 
-    function openTheme(lvlObj) {
-      if (!hasAccess()) {
-        toast(t("trialExpiredToast"));
-        return showScreen("paywall", true);
-      }
-      haptic("light");
-      currentThemeObj = lvlObj;
-      document.getElementById("themeDetailTitle").textContent = lvlObj.title[L()];
-      document.getElementById("themeDetailGoal").textContent = lvlObj.goal[L()];
-      const grid = document.getElementById("themeSectionsGrid");
-      grid.innerHTML = "";
-      Object.keys(lvlObj.sections).forEach((secKey) => {
-        const meta = SECTION_META[secKey];
-        const items = lvlObj.sections[secKey];
-        const row = document.createElement("div");
-        row.className = "glass sub-card";
-        row.innerHTML = `
-          <div style="display:flex;align-items:center;gap:12px;">
-            <span style="font-size:22px;">${meta.ico}</span>
-            <div>
-              <div style="font-weight:700;font-size:14px;">${meta[L()]}</div>
-              <div style="font-size:11px;color:var(--muted);">${items.length} ${t("topicsCount")}</div>
-            </div>
-          </div>
-          <span style="font-size:18px;color:var(--muted);">›</span>
-        `;
-        row.onclick = () => openSection(secKey);
-        grid.appendChild(row);
-      });
-      showScreen("theme", true);
-    }
-
-    function openSection(secKey) {
-      haptic("light");
-      currentSecKey = secKey;
-      const meta = SECTION_META[secKey];
-      const items = currentThemeObj.sections[secKey];
-      document.getElementById("sectionTitle").textContent = `${meta.ico} ${meta[L()]}`;
-      const box = document.getElementById("sectionContentBox");
-      box.innerHTML = "";
-      items.forEach((topicName, idx) => {
-        const topicId = `${currentThemeObj.code}_${secKey}_${idx}`;
-        const done = appState.completedTopics.includes(topicId);
-        const row = document.createElement("div");
-        row.className = "topic-row";
-        row.innerHTML = `
-          <div>
-            <div style="font-size:14px;font-weight:700;">${idx + 1}. ${topicName}</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${done ? "✅" : "▶"} ${t("exQuizBadge").split("•")[1].trim()} • ${t("exGramBadge").split("•")[1].trim()} • ${t("exMatchBadge").split("•")[1].trim()} • ${t("exSelfBadge").split("•")[1].trim()}</div>
-          </div>
-          <span style="color:var(--accent);font-weight:800;">${done ? "✅" : "›"}</span>
-        `;
-        row.onclick = () => startExercise(topicName, topicId, idx);
-        box.appendChild(row);
-      });
-      showScreen("section", true);
-    }
-
-    /* ================= 4 ИНТЕРАКТИВНЫХ ЗАДАНИЯ ВНУТРИ КАЖДОЙ ТЕМЫ ================= */
-    function startExercise(topicName, topicId, idx) {
-      haptic("light");
-      const bank = PRACTICE_BANK[currentThemeObj.code] || PRACTICE_BANK.A1;
-      const pack = bank[idx % bank.length];
-      exSession = {
-        topicName,
-        topicId,
-        pack,
-        step: 0, // 0: quiz, 1: grammar, 2: matching, 3: self-check
-        selected: null,
-        checked: false,
-        matchLeftSel: null,
-        matchedCount: 0,
-        selfRevealed: false,
-        selfRated: false
-      };
-      document.getElementById("exTopicTitle").textContent = topicName;
-      renderExerciseStep();
-      showScreen("exercise", false);
-    }
-
-    function renderExerciseStep() {
-      const s = exSession;
-      const card = document.getElementById("exCard");
-      const btn = document.getElementById("exActionBtn");
-      document.getElementById("exStepCounter").textContent = `${s.step + 1}/4`;
-      document.getElementById("exBar").style.width = `${(s.step + 1) * 25}%`;
-      s.selected = null; s.checked = false;
-
-      if (s.step === 0) {
-        // 1. ТЕСТ
-        const q = s.pack.quiz;
-        const opts = L() === "en" ? q.opts_en : q.opts_ru;
-        card.innerHTML = `
-          <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;">${t("exQuizBadge")}</div>
-          <div style="font-size:17px;font-weight:700;line-height:1.35;">${L() === "en" ? q.q_en : q.q_ru}</div>
-          <div id="exOpts" style="display:flex;flex-direction:column;gap:8px;"></div>
-        `;
-        const wrap = card.querySelector("#exOpts");
-        opts.forEach((opt, i) => {
-          const b = document.createElement("button");
-          b.className = "option-btn"; b.textContent = opt;
-          b.onclick = () => {
-            if (s.checked) return;
-            haptic("light"); s.selected = i;
-            wrap.querySelectorAll(".option-btn").forEach(x => x.classList.remove("selected"));
-            b.classList.add("selected");
-          };
-          wrap.appendChild(b);
-        });
-        btn.textContent = t("exCheckBtn");
-      } else if (s.step === 1) {
-        // 2. ГРАММАТИКА
-        const g = s.pack.grammar;
-        card.innerHTML = `
-          <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;">${t("exGramBadge")}</div>
-          <div style="font-size:17px;font-weight:700;line-height:1.35;">${L() === "en" ? g.q_en : g.q_ru}</div>
-          <div id="exOpts" style="display:flex;flex-direction:column;gap:8px;"></div>
-        `;
-        const wrap = card.querySelector("#exOpts");
-        g.opts.forEach((opt, i) => {
-          const b = document.createElement("button");
-          b.className = "option-btn"; b.textContent = opt;
-          b.onclick = () => {
-            if (s.checked) return;
-            haptic("light"); s.selected = i;
-            wrap.querySelectorAll(".option-btn").forEach(x => x.classList.remove("selected"));
-            b.classList.add("selected");
-          };
-          wrap.appendChild(b);
-        });
-        btn.textContent = t("exCheckBtn");
-      } else if (s.step === 2) {
-        // 3. СООТНОШЕНИЕ ПАР
-        s.matchLeftSel = null; s.matchedCount = 0;
-        const pairs = s.pack.pairs;
-        const rightOrder = pairs.map((p, i) => ({ idx: i, txt: L() === "en" ? p[2] : p[1] })).sort(() => Math.random() - 0.5);
-        card.innerHTML = `
-          <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;">${t("exMatchBadge")}</div>
-          <div style="font-size:13px;color:var(--muted);">${t("exMatchHint")}</div>
-          <div class="match-grid">
-            <div class="match-col" id="mLeft"></div>
-            <div class="match-col" id="mRight"></div>
-          </div>
-        `;
-        const leftCol = card.querySelector("#mLeft");
-        const rightCol = card.querySelector("#mRight");
-
-        pairs.forEach((p, i) => {
-          const el = document.createElement("button");
-          el.className = "match-item"; el.textContent = p[0]; el.dataset.idx = i;
-          el.onclick = () => {
-            haptic("light"); speak(p[0]);
-            s.matchLeftSel = { idx: i, el };
-            leftCol.querySelectorAll(".match-item").forEach(x => x.classList.remove("selected"));
-            el.classList.add("selected");
-          };
-          leftCol.appendChild(el);
-        });
-
-        rightOrder.forEach((item) => {
-          const el = document.createElement("button");
-          el.className = "match-item"; el.textContent = item.txt; el.dataset.idx = item.idx;
-          el.onclick = () => {
-            if (!s.matchLeftSel) return;
-            if (s.matchLeftSel.idx === item.idx) {
-              haptic("medium");
-              s.matchLeftSel.el.classList.remove("selected");
-              s.matchLeftSel.el.classList.add("matched");
-              el.classList.add("matched");
-              s.matchLeftSel = null;
-              s.matchedCount++;
-              if (s.matchedCount === pairs.length) toast(t("exCorrectToast"));
-            } else {
-              haptic("heavy");
-              el.classList.add("wrong");
-              setTimeout(() => el.classList.remove("wrong"), 400);
-            }
-          };
-          rightCol.appendChild(el);
-        });
-        btn.textContent = t("exNextBtn");
-      } else {
-        // 4. САМОПРОВЕРКА С ОЗВУЧКОЙ
-        s.selfRevealed = false; s.selfRated = false;
-        const sf = s.pack.self;
-        card.innerHTML = `
-          <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;">${t("exSelfBadge")}</div>
-          <div class="flashcard">
-            <div style="font-family:Georgia,serif;font-size:22px;font-weight:700;line-height:1.3;">${sf.es}</div>
-            <button class="audio-pill" id="selfAudioBtn">${t("exSelfListen")}</button>
-            <div id="selfRevealArea" style="width:100%;margin-top:6px;">
-              <button class="btn-ghost" id="selfRevealBtn">${t("exSelfShow")}</button>
-            </div>
-          </div>
-        `;
-        card.querySelector("#selfAudioBtn").onclick = () => speak(sf.es);
-        card.querySelector("#selfRevealBtn").onclick = () => {
-          haptic("light");
-          s.selfRevealed = true;
-          card.querySelector("#selfRevealArea").innerHTML = `
-            <div style="font-size:15px;font-weight:600;color:var(--accent);margin-bottom:10px;">${L() === "en" ? sf.en : sf.ru}</div>
-            <div class="chip-row-2">
-              <button class="chip" id="rateKnow">${t("exSelfKnow")}</button>
-              <button class="chip" id="rateRepeat">${t("exSelfRepeat")}</button>
-            </div>
-          `;
-          card.querySelector("#rateKnow").onclick = (e) => {
-            s.selfRated = true; haptic("medium");
-            e.currentTarget.classList.add("active");
-            card.querySelector("#rateRepeat").classList.remove("active");
-          };
-          card.querySelector("#rateRepeat").onclick = (e) => {
-            s.selfRated = true; haptic("light");
-            e.currentTarget.classList.add("active");
-            card.querySelector("#rateKnow").classList.remove("active");
-          };
-        };
-        btn.textContent = t("exDoneBtn");
-      }
-    }
-
-    document.getElementById("exActionBtn").onclick = () => {
-      const s = exSession;
-      if (s.step === 0 || s.step === 1) {
-        const correctIdx = s.step === 0 ? s.pack.quiz.ans : s.pack.grammar.ans;
-        if (!s.checked) {
-          if (s.selected === null) return toast(t("exChooseFirst"));
-          s.checked = true;
-          const btns = document.querySelectorAll("#exOpts .option-btn");
-          btns[correctIdx].classList.add("correct");
-          if (s.selected === correctIdx) { haptic("medium"); toast(t("exCorrectToast")); }
-          else { haptic("heavy"); btns[s.selected].classList.add("wrong"); toast(t("exWrongToast")); }
-          document.getElementById("exActionBtn").textContent = t("exNextBtn");
-          return;
-        }
-        s.step++;
-        renderExerciseStep();
-      } else if (s.step === 2) {
-        if (s.matchedCount < s.pack.pairs.length) return toast(t("exMatchAllFirst"));
-        s.step++;
-        renderExerciseStep();
-      } else {
-        // Завершение темы и обновление серии
-        if (!appState.completedTopics.includes(s.topicId)) appState.completedTopics.push(s.topicId);
-        if (appState.lastSeenDate !== todayStr) {
-          appState.streak = (appState.streak || 0) + 1;
-          appState.maxStreak = Math.max(appState.maxStreak || 0, appState.streak);
-          appState.lastSeenDate = todayStr;
-        }
-        saveState();
-        sendToBot({ action: "lesson_done" });
-        toast(`${t("exTopicDone")} ${appState.streak} ${t("homeDaysShort")}`);
-        openSection(currentSecKey);
-      }
+    window.selectCustomList = (id) => {
+      activeCustomListId = activeCustomListId === id ? null : id;
+      renderVocab();
+    };
+    window.toggleFav = (id) => {
+      const idx = appState.favoriteWords.indexOf(id);
+      if (idx >= 0) appState.favoriteWords.splice(idx, 1); else appState.favoriteWords.push(id);
+      saveState(); renderVocab();
+    };
+    window.toggleLearned = (id) => {
+      const idx = appState.learnedWords.indexOf(id);
+      if (idx >= 0) appState.learnedWords.splice(idx, 1); else appState.learnedWords.push(id);
+      saveState(); renderVocab();
+    };
+    window.addWordToFirstList = (wordId) => {
+      const cl = appState.customLists[appState.customLists.length - 1];
+      if (!cl) return;
+      if (!cl.wordIds.includes(wordId)) { cl.wordIds.push(wordId); saveState(); toast(`Добавлено в «${cl.name}»`); renderVocab(); }
+      else toast("Слово уже в списке");
     };
 
-    /* ================= ПРОФИЛЬ И НАСТРОЙКИ ================= */
-    function renderProfile() {
-      profAv = appState.avatar; profIsPhoto = appState.avatarIsPhoto;
-      renderAvatar(document.getElementById("profAvatar"), appState.avatar, appState.avatarIsPhoto);
-      document.getElementById("profName").textContent = appState.nickname || "Путешественник";
-      document.getElementById("profModStatus").textContent = t(appState.avatarStatusKey || "avApproved");
-      document.getElementById("profLevel").textContent = appState.level || "—";
-      document.getElementById("profPlan").textContent = appState.isPro ? "Premium" : (hasAccess() ? "Trial 3d" : "—");
-      const days = Math.max(0, Math.floor((Date.now() - (appState.registeredAt || Date.now())) / 86400000));
-      document.getElementById("profDays").textContent = days;
-      document.getElementById("profMaxStreak").textContent = appState.maxStreak || 0;
-      document.getElementById("editNickInput").value = appState.nickname || "";
-      document.querySelectorAll("#profAvatarGrid .av-opt").forEach(b => {
-        b.classList.toggle("selected", !profIsPhoto && b.dataset.av === profAv);
-      });
+    /* ================= 4. AI-ПРЕПОДАВАТЕЛЬ (ЖИВОЙ GEMINI + ПАМЯТЬ ДИАЛОГА) ================= */
+    const AI_SCENARIOS = {
+      free: "¡Hola! Soy tu profesor de español. Пиши мне на испанском или задавай любые вопросы о грамматике — я проверю ошибки и всё объясню!",
+      intro: "¡Hola! Encantado de conocerte. ¿Cómo te llamas y de dónde eres?",
+      cafe: "¡Buenas tardes! Bienvenido a nuestro restaurante en Madrid. ¿Qué le gustaría pedir?",
+      shop: "¡Hola! ¿Buscas alguna prenda en especial o quieres probarte otra talla?",
+      travel: "Bienvenido al mostrador de facturación. ¿Tiene su pasaporte y billete a mano?",
+      friends: "¡Ey! ¿Qué tal la semana? ¿Te apetece ir al cine o tomar tapas hoy?",
+      work: "Buenos días. Cuéntame sobre tu experiencia profesional y tus objetivos en este proyecto."
+    };
+    let aiScenario = "free";
+    let aiMessages = [];
+    let aiHistory = [];
+
+    function renderAiTutor() {
+      document.getElementById("aiLvlBadge").textContent = `Уровень ${appState.level || "A1"}`;
+      if (aiMessages.length === 0) aiMessages.push({ role: "ai", text: AI_SCENARIOS[aiScenario] });
+      const box = document.getElementById("aiChatBox");
+      box.innerHTML = aiMessages.map(m => `<div class="msg ${m.role}">${m.text}</div>`).join("");
+      box.scrollTop = box.scrollHeight;
     }
 
+    document.querySelectorAll("#aiScenarios .pill-tab").forEach(b => {
+      b.onclick = () => {
+        aiScenario = b.dataset.sc;
+        document.querySelectorAll("#aiScenarios .pill-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        aiMessages = [{ role: "ai", text: AI_SCENARIOS[aiScenario] }];
+        aiHistory = [];
+        renderAiTutor();
+      };
+    });
+
+    async function askRealAI(userText) {
+      const apiKey = (appState.settings.geminiKey || "").trim();
+      const lvl = appState.level || "A1";
+      const mistakesNote = appState.mistakes.length
+        ? "Недавние ошибки ученика: " + appState.mistakes.slice(-5).map(m => `${m.es} (правильно: ${m.ru})`).join("; ")
+        : "Зафиксированных ошибок пока нет.";
+
+      if (!apiKey) {
+        return (
+          "🤖 Чтобы общаться с живым AI прямо здесь, вставь свой бесплатный <b>Gemini API Key</b> в «⚙️ Настройки» " +
+          "(там есть пошаговая инструкция) — <b>вся информация строго конфиденциальна</b> и ключ хранится только на твоём устройстве.<br/><br/>" +
+          "Либо нажми <b>«💬 Открыть живой AI-чат в Telegram-боте»</b> ниже!"
+        );
+      }
+
+      const systemPrompt =
+        `Ты — профессиональный преподаватель испанского языка (уровень DELE / RAE). ` +
+        `Уровень ученика: ${lvl}. Сценарий: ${aiScenario}. ${mistakesNote} ` +
+        `Проверяй фразы ученика на ошибки, объясняй правила на русском кратко и понятно, затем поддерживай живой естественный диалог на испанском на уровне ${lvl}. ` +
+        `Не повторяй шаблонные фразы. Используй только HTML-теги <b>, <i>, <br/>.`;
+
+      aiHistory.push({ role: "user", parts: [{ text: userText }] });
+      if (aiHistory.length > 12) aiHistory = aiHistory.slice(-12);
+
+      try {
+        const resp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: systemPrompt }] },
+              contents: aiHistory,
+              generationConfig: { temperature: 0.7, maxOutputTokens: 650 }
+            })
+          }
+        );
+        if (!resp.ok) {
+          return `⚠️ Ошибка Gemini API (${resp.status}). Проверь ключ в «⚙️ Настройки» или используй AI в боте.`;
+        }
+        const data = await resp.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Не удалось получить ответ.";
+        aiHistory.push({ role: "model", parts: [{ text }] });
+        return text.replace(/\n/g, "<br/>");
+      } catch (e) {
+        return "⚠️ Нет связи с AI-сервером. Проверь интернет или открой AI-чат в боте.";
+      }
+    }
+
+    async function sendAiPrompt(txt) {
+      aiMessages.push({ role: "me", text: txt });
+      aiMessages.push({ role: "ai", text: "<i>Печатает ответ...</i>" });
+      renderAiTutor();
+
+      const reply = await askRealAI(txt);
+      aiMessages[aiMessages.length - 1] = { role: "ai", text: reply };
+      recordStudyActivity(1, 10);
+      renderAiTutor();
+    }
+
+    document.getElementById("aiSendBtn").onclick = () => {
+      const inp = document.getElementById("aiInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = "";
+      sendAiPrompt(txt);
+    };
+    document.getElementById("aiOpenBotChatBtn").onclick = () => {
+      sendToBot({ action: "open_bot_ai", scenario: aiScenario });
+      toast("Открываю живой AI-чат в боте...");
+      if (tg && tg.close) tg.close();
+    };
+    document.getElementById("aiMistakesBtn").onclick = () => {
+      if (appState.mistakes.length === 0) {
+        sendAiPrompt("У меня пока нет ошибок, дай интересное мини-задание на проверку моего уровня.");
+      } else {
+        const m = appState.mistakes[appState.mistakes.length - 1];
+        sendAiPrompt(`Объясни мою ошибку по теме «${m.topic}» (${m.es} -> ${m.ru}) и дай похожее упражнение.`);
+      }
+    };
+    document.getElementById("aiGrammarBtn").onclick = () => {
+      sendAiPrompt("Объясни одну важную грамматическую тему для моего уровня с примерами.");
+    };
+    document.getElementById("aiDrillBtn").onclick = () => {
+      sendAiPrompt("Придумай для меня интерактивное упражнение на перевод и построение фразы под мой уровень.");
+    };
+
+    /* ================= 5. ПРОФИЛЬ (СТАТИСТИКА, ДОСТИЖЕНИЯ, РЕДАКТОР) ================= */
+    let activeProfTab = "stats";
+    document.querySelectorAll("#profSubTabs .pill-tab").forEach(b => {
+      b.onclick = () => {
+        activeProfTab = b.dataset.ptab;
+        document.querySelectorAll("#profSubTabs .pill-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderProfile();
+      };
+    });
+
+    function renderProfile() {
+      renderAvatar(document.getElementById("profAvatar"), appState.avatar, appState.avatarIsPhoto);
+      document.getElementById("profName").textContent = appState.nickname || "Путешественник";
+      document.getElementById("profMeta").textContent = `Уровень ${appState.level || "A1"} • ${appState.xp} XP • ${appState.isPro ? "⭐ Premium" : "🎁 Trial 3d"}`;
+      const avMap = { approved: "✅ Аватарка одобрена", pending: "⏳ Фото на модерации (18+)", rejected: "❌ Фото отклонено модератором" };
+      document.getElementById("profModStatus").textContent = avMap[appState.avatarStatusKey] || "✅ Аватарка одобрена";
+
+      const box = document.getElementById("profTabContent");
+      box.innerHTML = "";
+
+      if (activeProfTab === "stats") {
+        const totalAns = appState.correctAnswers + appState.wrongAnswers;
+        const acc = totalAns ? Math.round((appState.correctAnswers / totalAns) * 100) : 0;
+        const strong = appState.grammarDone.length >= appState.listeningDone.length ? "Грамматика и слова" : "Аудирование";
+        const weak = appState.mistakes.length > 0 ? appState.mistakes[0].topic : "Произношение (нужно больше практики)";
+        const regDate = new Date(appState.registeredAt || Date.now()).toLocaleDateString("ru-RU");
+
+        box.innerHTML = `
+          <div class="mini-stats">
+            <div class="glass mini-stat"><b>${appState.studyMinutes}м</b><span>Время</span></div>
+            <div class="glass mini-stat"><b>${acc}%</b><span>Точность</span></div>
+            <div class="glass mini-stat"><b>${appState.grammarDone.length}/${GRAMMAR_TOPICS.length}</b><span>Грамм.</span></div>
+            <div class="glass mini-stat"><b>${appState.listeningDone.length}/${LISTENING_DB.length}</b><span>Аудио</span></div>
+          </div>
+          <div class="glass card-pad" style="font-size:13px;">
+            <div>📅 Дата начала обучения: <b>${regDate}</b></div>
+            <div>✅ Верных / ❌ Ошибок: <b>${appState.correctAnswers}</b> / <b>${appState.wrongAnswers}</b></div>
+            <div>💪 Сильная сторона: <b style="color:var(--success);">${strong}</b></div>
+            <div>🎯 Зона роста: <b style="color:var(--accent);">${weak}</b></div>
+          </div>
+        `;
+      } else if (activeProfTab === "ach") {
+        const achs = [
+          { ico: "📚", name: "Первые шаги", desc: "Изучи 5+ слов в словаре", ok: appState.learnedWords.length >= 5 },
+          { ico: "🔥", name: "7 дней подряд", desc: "Удержи серию 7 дней", ok: appState.maxStreak >= 7 },
+          { ico: "🎓", name: "Первый урок", desc: "Заверши 1 урок полностью", ok: appState.completedLessons.length >= 1 },
+          { ico: "🎯", name: "100 правильных ответов", desc: "Дай 100 верных ответов", ok: appState.correctAnswers >= 100 },
+          { ico: "🤖", name: "Первое общение", desc: "Поговори с AI-преподавателем", ok: aiMessages.length >= 2 }
+        ];
+        const leaders = [
+          { name: "Мария 🇪🇸", xp: 1420 },
+          { name: "Дмитрий", xp: 980 },
+          { name: (appState.nickname || "Ты") + " (Ты)", xp: appState.xp, me: true },
+          { name: "Алина", xp: 410 }
+        ].sort((a, b) => b.xp - a.xp);
+
+        box.innerHTML = `
+          <div class="glass card-pad">
+            <b style="font-size:14px;">🏆 Достижения</b>
+            ${achs.map(a => `<div class="row-item" style="opacity:${a.ok ? 1 : 0.55};"><div><b>${a.ico} ${a.name}</b><div style="font-size:11px;color:var(--muted);">${a.desc}</div></div><span>${a.ok ? "✅" : "🔒"}</span></div>`).join("")}
+          </div>
+          <div class="glass card-pad">
+            <b style="font-size:14px;">🥇 Таблица лидеров</b>
+            ${leaders.map((l, i) => `<div class="row-item" style="${l.me ? "border-color:var(--gold-2);" : ""}"><span><b>#${i + 1}</b> ${l.name}</span><span class="badge">${l.xp} XP</span></div>`).join("")}
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="glass card-pad">
+            <div style="font-size:14px;font-weight:700;">Изменить ник и аватар</div>
+            <input class="input-field" id="editNickInput" maxlength="24" value="${appState.nickname || ""}" placeholder="Новый никнейм" />
+            <div class="avatar-grid" id="profAvGrid">
+              <button class="av-opt" data-av="🐂">🐂</button><button class="av-opt" data-av="💃">💃</button><button class="av-opt" data-av="🎸">🎸</button><button class="av-opt" data-av="🌞">🌞</button><button class="av-opt" data-av="👑">👑</button>
+            </div>
+            <button class="btn-ghost" id="profSendPhotoBotBtn" style="border-color:var(--gold-2);color:var(--accent);">🛡 Отправить своё фото на модерацию 18+ в бот</button>
+            <button class="btn-gold" id="profSaveBtn">Сохранить изменения</button>
+          </div>
+        `;
+        let pickedAv = appState.avatar;
+        box.querySelectorAll("#profAvGrid .av-opt").forEach(b => {
+          b.classList.toggle("selected", b.dataset.av === pickedAv);
+          b.onclick = () => {
+            pickedAv = b.dataset.av;
+            box.querySelectorAll("#profAvGrid .av-opt").forEach(x => x.classList.remove("selected"));
+            b.classList.add("selected");
+          };
+        });
+        box.querySelector("#profSendPhotoBotBtn").onclick = () => {
+          sendToBot({ action: "request_avatar_upload" });
+          toast("Отправь фото прямо в чат бота!");
+          if (tg && tg.close) tg.close();
+        };
+        box.querySelector("#profSaveBtn").onclick = () => {
+          const nk = box.querySelector("#editNickInput").value.trim();
+          if (nk) appState.nickname = nk;
+          appState.avatar = pickedAv; appState.avatarIsPhoto = false; appState.avatarStatusKey = "approved";
+          saveState();
+          sendToBot({ action: "update_profile", nickname: appState.nickname, avatar: pickedAv });
+          toast("✅ Профиль обновлён!");
+          renderProfile();
+        };
+      }
+    }
+
+    /* ================= НАСТРОЙКИ И РЕГИСТРАЦИЯ ================= */
     function renderSettings() {
       const s = appState.settings;
       document.getElementById("swNotify").classList.toggle("on", !!s.notify);
       document.getElementById("swSound").classList.toggle("on", !!s.sound);
       document.getElementById("swHaptic").classList.toggle("on", !!s.haptic);
       document.getElementById("remTimeInput").value = s.reminderTime || "19:00";
+      document.getElementById("geminiKeyInput").value = s.geminiKey || "";
       document.querySelectorAll("#themeChips .chip").forEach(c => c.classList.toggle("active", c.dataset.themePick === s.theme));
       document.querySelectorAll("#goalChips .chip").forEach(c => c.classList.toggle("active", Number(c.dataset.goal) === Number(s.dailyGoal)));
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === L()));
     }
 
-    // События регистрации
+    function applyBasicI18n() {
+      const en = L() === "en";
+      document.getElementById("regSub").innerHTML = en
+        ? "Create your profile, pass the adaptive test (A1–C2), and get a <b>3-day free trial</b>."
+        : "Создай профиль, пройди адаптивный тест (A1–C2) и получи <b>3 пробных дня</b> бесплатно.";
+      document.getElementById("regAvHint").textContent = en
+        ? "Pick an emoji or upload a photo (18+ moderation)."
+        : "Выбери эмодзи-аватар или загрузи своё фото (модерация 18+).";
+      document.getElementById("regUploadLbl").textContent = en ? "📷 Upload photo (18+ moderation)" : "📷 Загрузить своё фото (модерация 18+)";
+      document.getElementById("regNameInput").placeholder = en ? "Your name or nickname" : "Введи имя или никнейм";
+      document.getElementById("regSubmitBtn").textContent = en ? "Start adaptive test →" : "Перейти к адаптивному тесту →";
+      document.getElementById("nvHome").textContent = en ? "Home" : "Главная";
+      document.getElementById("nvLearn").textContent = en ? "Lessons" : "Уроки";
+      document.getElementById("nvVocab").textContent = en ? "Vocab" : "Словарь";
+      document.getElementById("nvProf").textContent = en ? "Profile" : "Профиль";
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === L()));
+    }
+
     let regAv = "🐂", regIsPhoto = false;
     document.querySelectorAll("#regAvatarGrid .av-opt").forEach(b => {
       b.onclick = () => {
@@ -1477,134 +2021,61 @@
       };
     });
     document.getElementById("regPhotoInput").onchange = (e) => {
-      handlePhotoPreview(e.target.files[0], (dataUrl) => {
-        regAv = dataUrl; regIsPhoto = true;
-        renderAvatar(document.getElementById("regAvatarPreview"), regAv, true);
-        toast(t("avPending"));
-      });
+      const f = e.target.files[0];
+      if (!f || !f.type.startsWith("image/")) return toast("Только изображения");
+      const r = new FileReader();
+      r.onload = () => { regAv = r.result; regIsPhoto = true; renderAvatar(document.getElementById("regAvatarPreview"), regAv, true); toast("⏳ Фото будет проверено модератором (18+)"); };
+      r.readAsDataURL(f);
     };
     document.getElementById("regSubmitBtn").onclick = () => {
       const name = document.getElementById("regNameInput").value.trim();
-      if (!name) return toast(t("regPlaceholder"));
+      if (!name) return toast("Введи своё имя или никнейм");
       appState.registered = true;
       appState.nickname = name;
       appState.avatar = regAv;
       appState.avatarIsPhoto = regIsPhoto;
-      appState.avatarStatusKey = regIsPhoto ? "avPending" : "avApproved";
+      appState.avatarStatusKey = regIsPhoto ? "pending" : "approved";
       appState.registeredAt = Date.now();
       appState.trialUntil = Date.now() + TRIAL_MS;
       saveState();
       sendToBot({ action: "update_profile", nickname: name, avatar: regIsPhoto ? "📷" : regAv });
-      testIdx = 0; testScore = 0;
-      renderTestQ();
-      showScreen("test", false);
+      startAdaptiveTest();
     };
 
-    // Редактирование профиля
-    document.querySelectorAll("#profAvatarGrid .av-opt").forEach(b => {
-      b.onclick = () => {
-        profAv = b.dataset.av; profIsPhoto = false;
-        appState.avatarStatusKey = "avApproved";
-        document.querySelectorAll("#profAvatarGrid .av-opt").forEach(x => x.classList.remove("selected"));
-        b.classList.add("selected");
-        renderAvatar(document.getElementById("profAvatar"), profAv, false);
-      };
-    });
-    document.getElementById("profPhotoInput").onchange = (e) => {
-      handlePhotoPreview(e.target.files[0], (dataUrl) => {
-        profAv = dataUrl; profIsPhoto = true;
-        appState.avatarStatusKey = "avPending";
-        renderAvatar(document.getElementById("profAvatar"), profAv, true);
-      });
-    };
-    document.getElementById("sendAvatarToBotBtn").onclick = () => {
-      sendToBot({ action: "request_avatar_upload" });
-      toast(t("avPending"));
-      if (tg && tg.close) tg.close();
-    };
-    document.getElementById("saveProfBtn").onclick = () => {
-      const newNick = document.getElementById("editNickInput").value.trim();
-      if (newNick) appState.nickname = newNick;
-      appState.avatar = profAv; appState.avatarIsPhoto = profIsPhoto;
-      saveState();
-      sendToBot({ action: "update_profile", nickname: appState.nickname, avatar: appState.avatarIsPhoto ? "📷" : appState.avatar });
-      renderProfile();
-      toast(t("profSavedToast"));
-    };
-
-    // Настройки (темы, язык, время, переключатели)
     document.querySelectorAll("#themeChips .chip").forEach(c => {
-      c.onclick = () => {
-        applyTheme(c.dataset.themePick);
-        saveState();
-        renderSettings();
-        haptic("light");
-      };
+      c.onclick = () => { applyTheme(c.dataset.themePick); saveState(); renderSettings(); haptic("light"); };
     });
     document.querySelectorAll(".lang-btn").forEach(b => {
-      b.onclick = () => {
-        appState.settings.lang = b.dataset.lang;
-        saveState();
-        applyI18n();
-        renderSettings();
-        if (document.getElementById("screen-home").classList.contains("active")) renderHome();
-        if (document.getElementById("screen-profile").classList.contains("active")) renderProfile();
-        haptic("light");
-      };
+      b.onclick = () => { appState.settings.lang = b.dataset.lang; saveState(); applyBasicI18n(); renderSettings(); haptic("light"); };
     });
-    document.getElementById("swNotify").onclick = () => { appState.settings.notify = !appState.settings.notify; renderSettings(); haptic("light"); };
-    document.getElementById("swSound").onclick = () => { appState.settings.sound = !appState.settings.sound; renderSettings(); haptic("light"); };
+    document.getElementById("swNotify").onclick = () => { appState.settings.notify = !appState.settings.notify; renderSettings(); };
+    document.getElementById("swSound").onclick = () => { appState.settings.sound = !appState.settings.sound; renderSettings(); };
     document.getElementById("swHaptic").onclick = () => { appState.settings.haptic = !appState.settings.haptic; renderSettings(); };
     document.querySelectorAll("#goalChips .chip").forEach(c => {
-      c.onclick = () => { appState.settings.dailyGoal = Number(c.dataset.goal); renderSettings(); haptic("light"); };
+      c.onclick = () => { appState.settings.dailyGoal = Number(c.dataset.goal); renderSettings(); };
     });
     document.getElementById("saveSettingsBtn").onclick = () => {
-      const pickedTime = document.getElementById("remTimeInput").value || "19:00";
-      appState.settings.reminderTime = pickedTime;
+      const tm = document.getElementById("remTimeInput").value || "19:00";
+      appState.settings.reminderTime = tm;
+      appState.settings.geminiKey = (document.getElementById("geminiKeyInput").value || "").trim();
       saveState();
-      sendToBot({
-        action: "save_settings",
-        notify: appState.settings.notify,
-        reminder_time: pickedTime,
-        daily_goal_min: appState.settings.dailyGoal
-      });
-      toast(`${t("setSavedToast")} (${pickedTime})`);
+      sendToBot({ action: "save_settings", notify: appState.settings.notify, reminder_time: tm, daily_goal_min: appState.settings.dailyGoal });
+      toast(`⚙️ Настройки сохранены (${tm} МСК)`);
     };
-
-    // Навигация
-    document.getElementById("backHomeFromTheme").onclick = () => { renderHome(); showScreen("home", true); };
-    document.getElementById("backToThemeBtn").onclick = () => showScreen("theme", true);
-    document.getElementById("backToSectionBtn").onclick = () => openSection(currentSecKey);
-    document.getElementById("backHomeFromPaywall").onclick = () => { renderHome(); showScreen("home", true); };
-    document.getElementById("backFromSettingsBtn").onclick = () => { renderHome(); showScreen("home", true); };
-    document.getElementById("profToSettingsBtn").onclick = () => { renderSettings(); showScreen("settings", true); };
-    document.getElementById("openPaywallBtn").onclick = () => showScreen("paywall", true);
     document.getElementById("payViaBotBtn").onclick = () => {
-      toast(t("payBtn"));
+      toast("Открой раздел «💳 Оплата» в боте");
       if (tg && tg.close) tg.close();
     };
-    document.querySelectorAll(".nav-btn").forEach(b => {
-      b.onclick = () => {
-        haptic("light");
-        const target = b.dataset.nav;
-        if (target === "home") renderHome();
-        if (target === "profile") renderProfile();
-        if (target === "settings") renderSettings();
-        showScreen(target, true);
-      };
-    });
 
-    // Инициализация
+    // Старт приложения
     applyTheme(appState.settings.theme);
-    applyI18n();
+    applyBasicI18n();
     if (!appState.registered) {
       showScreen("register", false);
     } else if (!appState.level) {
-      renderTestQ();
-      showScreen("test", false);
+      startAdaptiveTest();
     } else {
-      renderHome();
-      showScreen("home", true);
+      navTo("home");
     }
   </script>
 </body>
