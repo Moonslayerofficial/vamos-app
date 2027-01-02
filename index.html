@@ -77,6 +77,55 @@
       --shadow: 0 12px 28px rgba(100, 62, 30, 0.12);
     }
 
+    /* Новогодний стиль */
+    html[data-theme="newyear"] {
+      --bg-base: #071A19;
+      --bg-grad: radial-gradient(circle at 82% 10%, rgba(251, 191, 36, 0.30) 0%, transparent 42%),
+                 radial-gradient(circle at 16% 82%, rgba(220, 38, 38, 0.34) 0%, transparent 46%),
+                 radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.22) 0%, transparent 55%),
+                 linear-gradient(175deg, #0B2A2B 0%, #0A1E24 48%, #071216 100%);
+      --card-bg: linear-gradient(145deg, rgba(255, 245, 214, 0.10) 0%, rgba(12, 42, 40, 0.72) 50%, rgba(7, 22, 24, 0.86) 100%);
+      --glass-border: rgba(253, 224, 71, 0.28);
+      --input-bg: rgba(0, 0, 0, 0.42);
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --nav-bg: rgba(7, 22, 24, 0.95);
+      --text: #F8FAFC;
+      --muted: rgba(226, 242, 238, 0.72);
+      --accent: #FDE047;
+      --accent-2: #EAB308;
+      --accent-text: #1B1404;
+      --crimson-1: #DC2626;
+      --crimson-2: #991B1B;
+      --success: #34D399;
+      --danger: #F87171;
+      --shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .snow-layer {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; display: none;
+    }
+    html[data-theme="newyear"] .snow-layer { display: block; }
+    .snowflake {
+      position: absolute; top: -18px; color: rgba(255, 255, 255, 0.75);
+      user-select: none; animation: snowFall linear infinite;
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(105vh) translateX(26px) rotate(360deg); opacity: 0; }
+    }
+
+    .plan-card {
+      padding: 13px 14px; border-radius: 16px; border: 1.5px solid var(--glass-border);
+      background: var(--pill-bg); cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; transition: 0.16s;
+    }
+    .plan-card.selected {
+      border-color: var(--accent); background: rgba(251, 224, 162, 0.16);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       min-height: 100vh; width: 100%; background: var(--bg-base); color: var(--text);
@@ -245,6 +294,7 @@
 </head>
 <body>
   <div class="bg-layer"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
   <main class="app">
     <!-- ================= 1. РЕГИСТРАЦИЯ ================= -->
@@ -373,15 +423,16 @@
       </div>
 
       <!-- Ежедневное задание -->
-      <div class="glass" style="padding:15px;">
+      <div class="glass" style="padding:15px;display:flex;flex-direction:column;gap:9px;">
         <div class="row">
           <div>
             <div class="xs accent bold">⚡ ЕЖЕДНЕВНОЕ ЗАДАНИЕ</div>
-            <div class="bold" style="font-size:14px;margin-top:3px;" id="dailyQuestTitle">Пройди 1 урок или повтори 5 слов</div>
-            <div class="xs muted" style="margin-top:2px;">Награда: +50 XP и отметка дня в серии</div>
+            <div class="bold" style="font-size:14px;margin-top:3px;" id="dailyQuestTitle">Пройди 1 урок или изучи 5 слов сегодня</div>
+            <div class="xs muted" style="margin-top:2px;" id="dailyQuestProgress">Прогресс: 0/1 урок • 0/5 слов • Награда: +50 XP</div>
           </div>
-          <button class="btn-gold" style="width:auto;padding:9px 13px;font-size:12px;" id="claimDailyBtn">Забрать</button>
+          <button class="btn-gold" style="width:auto;padding:9px 13px;font-size:12px;flex-shrink:0;" id="claimDailyBtn">🔒 0%</button>
         </div>
+        <div class="bar-bg"><div class="bar-fill" id="dailyQuestBar" style="width:0%;"></div></div>
       </div>
 
       <!-- Краткая статистика за неделю -->
@@ -608,10 +659,11 @@
       <div class="glass" style="padding:16px;display:flex;flex-direction:column;gap:14px;">
         <div>
           <div class="small bold" style="margin-bottom:8px;">🎨 Тема оформления</div>
-          <div class="grid-3" id="themePicker">
+          <div class="grid-2" id="themePicker">
             <button class="chip active" style="justify-content:center;" data-th="classic">🍷 Классика</button>
             <button class="chip" style="justify-content:center;" data-th="light">☀️ Светлая</button>
             <button class="chip" style="justify-content:center;" data-th="night">🌙 Ночная</button>
+            <button class="chip" style="justify-content:center;" data-th="newyear">🎄 Новый год</button>
           </div>
         </div>
 
@@ -689,20 +741,51 @@
         <div class="bold" style="font-size:18px;">👑 ¡Vamos! Premium</div>
         <span style="width:38px;"></span>
       </div>
-      <div class="glass" style="padding:20px 18px;display:flex;flex-direction:column;gap:11px;">
-        <h2 style="font-size:22px;color:var(--accent);">Полный доступ ко всем уровням A1–C2</h2>
+      <div class="glass" style="padding:20px 18px;display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-size:21px;color:var(--accent);">Полный доступ ко всем уровням A1–C2</h2>
         <div class="small muted" style="line-height:1.5;">
           • Все уроки, грамматика, аудирование и произношение<br/>
           • Безлимитный AI-преподаватель и персональные упражнения<br/>
           • +2 заморозки серии ❄️ каждый месяц
         </div>
-        <div class="glass" style="padding:12px;border-radius:14px;display:flex;flex-direction:column;gap:6px;font-size:13px;">
-          <div>⭐ <b>1 месяц:</b> 135 Stars / 299 ₽ (СБП)</div>
-          <div>⭐ <b>6 месяцев:</b> 650 Stars / 1 490 ₽ (СБП)</div>
-          <div>⭐ <b>1 год:</b> 990 Stars / 2 490 ₽ (СБП)</div>
+
+        <div class="col" style="gap:8px;" id="payPlanPicker">
+          <div class="plan-card selected" data-plan="month">
+            <div>
+              <div class="bold small">📅 1 месяц</div>
+              <div class="xs muted">Базовый доступ на 30 дней</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="bold small accent">135 ⭐</div>
+              <div class="xs muted">299 ₽ по СБП</div>
+            </div>
+          </div>
+          <div class="plan-card" data-plan="half">
+            <div>
+              <div class="bold small">🔥 6 месяцев <span class="badge-ok">−17%</span></div>
+              <div class="xs muted">Выгодный полугодовой курс</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="bold small accent">650 ⭐</div>
+              <div class="xs muted">1 490 ₽ по СБП</div>
+            </div>
+          </div>
+          <div class="plan-card" data-plan="year">
+            <div>
+              <div class="bold small">👑 1 год <span class="badge-ok">−39%</span></div>
+              <div class="xs muted">Максимальная выгода на 365 дней</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="bold small accent">990 ⭐</div>
+              <div class="xs muted">2 490 ₽ по СБП</div>
+            </div>
+          </div>
         </div>
-        <button class="btn-gold" id="payViaBotBtn">💳 Оплатить в боте (Stars / СБП)</button>
-        <div class="xs muted" style="text-align:center;margin-top:4px;">
+
+        <button class="btn-gold" id="payStarsBtn">⭐ Оплатить Telegram Stars (в боте)</button>
+        <button class="btn-primary" id="paySbpBtn">💳 Оплатить по СБП (чат с @madk1d_1377)</button>
+
+        <div class="xs muted" style="text-align:center;margin-top:2px;">
           💬 Поддержка: <b style="color:var(--text);">@madk1d_1377</b> • с 10:00 до 22:00 по МСК
         </div>
       </div>
@@ -804,6 +887,8 @@
         studyMinutes: 0,
         todayMinutes: 0,
         todayDate: todayStr,
+        todayLessonsDone: 0,
+        todayWordsLearned: 0,
         correctAnswers: 0,
         wrongAnswers: 0,
         completedLessons: [],
@@ -868,11 +953,14 @@
     if (appState.todayDate !== todayStr) {
       appState.todayDate = todayStr;
       appState.todayMinutes = 0;
+      appState.todayLessonsDone = 0;
+      appState.todayWordsLearned = 0;
     }
 
     // Подхват данных из базы Telegram-бота (существующие пользователи НЕ теряют прогресс)
     const params = new URLSearchParams(window.location.search);
     const CURRENT_UID = Number(params.get("uid") || tg?.initDataUnsafe?.user?.id || 0);
+    const BOT_USERNAME = (params.get("bot_u") || "").replace(/^@/, "").trim();
     const REAL_LB_KEY = "vamos_real_lb_v1";
     let realLeaderboard = [];
     try { realLeaderboard = JSON.parse(localStorage.getItem(REAL_LB_KEY) || "[]"); } catch (e) {}
@@ -1629,6 +1717,173 @@
       toast("Нажми и удерживай поле ввода → «Вставить» (или Ctrl+V)");
     }
 
+    function openExternalTgLink(url) {
+      if (tg && typeof tg.openTelegramLink === "function") {
+        try { tg.openTelegramLink(url); return; } catch (e) {}
+      }
+      window.open(url, "_blank");
+    }
+
+    function formatAiHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+        .replace(/\*(.+?)\*/g, "<i>$1</i>")
+        .replace(/\n/g, "<br/>");
+    }
+
+    function appendAiBubble(html, isMe = false, speakSource = "") {
+      const box = document.getElementById("aiChatBox");
+      if (!box) return null;
+      const div = document.createElement("div");
+      div.className = "bubble " + (isMe ? "me" : "ai");
+      div.innerHTML = html;
+      if (!isMe && speakSource) {
+        const spBtn = document.createElement("button");
+        spBtn.className = "chip";
+        spBtn.style.marginTop = "7px";
+        spBtn.textContent = "🔊 Озвучить";
+        spBtn.onclick = () => speakText(speakSource, 0.95);
+        div.appendChild(document.createElement("br"));
+        div.appendChild(spBtn);
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    const AI_SCENARIO_NAMES = {
+      free: "Свободное общение и любые вопросы по испанскому",
+      intro: "Знакомство в Испании",
+      cafe: "Заказ еды в ресторане Мадрида",
+      shop: "Покупки в магазине",
+      travel: "Аэропорт, отель и путешествия",
+      friends: "Непринуждённое общение с друзьями",
+      work: "Собеседование и деловое общение"
+    };
+
+    async function sendAiMessage(forcedText = "") {
+      const inp = document.getElementById("aiInput");
+      const userText = (forcedText || inp.value || "").trim();
+      if (!userText) return;
+      if (!forcedText) inp.value = "";
+
+      appendAiBubble(formatAiHtml(userText), true);
+      const apiKey = getSavedGeminiKey();
+      if (!apiKey) {
+        appendAiBubble(
+          "🔑 Сначала вставь свой бесплатный ключ <b>Gemini API</b> в поле выше или в <b>⚙️ Настройки</b>, либо нажми кнопку перехода в чат бота.",
+          false
+        );
+        return;
+      }
+
+      const thinkingEl = appendAiBubble("⏳ Преподаватель печатает...", false);
+      const lvl = appState.level || "A1";
+      const scDesc = AI_SCENARIO_NAMES[aiScenario] || AI_SCENARIO_NAMES.free;
+      const recentMistakes = (appState.mistakes || []).slice(-5).join("; ");
+      const systemPrompt =
+        `Ты — опытный преподаватель испанского языка (методика Instituto Cervantes / DELE). ` +
+        `Уровень ученика: ${lvl}. Сценарий: ${scDesc}. ` +
+        (recentMistakes ? `Последние ошибки ученика: ${recentMistakes}. ` : "") +
+        `Отвечай живо, по делу, без шаблонов: проверяй ошибки ученика на испанском, кратко объясняй правила на русском и продолжай диалог на испанском.`;
+
+      aiHistory.push({ role: "user", parts: [{ text: userText }] });
+      if (aiHistory.length > 14) aiHistory = aiHistory.slice(-14);
+
+      if (discoveredGeminiModels.length === 0) {
+        await discoverGeminiModels(apiKey);
+      }
+      const pool = discoveredGeminiModels.length > 0 ? discoveredGeminiModels : GEMINI_FALLBACK_MODELS;
+      const modelsToTry = activeGeminiModel
+        ? [activeGeminiModel, ...pool.filter(m => m !== activeGeminiModel)]
+        : pool;
+
+      let lastErr = "";
+      for (const model of modelsToTry.slice(0, 6)) {
+        try {
+          const resp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                system_instruction: { parts: [{ text: systemPrompt }] },
+                contents: aiHistory,
+                generationConfig: { temperature: 0.7, maxOutputTokens: 700 }
+              })
+            }
+          );
+          if (resp.ok) {
+            const data = await resp.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "Не удалось получить ответ.";
+            activeGeminiModel = model;
+            updateGeminiKeyUI(`🟢 ${model}`);
+            aiHistory.push({ role: "model", parts: [{ text }] });
+            if (thinkingEl) thinkingEl.remove();
+            appendAiBubble(formatAiHtml(text), false, text.replace(/[*#_`]/g, "").slice(0, 260));
+            recordActivity(1, 5);
+            return;
+          }
+          let emsg = `HTTP ${resp.status}`;
+          try {
+            const ej = await resp.json();
+            if (ej?.error?.message) emsg = ej.error.message;
+          } catch (e) {}
+          lastErr = emsg;
+          if (/location is not supported|region/i.test(emsg)) {
+            if (thinkingEl) thinkingEl.remove();
+            appendAiBubble("🌍 Google Gemini требует VPN в твоём регионе. Включи VPN и попробуй снова.", false);
+            aiHistory.pop();
+            return;
+          }
+          if (/API_KEY_INVALID|API key not valid/i.test(emsg)) {
+            if (thinkingEl) thinkingEl.remove();
+            appendAiBubble("❌ Ключ API отклонён Google. Проверь его в Google AI Studio.", false);
+            aiHistory.pop();
+            return;
+          }
+        } catch (e) {
+          lastErr = "Нет связи с сервером Google";
+        }
+      }
+      if (thinkingEl) thinkingEl.remove();
+      aiHistory.pop();
+      appendAiBubble(`⚠️ Не удалось получить ответ от Gemini (${lastErr}). Попробуй ещё раз.`, false);
+    }
+
+    // Привязка всех кнопок ключа Gemini и чата AI
+    document.getElementById("aiPasteKeyBtn").onclick = () => pasteKeyFromClipboard(document.getElementById("aiQuickKeyInput"));
+    document.getElementById("aiConnectKeyBtn").onclick = async () => {
+      const val = document.getElementById("aiQuickKeyInput").value;
+      const ok = await verifyGeminiKey(val, false);
+      if (ok) sendToBot({ action: "sync_gemini_key", gemini_key: getSavedGeminiKey() });
+    };
+    document.getElementById("settingsPasteKeyBtn").onclick = () => pasteKeyFromClipboard(document.getElementById("settingsGeminiInput"));
+    document.getElementById("settingsVerifyKeyBtn").onclick = async () => {
+      const val = document.getElementById("settingsGeminiInput").value;
+      const ok = await verifyGeminiKey(val, false);
+      if (ok) sendToBot({ action: "sync_gemini_key", gemini_key: getSavedGeminiKey() });
+    };
+    document.getElementById("settingsClearKeyBtn").onclick = () => {
+      activeGeminiModel = "";
+      discoveredGeminiModels = [];
+      persistGeminiKey("");
+      const sInp = document.getElementById("settingsGeminiInput");
+      const qInp = document.getElementById("aiQuickKeyInput");
+      if (sInp) sInp.value = "";
+      if (qInp) qInp.value = "";
+      sendToBot({ action: "sync_gemini_key", gemini_key: "" });
+      updateGeminiKeyUI();
+      toast("🗑 Ключ Gemini удалён");
+    };
+    document.getElementById("aiSendBtn").onclick = () => sendAiMessage();
+    document.getElementById("aiInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); sendAiMessage(); }
+    });
+
     // Автоматическая очистка и проверка при обычной вставке (Ctrl+V / тап «Вставить»)
     ["settingsGeminiInput", "aiQuickKeyInput"].forEach((id) => {
       const el = document.getElementById(id);
@@ -1659,12 +1914,27 @@
     document.getElementById("aiGrammarBtn").onclick = () => sendAiMessage(`Объясни ключевую тему грамматики для моего уровня ${appState.level || "A1"} с примерами.`);
     document.getElementById("aiExerciseBtn").onclick = () => sendAiMessage(`Дай мне 1 интересное практическое задание на перевод для уровня ${appState.level || "A1"}.`);
     document.getElementById("openBotAiBtn").onclick = () => {
-      sendToBot({ action: "open_bot_ai", scenario: aiScenario });
+      const key = getSavedGeminiKey();
+      if (BOT_USERNAME && key) {
+        toast("🔄 Синхронизирую ключ и открываю AI-чат в боте...");
+        openExternalTgLink(`https://t.me/${BOT_USERNAME}?start=gk_${encodeURIComponent(key)}`);
+        return;
+      }
+      if (BOT_USERNAME) {
+        toast("Открываю AI-чат в боте...");
+        openExternalTgLink(`https://t.me/${BOT_USERNAME}?start=ai_${encodeURIComponent(aiScenario)}`);
+        return;
+      }
+      sendToBot({ action: "open_bot_ai", scenario: aiScenario, gemini_key: key });
       toast("Открываю живой AI-чат в боте...");
       if (tg && tg.close) setTimeout(() => tg.close(), 350);
     };
 
     /* ================= ГЛАВНАЯ (DASHBOARD) ================= */
+    function isDailyQuestCompleted() {
+      return (appState.todayLessonsDone || 0) >= 1 || (appState.todayWordsLearned || 0) >= 5;
+    }
+
     function renderHome() {
       const lvl = appState.level || "A1";
       renderAvatar(document.getElementById("homeAvatar"), appState.avatar, appState.avatarIsPhoto);
@@ -1693,12 +1963,28 @@
       }
 
       const claimBtn = document.getElementById("claimDailyBtn");
+      const dqProgEl = document.getElementById("dailyQuestProgress");
+      const dqBarEl = document.getElementById("dailyQuestBar");
+      const lesToday = appState.todayLessonsDone || 0;
+      const wrdToday = appState.todayWordsLearned || 0;
+      const questPct = Math.min(100, Math.max(lesToday >= 1 ? 100 : 0, Math.round((wrdToday / 5) * 100)));
+      const questDone = isDailyQuestCompleted();
+
+      if (dqProgEl) dqProgEl.textContent = `Сегодня: ${lesToday}/1 урок • ${wrdToday}/5 слов • Награда: +50 XP`;
+      if (dqBarEl) dqBarEl.style.width = questPct + "%";
+
       if (appState.dailyQuestClaimed === todayStr) {
-        claimBtn.textContent = "✅ Готово";
+        claimBtn.textContent = "✅ Получено";
         claimBtn.disabled = true;
-      } else {
-        claimBtn.textContent = "Забрать +50 XP";
+        claimBtn.style.opacity = "0.65";
+      } else if (questDone) {
+        claimBtn.textContent = "🎁 Забрать +50 XP";
         claimBtn.disabled = false;
+        claimBtn.style.opacity = "1";
+      } else {
+        claimBtn.textContent = `🔒 ${questPct}%`;
+        claimBtn.disabled = false;
+        claimBtn.style.opacity = "0.75";
       }
 
       const days = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
@@ -1713,6 +1999,10 @@
 
     document.getElementById("claimDailyBtn").onclick = () => {
       if (appState.dailyQuestClaimed === todayStr) return;
+      if (!isDailyQuestCompleted()) {
+        toast("🔒 Сначала пройди 1 урок или изучи 5 слов сегодня!");
+        return;
+      }
       appState.dailyQuestClaimed = todayStr;
       recordActivity(2, 50);
       toast("🎉 Ежедневное задание выполнено! +50 XP");
@@ -1980,7 +2270,12 @@
         `;
       } else if (lpStep === 1) {
         const words = les.words.map(id => VOCAB_DB.find(w => w.id === id)).filter(Boolean);
-        words.forEach(w => { if (!appState.learnedWords.includes(w.id)) appState.learnedWords.push(w.id); });
+        words.forEach(w => {
+          if (!appState.learnedWords.includes(w.id)) {
+            appState.learnedWords.push(w.id);
+            appState.todayWordsLearned = (appState.todayWordsLearned || 0) + 1;
+          }
+        });
         saveState();
         body.innerHTML = `
           <div class="xs accent bold">ЭТАП 2 • НОВЫЕ СЛОВА (добавлены в словарь ✅)</div>
@@ -2071,6 +2366,7 @@
         renderLessonStep();
       } else {
         if (!appState.completedLessons.includes(activeLesson.id)) appState.completedLessons.push(activeLesson.id);
+        appState.todayLessonsDone = (appState.todayLessonsDone || 0) + 1;
         appState.lessonResume = null;
         recordActivity(5, 40);
         toast("🏆 +40 XP! Урок завершён!");
@@ -2164,7 +2460,13 @@
     };
     window.toggleLearned = (id) => {
       const i = appState.learnedWords.indexOf(id);
-      if (i >= 0) appState.learnedWords.splice(i, 1); else { appState.learnedWords.push(id); recordActivity(1, 5); }
+      if (i >= 0) {
+        appState.learnedWords.splice(i, 1);
+      } else {
+        appState.learnedWords.push(id);
+        appState.todayWordsLearned = (appState.todayWordsLearned || 0) + 1;
+        recordActivity(1, 5);
+      }
       saveState(); renderVocab();
     };
     window.addWordToList = (wid) => {
@@ -2297,9 +2599,26 @@
     /* ================= НАСТРОЙКИ И ЯЗЫК ================= */
     let settingsReturnScreen = "home";
 
+    function ensureSnowflakes() {
+      const layer = document.getElementById("snowLayer");
+      if (!layer || layer.children.length > 0) return;
+      const icons = ["❄", "❅", "❆", "✦"];
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement("span");
+        s.className = "snowflake";
+        s.textContent = icons[i % icons.length];
+        s.style.left = (Math.random() * 100).toFixed(1) + "%";
+        s.style.fontSize = (10 + Math.random() * 11).toFixed(0) + "px";
+        s.style.animationDuration = (6 + Math.random() * 8).toFixed(1) + "s";
+        s.style.animationDelay = (-Math.random() * 10).toFixed(1) + "s";
+        layer.appendChild(s);
+      }
+    }
+
     function applyTheme(th) {
       document.documentElement.setAttribute("data-theme", th || "classic");
       document.querySelectorAll("#themePicker .chip").forEach(b => b.classList.toggle("active", b.dataset.th === th));
+      if (th === "newyear") ensureSnowflakes();
     }
 
     function applyBasicI18n() {
@@ -2357,10 +2676,46 @@
         action: "save_settings",
         notify: appState.settings.notify,
         reminder_time: appState.settings.reminderTime,
-        daily_goal_min: appState.settings.dailyGoal
+        daily_goal_min: appState.settings.dailyGoal,
+        gemini_key: getSavedGeminiKey()
       });
       toast("✅ Настройки сохранены!");
       document.getElementById("closeSettingsBtn").click();
+    };
+
+    /* ================= ОПЛАТА (STARS В БОТЕ / СБП В ЧАТ @madk1d_1377) ================= */
+    let selectedPayPlan = "month";
+    const PAY_PLAN_INFO = {
+      month: { title: "1 месяц", rub: "299 ₽", stars: "135 Stars" },
+      half:  { title: "6 месяцев", rub: "1 490 ₽", stars: "650 Stars" },
+      year:  { title: "1 год", rub: "2 490 ₽", stars: "990 Stars" }
+    };
+
+    document.querySelectorAll("#payPlanPicker .plan-card").forEach(card => {
+      card.onclick = () => {
+        selectedPayPlan = card.dataset.plan;
+        document.querySelectorAll("#payPlanPicker .plan-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+      };
+    });
+
+    document.getElementById("payStarsBtn").onclick = () => {
+      if (BOT_USERNAME) {
+        toast("⭐ Перехожу в бота для оплаты Telegram Stars...");
+        openExternalTgLink(`https://t.me/${BOT_USERNAME}?start=pay_stars_${selectedPayPlan}`);
+      } else {
+        toast("Открой раздел «💳 Оплата» в чате бота");
+        if (tg && tg.close) tg.close();
+      }
+    };
+
+    document.getElementById("paySbpBtn").onclick = () => {
+      const p = PAY_PLAN_INFO[selectedPayPlan] || PAY_PLAN_INFO.month;
+      const uidPart = CURRENT_UID ? ` Мой ID: ${CURRENT_UID}.` : "";
+      const prefill = `Здравствуйте! Хочу оплатить подписку ¡Vamos! Premium на ${p.title} (${p.rub}) по СБП.${uidPart}`;
+      const url = `https://t.me/madk1d_1377?text=${encodeURIComponent(prefill)}`;
+      toast(`💳 Открываю чат с @madk1d_1377 (${p.title})...`);
+      openExternalTgLink(url);
     };
 
     /* ================= НАВИГАЦИЯ И СТАРТ ================= */
@@ -2388,10 +2743,6 @@
     }
 
     document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => navTo(b.dataset.nav));
-    document.getElementById("payViaBotBtn").onclick = () => {
-      toast("Открой раздел «💳 Оплата» в чате бота");
-      if (tg && tg.close) tg.close();
-    };
 
     function bootApp() {
       applyTheme(appState.settings.theme);
